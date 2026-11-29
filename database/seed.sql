@@ -1,7 +1,7 @@
 SET FOREIGN_KEY_CHECKS = 0;
 
--- database/seed.sql (James) run AFTER schema.sql: phpMyAdmin > bedlink > Import[cite: 48, 112]
--- Safe to re-run: it empties the tables first[cite: 48, 112].
+-- database/seed.sql (James) run AFTER schema.sql: phpMyAdmin > bedlink >
+-- Safe to re-run: it empties the tables first
 
 TRUNCATE audit_log;
 TRUNCATE notifications;
@@ -26,7 +26,7 @@ TRUNCATE ward_types;
 TRUNCATE hospitals;
 TRUNCATE regions;
 
--- 1. The 16 regions of Ghana[cite: 49, 112]
+-- 1. The 16 regions of Ghana
 INSERT INTO regions (region_id, name) VALUES
 (1, 'Greater Accra'), (2, 'Ashanti'), (3, 'Central'), (4, 'Eastern'),
 (5, 'Western'), (6, 'Western North'),
@@ -34,13 +34,13 @@ INSERT INTO regions (region_id, name) VALUES
 (12, 'Upper East'),
 (13, 'Upper West'), (14, 'Bono'), (15, 'Bono East'), (16, 'Ahafo');
 
--- 2. The 7 ward types[cite: 49, 112]
+-- 2. The 7 ward types
 INSERT INTO ward_types (ward_type_id, code, name) VALUES
 (1, 'emergency', 'Emergency'), (2, 'maternity', 'Maternity'), (3, 'icu', 'ICU'),
 (4, 'general', 'General'),
 (5, 'children', 'Children'), (6, 'nicu', 'Newborn ICU'), (7, 'labour', 'Labour');
 
--- 3. Hospitals: 11 in Greater Accra + 1 in Kumasi[cite: 49, 112]
+-- 3. Hospitals: 11 in Greater Accra + 1 in Kumasi
 INSERT INTO hospitals (hospital_id, name, region_id, town, phone, latitude, longitude, ownership, accepts_nhis, level, languages, is_approved) VALUES
 (1, 'Korle Bu Teaching Hospital', 1, 'Korle Bu', '0302000001', 5.536700, -0.226500, 'government', 1, 'teaching', 'en,tw,gaa', 1),
 (2, 'Greater Accra Regional Hospital (Ridge)', 1, 'Ridge', '0302000002', 5.562700, -0.198300, 'government', 1, 'regional', 'en,tw,gaa', 1),
@@ -55,18 +55,19 @@ INSERT INTO hospitals (hospital_id, name, region_id, town, phone, latitude, long
 (11, 'Ga East Municipal Hospital', 1, 'Kissieman', '0302000011', 5.688000, -0.208000, 'government', 1, 'district', 'en,tw,gaa', 1),
 (12, 'Komfo Anokye Teaching Hospital', 2, 'Kumasi', '0322000012', 6.697000, -1.628000, 'government', 1, 'teaching', 'en,tw', 1);
 
--- Demo key for the records-system simulator (SIM-03): Korle Bu's key hash[cite: 49, 50]
+-- Demo key for the records-system simulator (SIM-03): Korle Bu's key hash
 UPDATE hospitals SET api_key_hash = '$2y$10$YGA2B9KrX9hdohrG.5tN10Nn6vX6y66rzmT2ZGuiTt5VhX0MSbVx2' WHERE hospital_id = 1;
 
--- 4. Wards: every hospital gets Emergency + General; larger ones get Maternity and ICU[cite: 50, 112]
+-- 4. Wards: every hospital gets Emergency + General; larger ones get Maternity and ICU
 INSERT INTO wards (hospital_id, ward_type_id, name)
 SELECT h.hospital_id, wt.ward_type_id, wt.name
 FROM hospitals h
 JOIN ward_types wt ON wt.code IN ('emergency', 'general')
-OR (wt.code = 'maternity' AND h.level IN ('teaching', 'regional', 'district') AND h.hospital_id % 2 = 0)
-OR (wt.code = 'icu' AND h.level IN ('teaching', 'regional'));
-
--- 5. Beds: 8-20 per ward, mixed statuses, randomized recent update timestamps[cite: 50, 112]
+OR (wt.code = 'maternity' AND (h.level IN ('teaching', 'regional')
+    OR (h.level = 'district' AND h.hospital_id % 2 = 0)))
+OR (wt.code = 'icu' AND h.level IN ('teaching', 'regional'))
+OR (wt.code = 'children' AND h.level IN ('teaching', 'regional'));
+-- 5. Beds: 8-20 per ward, mixed statuses, randomized recent update timestamps
 INSERT INTO beds (ward_id, label, qr_code, status, updated_at)
 SELECT w.ward_id,
        CONCAT('Bed', n.i),
@@ -80,7 +81,7 @@ JOIN (
     CROSS JOIN (SELECT 0 AS d UNION ALL SELECT 1) b
 ) n ON n.i <= 8 + (w.ward_id * 7) % 13;
 
--- 6. Services and equipment (what each hospital can do)[cite: 50, 112]
+-- 6. Services and equipment (what each hospital can do)
 INSERT INTO hospital_services (hospital_id, service, available)
 SELECT h.hospital_id, s.service, 1
 FROM hospitals h
@@ -90,7 +91,7 @@ JOIN (
 ) s ON h.level IN ('teaching', 'regional') OR s.service IN ('theatre', 'obstetrics');
 
 INSERT INTO equipment_status (hospital_id, kind, item, working, detail)
-SELECT hospital_id, 'equipment', 'ct_scan', IF(hospital_id = 2, 0, 1), NULL -- Ridge's CT is "down" for the demo[cite: 50, 51, 112]
+SELECT hospital_id, 'equipment', 'ct_scan', IF(hospital_id = 2, 0, 1), NULL -- Ridge's CT is "down" for the demo
 FROM hospitals WHERE level IN ('teaching', 'regional');
 
 INSERT INTO equipment_status (hospital_id, kind, item, working, detail)
@@ -99,7 +100,7 @@ SELECT hospital_id, 'specialist', 'surgeon', 1, 'On call' FROM hospitals;
 INSERT INTO equipment_status (hospital_id, kind, item, working, detail)
 SELECT hospital_id, 'oxygen', 'cylinders', 1, '12 cylinders' FROM hospitals;
 
--- 7. Blood stock: all 8 types at every hospital with a blood bank[cite: 51, 112]
+-- 7. Blood stock: all 8 types at every hospital with a blood bank
 INSERT INTO blood_stock (hospital_id, blood_type, units, reserve_units)
 SELECT hs.hospital_id, t.bt, FLOOR(RAND() * 15), 2
 FROM hospital_services hs
@@ -108,8 +109,8 @@ JOIN (
     UNION ALL SELECT 'AB+' UNION ALL SELECT 'AB-' UNION ALL SELECT 'O+' UNION ALL SELECT 'O-'
 ) t WHERE hs.service = 'blood_bank';
 
--- 8. Test logins: one for each of the 13 roles, a 2nd nurse at Ridge (IDOR test), + crew1-crew20 (race test)[cite: 51, 112]
--- Every password is Test1234![cite: 51, 112]
+-- 8. Test logins: one for each of the 13 roles, a 2nd nurse at Ridge (IDOR test), + crew1-crew20 (race test)
+-- Every password is Test1234!
 SET @pw = '$2y$10$76G3C44oJDJUzQOI7PrZCO/hhFGzDe8Kq/iLEyg/HO5iJT1xkuJq2';
 
 INSERT INTO users (full_name, email, phone, password_hash, role, hospital_id, region_id, unit_name, is_approved) VALUES
@@ -136,7 +137,7 @@ FROM (
     CROSS JOIN (SELECT 0 AS d UNION ALL SELECT 1) b
 ) n;
 
--- 9. Quick check (should show 12 hospitals, 16 regions, 33 users and a few hundred beds)[cite: 52]
+-- 9. Quick check (should show 12 hospitals, 16 regions, 33 users and a few hundred beds)
 SELECT 
     (SELECT COUNT(*) FROM hospitals) AS hospitals, 
     (SELECT COUNT(*) FROM regions) AS regions,
