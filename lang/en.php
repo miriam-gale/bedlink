@@ -52,6 +52,7 @@ return [
   'err.403.title'       => 'You can\'t open this page',
   'err.403.text'        => 'This page is for a different kind of user. If you think this is a mistake, contact your hospital admin.',
   'err.403.home'        => 'Go to Find a bed',
+    'err.403.login'       => 'Log in with another account',
 
 
   // === P2: Jeff — ambulance and staff ===
@@ -233,6 +234,17 @@ return [
 
 
   // === P3: Hariel — login, accounts, admin ===
+  'login.title'       => 'Log in',
+  'login.email'       => 'Email',
+  'login.password'    => 'Password',
+  'login.submit'      => 'Log in',
+  'login.register'    => 'Create an account',
+  'login.expired'     => 'You were logged out because you were inactive. Please log in again.',
+  'login.err.empty'   => 'Enter your email and password.',
+  'login.err.bad'     => 'Wrong email or password.',
+  'login.err.locked'  => 'Too many wrong passwords. This account is locked for a while.',
+  'login.err.pending' => 'Your account is waiting for approval by an administrator.',
+  'login.err.inactive' => 'This account has been disabled. Please contact an administrator.',
 
   // === P4: Yaw — matching, trips, emergency ===
 
