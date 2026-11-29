@@ -109,8 +109,7 @@ JOIN (
     UNION ALL SELECT 'AB+' UNION ALL SELECT 'AB-' UNION ALL SELECT 'O+' UNION ALL SELECT 'O-'
 ) t WHERE hs.service = 'blood_bank';
 
--- 8. Test logins: one for each of the 13 roles, a 2nd nurse at Ridge (IDOR test), + crew1-crew20 (race test)
--- Every password is Test1234!
+-- 8. Test logins: one per role, plus crew1-crew20
 SET @pw = '$2y$10$76G3C44oJDJUzQOI7PrZCO/hhFGzDe8Kq/iLEyg/HO5iJT1xkuJq2';
 
 INSERT INTO users (full_name, email, phone, password_hash, role, hospital_id, region_id, unit_name, is_approved) VALUES
