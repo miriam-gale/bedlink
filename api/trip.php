@@ -28,6 +28,7 @@ if (!$t) fail(404, 'Trip not found');
 // Alert banner: rejected, or the hospital switched Divert on while we're driving
 $alert  = null;
 $active = in_array($t['stage'], ['pending', 'accepted', 'in_transit'], true);
+if (!$active) $_SESSION['on_trip'] = false;   // trip over (arrived, cancelled, rejected, expired): normal idle logout applies again
 if ($t['stage'] === 'rejected' || ($active && $t['is_diverting'])) {
     $pos = $pdo->prepare("SELECT latitude, longitude FROM ambulance_locations WHERE user_id = ? ORDER BY location_id DESC LIMIT 1");
     $pos->execute([$_SESSION['user_id']]);

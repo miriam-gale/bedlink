@@ -11,7 +11,7 @@ if (!inGhana($lat, $lng)) fail(422, 'Location must be inside Ghana', ['fields' =
 
 $ward    = in_array($_GET['ward'] ?? '', WARD_TYPES, true) ? $_GET['ward'] : 'emergency';
 $service = preg_replace('/[^a-z_]/', '', $_GET['service'] ?? '');
-$nhis    = ($_GET['nhis'] ?? '1') === '1' ? 1 : 0;      // NHIS-friendly is the default
+$nhis    = ($_GET['nhis'] ?? '0') === '1' ? 1 : 0;      // filter is OFF by default: show all hospitals
 $onlyId  = (int)($_GET['hospital_id'] ?? 0);            // hospital.php asks for one hospital
 
 runExpiry($pdo);                                         // expired holds count as free again
@@ -19,7 +19,7 @@ runExpiry($pdo);                                         // expired holds count 
 [$minLat, $maxLat, $minLng, $maxLng] = boundingBox($lat, $lng, 50);
 
 $st = $pdo->prepare("
-    SELECT h.hospital_id, h.name, h.ownership, h.accepts_nhis, h.phone, h.latitude, h.longitude,
+    SELECT h.hospital_id, h.name, h.town, h.ownership, h.accepts_nhis, h.phone, h.latitude, h.longitude,
            SUM(b.status = 'free' AND b.is_surge = 0) AS free_beds,
            SUM(b.status = 'occupied' AND b.expected_discharge_at <= NOW() + INTERVAL 2 HOUR) AS expected_soon,
            MAX(b.updated_at) AS last_update
@@ -41,12 +41,12 @@ $results = [];
 foreach ($st->fetchAll() as $h) {
     $km = distanceKm($lat, $lng, (float)$h['latitude'], (float)$h['longitude']);
     $results[] = [
-        'hospital_id' => (int)$h['hospital_id'], 'name' => $h['name'], 'phone' => $h['phone'],
+        'hospital_id' => (int)$h['hospital_id'], 'name' => $h['name'], 'town' => $h['town'], 'phone' => $h['phone'],
         'ownership' => $h['ownership'], 'nhis' => (bool)$h['accepts_nhis'],
         'distance_km' => round($km, 1), 'eta_min' => etaMinutes($km),
         'free_beds' => (int)$h['free_beds'], 'expected_soon' => (int)$h['expected_soon'],
         'confidence' => confidenceLabel($h['last_update']),
-        'updated_ago' => (int) floor((time() - strtotime($h['last_update'])) / 60),   // minutes
+        'updated_min' => (int) floor((time() - strtotime($h['last_update'])) / 60),   // minutes
         'lat' => (float)$h['latitude'], 'lng' => (float)$h['longitude'],
     ];
 }

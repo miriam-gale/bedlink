@@ -68,5 +68,5 @@ $result = withRetry($pdo, function () use ($pdo, $id, $action, $to, $reason, $is
     return ['transfer_id' => $id, 'stage' => $to, 'bed_status' => $bedStatus];
 });
 
-if (!$isHospital && in_array($to, ['arrived', 'cancelled'], true)) unset($_SESSION['on_trip']);
+if (!$isHospital && in_array($to, ['arrived', 'cancelled'], true)) $_SESSION['on_trip'] = false;
 respond(200, $result);

@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../includes/expiry.php';
+require_once __DIR__ . '/../includes/geo.php';
 require_once __DIR__ . '/../classes/Matcher.php';
 require_once __DIR__ . '/../classes/Transfer.php';
 
@@ -20,16 +21,11 @@ $replaces   = (int)($in['replaces_transfer_id'] ?? 0);          // set when rero
 $lat = (float)($in['lat'] ?? 0); $lng = (float)($in['lng'] ?? 0); // where the crew is, for "next best"
 $userId     = (int)$_SESSION['user_id'];
 
+if ($hospitalId <= 0) fail(422, 'Choose a hospital');
 if (!in_array($wardType, WARD_TYPES, true)) fail(422, 'Choose a ward');
 if ($bloodUnits < 0 || $bloodUnits > 10) fail(422, 'Blood units must be 0 to 10');
 if ($bloodUnits > 0 && !in_array($bloodType, BLOOD_TYPES, true)) fail(422, 'Choose a blood type');
 if ($bloodUnits === 0) $bloodType = null;
-
-// ---- 2. One active hold per crew, so nobody can hoard beds ----
-$busy = $pdo->prepare("SELECT COUNT(*) FROM transfers
-                       WHERE from_user_id = ? AND stage IN ('pending','accepted','in_transit') AND transfer_id <> ?");
-$busy->execute([$userId, $replaces]);
-if ($busy->fetchColumn() > 0) fail(409, 'You already have an active hold', ['code' => 'ALREADY_HOLDING']);
 
 $nextBest = function () use ($pdo, $lat, $lng, $wardType, $hospitalId): ?array {
     if (!inGhana($lat, $lng)) return null;
@@ -41,6 +37,17 @@ $nextBest = function () use ($pdo, $lat, $lng, $wardType, $hospitalId): ?array {
 $result = withRetry($pdo, function () use ($pdo, $hospitalId, $wardType, $bloodType, $bloodUnits, $userId, $replaces, $nextBest) {
     $pdo->beginTransaction();
 
+    // 3-pre. One active hold per crew. Lock this crew's user row first, so their own double-tap
+    //        WAITS here until the first tap commits, then sees the new hold and is refused.
+    $pdo->prepare("SELECT user_id FROM users WHERE user_id = ? FOR UPDATE")->execute([$userId]);
+    $busy = $pdo->prepare("SELECT COUNT(*) FROM transfers
+                           WHERE from_user_id = ? AND stage IN ('pending','accepted','in_transit') AND transfer_id <> ?");
+    $busy->execute([$userId, $replaces]);
+    if ($busy->fetchColumn() > 0) {
+        $pdo->rollBack();
+        fail(409, 'You already have an active hold', ['code' => 'ALREADY_HOLDING']);
+    }
+
     // 3a. Lock ONE free bed. A second request for the same bed WAITS here until we commit,
     //     then sees status = 'held' and finds no row.
     $bed = $pdo->prepare("
@@ -49,7 +56,7 @@ $result = withRetry($pdo, function () use ($pdo, $hospitalId, $wardType, $bloodT
         JOIN ward_types wt ON wt.ward_type_id = w.ward_type_id
         JOIN hospitals h ON h.hospital_id = w.hospital_id
         WHERE h.hospital_id = ? AND wt.code = ? AND b.status = 'free'
-          AND b.is_surge = 0 AND b.is_active = 1 AND h.is_diverting = 0 AND h.is_approved = 1
+          AND b.is_surge = 0 AND b.is_active = 1 AND h.is_diverting = 0 AND h.is_approved = 1 AND h.is_active = 1
         ORDER BY b.bed_id LIMIT 1 FOR UPDATE");
     $bed->execute([$hospitalId, $wardType]);
     $row = $bed->fetch();
