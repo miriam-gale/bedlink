@@ -245,6 +245,20 @@ return [
   'login.err.locked'  => 'Too many wrong passwords. This account is locked for a while.',
   'login.err.pending' => 'Your account is waiting for approval by an administrator.',
   'login.err.inactive' => 'This account has been disabled. Please contact an administrator.',
+  'admin.ok.approved'          => 'Account approved.',
+  'admin.ok.hospital_approved' => 'Hospital approved.',
+  'admin.ok.role'              => 'Role changed.',
+  'admin.ok.unlocked'          => 'Account unlocked.',
+  'admin.ok.disabled'          => 'Account disabled.',
+  'admin.ok.enabled'           => 'Account enabled.',
+  'admin.err.denied'           => 'You are not allowed to do this.',
+  'admin.err.notfound'         => 'That record was not found.',
+  'admin.err.already'          => 'Nothing to change: it is already like that.',
+  'admin.err.self'             => 'You cannot do this to your own account.',
+  'admin.err.role'             => 'That role does not exist.',
+  'admin.err.hospital'         => 'Choose an approved hospital for this role.',
+  'admin.err.region'           => 'Choose a region for a coordinator.',
+
 
   // === P4: Yaw — matching, trips, emergency ===
 
