@@ -245,6 +245,10 @@ return [
   'login.err.locked'  => 'Too many wrong passwords. This account is locked for a while.',
   'login.err.pending' => 'Your account is waiting for approval by an administrator.',
   'login.err.inactive' => 'This account has been disabled. Please contact an administrator.',
+  'placeholder.driver'   => 'Community driver',
+  'placeholder.dispatch' => 'Dispatcher',
+  'placeholder.account'  => 'My account',
+  'placeholder.soon'     => 'This page is coming soon.',
 
   // === P4: Yaw — matching, trips, emergency ===
 
