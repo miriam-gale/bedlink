@@ -49,6 +49,22 @@ return [
   'pub.card.dist'       => '{km} km · about {min} min',
   'pub.card.soon'       => '{n} may be free within 2 hours',
 
+    'pub.hero.tag'        => 'BedLink Ghana',
+  'pub.hero.title_a'    => 'Find a',
+  'pub.hero.title_free' => 'free',
+  'pub.hero.title_b'    => 'hospital bed near you',
+  'pub.hero.point_live' => 'Real-time bed updates',
+  'pub.hero.point_near' => 'Nearby hospitals',
+  'pub.hero.point_nhis' => 'Government & NHIS options',
+  'pub.search.nhis_hint'=> 'Affordable care first',
+  'pub.search.town_ph'  => 'Enter your town',
+  'pub.results.title'   => 'Nearby hospitals',
+  'pub.results.sub'     => 'Find available care close to you',
+  'pub.results.live'    => 'Live results',
+  'pub.urgent.title'    => 'Need urgent care?',
+  'pub.urgent.text'     => 'Get help reaching emergency care.',
+  'pub.urgent.call'     => 'Call 112',
+
   'help.button'         => 'Get help now',
   'help.hold'           => 'Hold for 3 seconds',
 
