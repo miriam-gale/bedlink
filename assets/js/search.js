@@ -21,30 +21,7 @@ const townIn  = document.getElementById('town');
 
 let pos = null, wait = null, poller = null;
 
-// Hospital image mapping
-// Place the images in assets/img/hospitals/
-const HOSPITAL_IMAGES = {
-  'greater accra regional hospital': '/bedlink/assets/img/hospitals/ridge.jpg',
-  'ridge hospital': '/bedlink/assets/img/hospitals/ridge.jpg',
-  'korle bu teaching hospital': '/bedlink/assets/img/hospitals/korle-bu.jpg',
-  'mamprobi polyclinic': '/bedlink/assets/img/hospitals/mamprobi.jpg',
-};
 
-const DEFAULT_HOSPITAL_IMAGE =
-  '/bedlink/assets/img/hospitals/hospital-placeholder.jpg';
-
-// Match a hospital name to its image
-function getHospitalImage(name) {
-  const normalized = (name || '').toLowerCase().trim();
-
-  for (const [hospital, image] of Object.entries(HOSPITAL_IMAGES)) {
-    if (normalized.includes(hospital)) {
-      return image;
-    }
-  }
-
-  return DEFAULT_HOSPITAL_IMAGE;
-}
 
 // Fill the town list from TOWNS
 Object.keys(TOWNS).forEach(n => {
@@ -228,7 +205,9 @@ function card(h) {
   // Tap anywhere on the card except a button -> hospital page
   el.addEventListener('click', e => {
     if (!e.target.closest('a')) {
-      location.href = 'hospital.php?id=' + h.hospital_id;
+            const q = new URLSearchParams({ id: h.hospital_id, lat: pos.lat, lng: pos.lng });
+      if (MOCK) q.set('mock', 1);
+      location.href = 'hospital.php?' + q;
     }
   });
 

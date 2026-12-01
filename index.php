@@ -336,13 +336,13 @@ require __DIR__ . '/includes/header.php';
             </div>
 
 
-            <!-- <?= e(t('pub.results.live')) ?> indicator -->
+                        <!-- Live indicator -->
             <div class="results-live-indicator">
 
                 <span class="live-dot"></span>
 
                 <span>
-                    Live results
+                    <?= e(t('pub.results.live')) ?>
                 </span>
 
             </div>

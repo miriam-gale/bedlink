@@ -114,5 +114,15 @@ $words = [
   'pub.urgent.title'    => 'Èhiã dɔyɔyɔ kaba?',
   'pub.urgent.text'     => 'Xɔ kpekpeɖeŋu nàyi dɔyɔƒe kaba.',
   'pub.urgent.call'     => 'Yɔ 112',
+    // Hospital page (Mimi)
+  'hosp.title'      => 'Kɔdzi',
+  'hosp.beds'       => 'Aba siwo li fifia',
+  'hosp.blood'      => 'Ʋu si li',
+  'hosp.urgent'     => 'Èhiã kpekpeɖeŋu kaba? Yɔ 112',
+  'hosp.notfound'   => 'Míekpɔ kɔdzi sia o.',
+  'blood.good'      => 'Esɔ gbɔ',
+  'blood.low'       => 'Mesɔ gbɔ o',
+  'blood.critical'  => 'Mesɔ gbɔ kura o',
+  'blood.none'      => 'Meli o',
 ];
 return array_filter($words, fn($w) => $w !== '');   // skip the ones not translated yet

@@ -294,6 +294,17 @@ return [
   'nav.open_menu'  => 'Open menu',
   'nav.close_menu' => 'Close menu',
 
+    // Hospital page (Miriam)
+  'hosp.title'      => 'Hospital',
+  'hosp.beds'       => 'Free beds now',
+  'hosp.blood'      => 'Blood available',
+  'hosp.urgent'     => 'Need urgent care? Call 112',
+  'hosp.notfound'   => 'We could not find this hospital.',
+  'blood.good'      => 'Good',
+  'blood.low'       => 'Low',
+  'blood.critical'  => 'Very low',
+  'blood.none'      => 'None',
+
 
   // === P4: Yaw — matching, trips, emergency ===
 
