@@ -109,4 +109,15 @@ return [
   'pub.urgent.title'    => 'Wohia ayaresa ntɛm?',
   'pub.urgent.text'     => 'Nya mmoa na woakɔ ayaresabea ntɛm.',
   'pub.urgent.call'     => 'Frɛ 112',
+
+    // Hospital page (Mimi)
+  'hosp.title'      => 'Ayaresabea',
+  'hosp.beds'       => 'Mpa a ɛda hɔ seesei',
+  'hosp.blood'      => 'Mogya a ɛwɔ hɔ',
+  'hosp.urgent'     => 'Wohia ayaresa ntɛm? Frɛ 112',
+  'hosp.notfound'   => 'Yɛanhu ayaresabea yi.',
+  'blood.good'      => 'Ɛdɔɔso',
+  'blood.low'       => 'Ɛsua',
+  'blood.critical'  => 'Ɛsua koraa',
+  'blood.none'      => 'Ɛnni hɔ',
 ];

@@ -235,3 +235,28 @@ function tn(key, n, vars = {}) {
     navToggle.setAttribute('aria-label', t(open ? 'nav.close_menu' : 'nav.open_menu'));
   });
 }
+
+// Hospital image mapping
+// Place the images in assets/img/hospitals/
+const HOSPITAL_IMAGES = {
+  'greater accra regional hospital': '/bedlink/assets/img/hospitals/ridge.jpg',
+  'ridge hospital': '/bedlink/assets/img/hospitals/ridge.jpg',
+  'korle bu teaching hospital': '/bedlink/assets/img/hospitals/korle-bu.jpg',
+  'mamprobi polyclinic': '/bedlink/assets/img/hospitals/mamprobi.jpg',
+};
+
+const DEFAULT_HOSPITAL_IMAGE =
+  '/bedlink/assets/img/hospitals/hospital-placeholder.jpg';
+
+// Match a hospital name to its image
+function getHospitalImage(name) {
+  const normalized = (name || '').toLowerCase().trim();
+
+  for (const [hospital, image] of Object.entries(HOSPITAL_IMAGES)) {
+    if (normalized.includes(hospital)) {
+      return image;
+    }
+  }
+
+  return DEFAULT_HOSPITAL_IMAGE;
+}
