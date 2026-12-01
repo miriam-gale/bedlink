@@ -83,5 +83,20 @@ $words = [
   'err.403.text'          => 'Axa sia nye zãla ƒomevi bubu tɔ. Ne èsusu be vodadae nye esia la, te ɖe wò kɔdzidzikpɔla ŋu.',   // EN: This page is for a different kind of user. If you think this is a mistake, contact your hospital admin.
   'err.403.home'          => 'Yi ɖadi aba',   // EN: Go to Find a bed
     'err.403.login'         => 'Ge ɖe eme kple akɔnta bubu',   // EN: Log in with another account
+
+
+
+
+'login.title' => 'Ge ɖe eme', 
+'login.email' => 'Email', 
+'login.password' => 'Nyagbegbɔgblɔ',  
+'login.submit' => 'Ge ɖe eme', 
+'login.register' => 'Wɔ akɔnta', 
+'login.expired' => 'Wodo le eme elabena mèle dɔ wɔm o. Taflatse gage ɖe eme ake.', 
+'login.err.empty' => 'Ŋlɔ wò e-mail kple nyagbe ɣaɣla.', 
+'login.err.bad' => 'Email alo nyagbe si mesɔ o.', 
+'login.err.locked' => 'Nyagbe ɣaɣla siwo mesɔ o sɔ gbɔ akpa. Wotu akɔnta sia hena ɣeyiɣi aɖe. ' , 
+'login.err.pending' => 'Wò akɔnta le lalam be dɔdzikpɔla nada asi ɖe edzi.', 
+'login.err.inactive' => 'Wotɔ te akɔnta sia. Taflatse te ɖe dɔdzikpɔla aɖe ŋu.', 
 ];
 return array_filter($words, fn($w) => $w !== '');   // skip the ones not translated yet

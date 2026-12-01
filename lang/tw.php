@@ -80,4 +80,17 @@ return [
   'err.403.text'        => 'Krataafa yi yɛ ma obi foforɔ. Sɛ wosusu sɛ mfomsoɔ wɔ mu a, ka kyerɛ wo ayaresabea panin.', // CHECK
     'err.403.home'        => 'Kɔ "Hwehwɛ mpa"',                                        // CHECK
   'err.403.login'       => 'Fa akawnt foforɔ wura mu',                               // CHECK
+
+
+  'login.title'       => 'kɔ mu',
+  'login.email'       => 'email',
+  'login.password'    => 'Asɛmfua',
+  'login.submit'      => 'kɔ mu',
+  'login.register'    => 'yɛ akontaabu',
+  'login.expired'     => 'Wɔ logged out esiane sɛ na wonyɛ adwuma nti. Yɛsrɛ wo, kɔ mu bio.',
+  'login.err.empty'   => 'Hyɛ wo email ne wo password.',
+  'login.err.bad'     => 'Email anaa password a ɛnteɛ.',
+  'login.err.locked'  => 'Password a ɛnteɛ pii dodo. Wɔato saa akontaabu yi mu bere tiaa bi.',
+  'login.err.pending' => 'Wo akontaabu no retwɛn sɛ ɔhwɛfo bi bɛpene so.',
+  'login.err.inactive' => 'Wɔayɛ saa akontaabu yi adwuma. Yɛsrɛ sɛ wo ne ɔhwɛfo bi nkasa.',
 ];
