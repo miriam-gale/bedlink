@@ -291,6 +291,9 @@ return [
   'placeholder.dispatch' => 'Dispatcher',
   'placeholder.account'  => 'My account',
   'placeholder.soon'     => 'This page is coming soon.',
+  'nav.open_menu'  => 'Open menu',
+  'nav.close_menu' => 'Close menu',
+
 
   // === P4: Yaw — matching, trips, emergency ===
 

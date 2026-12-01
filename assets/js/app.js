@@ -223,3 +223,15 @@ function tn(key, n, vars = {}) {
         n
     });
 }
+
+// ---------- Hamburger menu (phones) ----------
+{
+  const navToggle  = document.getElementById('nav-toggle');
+  const headerMenu = document.getElementById('header-menu');
+
+  navToggle?.addEventListener('click', () => {
+    const open = headerMenu.classList.toggle('open');              // add or remove "open"
+    navToggle.setAttribute('aria-expanded', open);                  // tell screen readers
+    navToggle.setAttribute('aria-label', t(open ? 'nav.close_menu' : 'nav.open_menu'));
+  });
+}

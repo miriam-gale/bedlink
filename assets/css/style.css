@@ -4869,3 +4869,55 @@ body.dark.homepage .emergency-content p {
 @media (max-width: 650px) {
   .hero-decoration { display: none; }
 }
+
+/* ===== Hamburger menu (Mimi) ===== */
+
+/* Laptop: the box is invisible, so the header looks exactly the same as before */
+.nav-toggle  { display: none; }
+.header-menu { display: contents; }
+
+/* Phone */
+@media (max-width: 650px) {
+  .header-inner { flex-wrap: wrap; }
+
+  /* Show the ☰ button on the right */
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    background: none;
+    border: 1px solid currentColor;
+    border-radius: 12px;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  /* Hide the menu until ☰ is tapped */
+  .header-menu {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px 0 4px;
+  }
+  .header-menu.open { display: flex; }
+
+  /* Items inside the open menu sit on their own rows */
+  .header-menu .main-nav,
+  .header-menu .nav-actions,
+  .header-menu .header-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+  }
+
+    .header-menu .main-nav { order: -1; }
+}
+
+@media (max-width: 650px) {
+  .hero-decoration { display: none; }
+}
