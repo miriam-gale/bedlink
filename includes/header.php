@@ -34,8 +34,8 @@ $bodyClass = implode(' ', $bodyClasses);
 header(
     "Content-Security-Policy: default-src 'self'; "
     . "img-src 'self' data: https://*.tile.openstreetmap.org; "
-    . "style-src 'self' https://fonts.googleapis.com; "
-    . "font-src https://fonts.gstatic.com; "
+    . "style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com; "
+    . "font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://fonts.googleapis.com; "
     . "connect-src 'self'; "
     . "frame-ancestors 'none'"
 );

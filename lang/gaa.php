@@ -104,6 +104,22 @@ $words = [
   'login.err.locked'   => 'Passwords pii ni ejaaa tsɔ. Aŋa akaunt nɛɛ be fioo.',
   'login.err.pending'  => 'O akaunt lɛ miimɛ ni nɔkwɛlɔ lɛ akpɛlɛ nɔ.',
   'login.err.inactive' => 'Agbe akaunt nɛɛ. Ofainɛ, na nɔkwɛlɔ lɛ.',
+
+    'pub.hero.tag'        => 'BedLink Ghana',
+  'pub.hero.title_a'    => 'Taomɔ',
+  'pub.hero.title_free' => 'saatso ni yɔɔ',
+  'pub.hero.title_b'    => 'yɛ helatsamɔhe ni bɛŋkɛ bo',
+  'pub.hero.point_live' => 'Saatsoi ahe sanegbaa ni hee',
+  'pub.hero.point_near' => 'Helatsamɔhei ni bɛŋkɛ bo',
+  'pub.hero.point_nhis' => 'Maŋ kɛ NHIS helatsamɔhei',
+  'pub.search.nhis_hint'=> 'Helatsamɔ ni jara wa',
+  'pub.search.town_ph'  => 'Ŋmaa o maŋ gbɛi',
+  'pub.results.title'   => 'Helatsamɔhei ni bɛŋkɛ bo',
+  'pub.results.sub'     => 'Taomɔ helatsamɔ ni yɔɔ ni bɛŋkɛ bo',
+  'pub.results.live'    => 'Sanegbaa ni yaa nɔ',
+  'pub.urgent.title'    => 'Ohiaa helatsamɔ oya?',
+  'pub.urgent.text'     => 'Na yelikɛbuamɔ koni oya helatsamɔhe oya.',
+  'pub.urgent.call'     => 'Tswaa 112',
 ];
 
 return array_filter($words, fn($w) => $w !== '');   // skip the ones not translated yet

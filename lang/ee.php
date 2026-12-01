@@ -98,5 +98,21 @@ $words = [
 'login.err.locked' => 'Nyagbe ɣaɣla siwo mesɔ o sɔ gbɔ akpa. Wotu akɔnta sia hena ɣeyiɣi aɖe. ' , 
 'login.err.pending' => 'Wò akɔnta le lalam be dɔdzikpɔla nada asi ɖe edzi.', 
 'login.err.inactive' => 'Wotɔ te akɔnta sia. Taflatse te ɖe dɔdzikpɔla aɖe ŋu.', 
+
+  'pub.hero.tag'        => 'BedLink Ghana',
+  'pub.hero.title_a'    => 'Di aba',
+  'pub.hero.title_free' => 'femaxee',
+  'pub.hero.title_b'    => 'le kɔdzi si te ɖe ŋuwò',
+  'pub.hero.point_live' => 'Aba ŋuti nyatakaka yeyewo',
+  'pub.hero.point_near' => 'Kɔdzi siwo te ɖe ŋuwò',
+  'pub.hero.point_nhis' => 'Dziɖuɖu & NHIS kɔdziwo',
+  'pub.search.nhis_hint'=> 'Dɔyɔyɔ si ƒe asi mesesẽ o gbã',
+  'pub.search.town_ph'  => 'Ŋlɔ wò du ƒe ŋkɔ',
+  'pub.results.title'   => 'Kɔdzi siwo te ɖe ŋuwò',
+  'pub.results.sub'     => 'Di dɔyɔyɔ si li le gbɔwò',
+  'pub.results.live'    => 'Nyatakaka le enu fifia',
+  'pub.urgent.title'    => 'Èhiã dɔyɔyɔ kaba?',
+  'pub.urgent.text'     => 'Xɔ kpekpeɖeŋu nàyi dɔyɔƒe kaba.',
+  'pub.urgent.call'     => 'Yɔ 112',
 ];
 return array_filter($words, fn($w) => $w !== '');   // skip the ones not translated yet
