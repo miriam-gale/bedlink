@@ -259,6 +259,10 @@ return [
   'admin.err.hospital'         => 'Choose an approved hospital for this role.',
   'admin.err.region'           => 'Choose a region for a coordinator.',
 
+  'placeholder.driver'   => 'Community driver',
+  'placeholder.dispatch' => 'Dispatcher',
+  'placeholder.account'  => 'My account',
+  'placeholder.soon'     => 'This page is coming soon.',
 
   // === P4: Yaw — matching, trips, emergency ===
 
