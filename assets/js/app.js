@@ -13,8 +13,8 @@ function confirmDialog(message) {
     const d = document.createElement('dialog');            // 1. a pop-up box
     const p = document.createElement('p');
     p.textContent = message;                               // 2. the question (safe text)
-    const yes = Object.assign(document.createElement('button'), { className: 'btn btn--primary', textContent: 'Yes' });
-    const no  = Object.assign(document.createElement('button'), { className: 'btn', textContent: 'Cancel' });
+       const yes = Object.assign(document.createElement('button'), { className: 'btn btn--primary', textContent: t('ui.yes') });
+    const no  = Object.assign(document.createElement('button'), { className: 'btn', textContent: t('ui.cancel') });
     yes.onclick = () => { d.close(); d.remove(); resolve(true);  };   // 3. Yes → true
     no.onclick  = () => { d.close(); d.remove(); resolve(false); };   //    Cancel → false
     d.append(p, no, yes);
