@@ -1,4 +1,8 @@
 <?php
+if (php_sapi_name() !== 'cli') {
+    http_response_code(403);
+    exit('Run this from the command line only.');
+}
 // database/seed_scale.php (James)
 require_once __DIR__ . '/../config/db.php';
 $pdo->beginTransaction();
