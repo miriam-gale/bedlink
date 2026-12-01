@@ -92,6 +92,18 @@ $words = [
 
   'err.403.home'          => 'Yaa Taomɔ saatso',   // EN: Go to Find a bed
     'err.403.login'         => 'Kɛ akawnt kroko botemɔ mli',   // EN: Log in with another account
+
+    'botemɔ.yitso' => 'Botemɔ mli', 
+'botemɔ.email' => 'Email', 
+'botemɔ.paswɛd' => 'Passwɛd', 
+'botemɔ.kɛmaje' => 'Botemɔ mli', 
+'botemɔ.ŋmaa' => 'Bɔɔ akaunt', 
+'login.expired' => 'Ajie bo kɛjɛ mli ejaakɛ otsuuu nii. Ofainɛ, botemɔ mli ekoŋŋ.', 
+'botemɔ.err.empty' => 'Ŋmaa o-email kɛ paswɛd.', 
+'botemɔ.tɔmɔ.ehiii' => 'Email loo paswɛd ejaaa.', 
+'login.err.locked' => 'Passwords pii ni ejaaa tsɔ. Aŋa akaunt nɛɛ be fioo.', 
+'login.err.pending' => 'O akaunt lɛ miimɛ ni nɔkwɛlɔ lɛ akpɛlɛ nɔ.', 
+'login.err.inactive' => 'Agbe akaunt nɛɛ. Ofainɛ, na nɔkwɛlɔ lɛ.',
 ];
 
 return array_filter($words, fn($w) => $w !== '');   // skip the ones not translated yet
