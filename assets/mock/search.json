@@ -1,0 +1,8 @@
+{"ok": true, "data": {"count": 3, "results": [
+  {"hospital_id": 2, "name": "Greater Accra Regional Hospital (Ridge)", "phone": "0302000002", "ownership": "government", "nhis": true,
+   "distance_km": 0.8, "eta_min": 2, "free_beds": 5, "expected_soon": 1, "confidence": "live", "updated_ago": 3, "lat": 5.5627, "lng": -0.1983},
+  {"hospital_id": 1, "name": "Korle Bu Teaching Hospital", "phone": "0302000001", "ownership": "government", "nhis": true,
+   "distance_km": 3.4, "eta_min": 7, "free_beds": 2, "expected_soon": 0, "confidence": "recent", "updated_ago": 41, "lat": 5.5367, "lng": -0.2265},
+  {"hospital_id": 10, "name": "Mamprobi Polyclinic", "phone": "0302000010", "ownership": "government", "nhis": true,
+   "distance_km": 4.6, "eta_min": 10, "free_beds": 0, "expected_soon": 2, "confidence": "uncertain", "updated_ago": 150, "lat": 5.537, "lng": -0.242}
+]}}
