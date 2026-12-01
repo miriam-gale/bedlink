@@ -52,7 +52,7 @@ header('X-Content-Type-Options: nosniff');
 
     <meta name="csrf" content="<?= e($_SESSION['csrf'] ?? '') ?>">
 
-    <title><?= e($pageTitle ?? 'BedLink') ?> · BedLink</title>
+    <title><?= e($pageTitle ?? 'BedLink') ?> - BedLink</title>
 
     
 
@@ -79,6 +79,22 @@ header('X-Content-Type-Options: nosniff');
                 class="brand-logo"
             >
         </a>
+
+        
+        <!-- Hamburger button (only shown on phones) -->
+        <button type="button" id="nav-toggle" class="nav-toggle"
+                aria-expanded="false" aria-controls="header-menu"
+                aria-label="<?= e(t('nav.open_menu')) ?>">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <line x1="3" y1="12" x2="21" y2="12"/>
+                <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+        </button>
+
+        <!-- Everything that folds into the menu on phones -->
+        <div id="header-menu" class="header-menu">
 
         <!-- Role-based navigation -->
         <?php require __DIR__ . '/nav.php'; ?>
@@ -167,7 +183,9 @@ header('X-Content-Type-Options: nosniff');
             </div>
 
         </div>
+         </div>
     </div>
+
 
 </header>
 
