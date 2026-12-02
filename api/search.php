@@ -40,13 +40,15 @@ $st->execute([$ward, $minLat, $maxLat, $minLng, $maxLng, $nhis, $onlyId, $onlyId
 $results = [];
 foreach ($st->fetchAll() as $h) {
     $km = distanceKm($lat, $lng, (float)$h['latitude'], (float)$h['longitude']);
+    $minutes = (int) floor((time() - strtotime($h['last_update'])) / 60);
     $results[] = [
         'hospital_id' => (int)$h['hospital_id'], 'name' => $h['name'], 'town' => $h['town'], 'phone' => $h['phone'],
         'ownership' => $h['ownership'], 'nhis' => (bool)$h['accepts_nhis'],
         'distance_km' => round($km, 1), 'eta_min' => etaMinutes($km),
         'free_beds' => (int)$h['free_beds'], 'expected_soon' => (int)$h['expected_soon'],
         'confidence' => confidenceLabel($h['last_update']),
-        'updated_min' => (int) floor((time() - strtotime($h['last_update'])) / 60),   // minutes
+        'updated_min' => $minutes,   // minutes: same name as match.php (Mimi's review, Fix 3)
+        'updated_ago' => $minutes,   // same number again: Mimi's search and hospital pages read this name
         'lat' => (float)$h['latitude'], 'lng' => (float)$h['longitude'],
     ];
 }
