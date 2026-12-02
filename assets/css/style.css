@@ -3714,3 +3714,2330 @@ body.dark.error-403-page .error-page p a { color: #C4B5FD; }
     }
         .amb #town { margin-bottom: 16px; }  /* space before "Ward needed" */
 }
+
+
+/* ============================================================
+   BEDLINK — PUBLIC HOMEPAGE
+   Scoped exclusively to the public homepage.
+   Does not modify shared header, footer or ambulance sections.
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   1. HOMEPAGE CONTAINER
+   ------------------------------------------------------------ */
+
+body.homepage .home-main {
+    width: 100%;
+    max-width: 1180px;
+    margin-inline: auto;
+    padding: 42px 24px 60px;
+    overflow: visible;
+}
+
+
+/* ------------------------------------------------------------
+   2. HERO SECTION
+   ------------------------------------------------------------ */
+
+body.homepage .home-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+    min-height: 320px;
+    padding: 30px 0 42px;
+}
+
+body.homepage .hero-content {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    max-width: 690px;
+    animation: homepageFadeUp .7s ease both;
+}
+
+
+/* Brand label */
+
+body.homepage .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 14px;
+    border: 1px solid rgba(75, 22, 140, .12);
+    border-radius: 50px;
+    background: rgba(75, 22, 140, .06);
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+
+body.homepage .hero-tag-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #0F8B8D;
+    box-shadow: 0 0 0 4px rgba(15, 139, 141, .12);
+}
+
+
+/* Main headline */
+
+body.homepage .home-hero h1 {
+    max-width: 650px;
+    margin: 22px 0 18px;
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.12;
+    letter-spacing: -1.8px;
+    color: var(--text);
+}
+
+body.homepage .hero-highlight {
+    color: var(--blue);
+}
+
+
+/* GPS status */
+
+body.homepage .gps-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    max-width: 100%;
+    margin: 0 0 20px;
+    padding: 11px 15px;
+    border: 1px solid rgba(15, 118, 110, .18);
+    border-radius: 12px;
+    background: rgba(15, 118, 110, .07);
+    color: var(--teal);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* Trust points */
+
+body.homepage .hero-trust-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px 22px;
+    margin-top: 12px;
+}
+
+body.homepage .hero-trust-points span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+body.homepage .hero-trust-points i {
+    color: var(--teal);
+    font-size: 15px;
+}
+
+
+/* ------------------------------------------------------------
+   3. HERO DECORATION
+   ------------------------------------------------------------ */
+
+body.homepage .hero-decoration {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 300px;
+    height: 300px;
+    flex-shrink: 0;
+    margin-right: 35px;
+    border-radius: 50%;
+    background:
+        radial-gradient(
+            circle,
+            rgba(15, 139, 141, .08) 0%,
+            rgba(75, 22, 140, .04) 55%,
+            transparent 72%
+        );
+}
+
+body.homepage .hero-orbit {
+    position: absolute;
+    border: 1px solid rgba(75, 22, 140, .13);
+    border-radius: 50%;
+}
+
+body.homepage .hero-orbit-one {
+    width: 240px;
+    height: 240px;
+    animation: homepageOrbit 18s linear infinite;
+}
+
+body.homepage .hero-orbit-two {
+    width: 290px;
+    height: 290px;
+    border-style: dashed;
+    animation: homepageOrbit 28s linear infinite reverse;
+}
+
+body.homepage .hero-medical-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 125px;
+    height: 125px;
+    border-radius: 32px;
+    background: linear-gradient(135deg, #4B168C, #6D35B4);
+    color: white;
+    font-size: 55px;
+    box-shadow: 0 25px 55px rgba(75, 22, 140, .25);
+    animation: homepageFloat 4s ease-in-out infinite;
+}
+
+
+/* ------------------------------------------------------------
+   4. SEARCH PANEL
+   ------------------------------------------------------------ */
+
+body.homepage .home-search-panel {
+    position: relative;
+    z-index: 3;
+    padding: 30px;
+    border: 1px solid rgba(75, 22, 140, .09);
+    border-radius: 24px;
+    background: var(--card);
+    box-shadow: 0 18px 50px rgba(45, 25, 75, .07);
+    animation: homepageFadeUp .8s ease both;
+}
+
+
+/* Care selector */
+
+body.homepage .home-search-panel fieldset.chips {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+body.homepage .home-search-panel fieldset.chips legend {
+    margin-bottom: 16px;
+    color: var(--text);
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+body.homepage .care-chips {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+
+/* Individual care chips */
+
+body.homepage .care-chip {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 86px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+    transition:
+        transform .2s ease,
+        border-color .2s ease,
+        background .2s ease,
+        box-shadow .2s ease;
+}
+
+body.homepage .care-chip input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+body.homepage .care-chip span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+}
+
+body.homepage .care-chip i {
+    font-size: 23px;
+    color: var(--blue);
+    transition: transform .2s ease;
+}
+
+body.homepage .care-chip:hover {
+    transform: translateY(-3px);
+    border-color: var(--blue);
+    box-shadow: 0 8px 20px rgba(75, 22, 140, .08);
+}
+
+
+/* Selected care chip */
+
+body.homepage .care-chip.selected-chip,
+body.homepage .care-chip:has(input:checked) {
+    border: 2px solid var(--blue);
+    background: rgba(75, 22, 140, .06);
+    color: var(--blue);
+    box-shadow: 0 8px 22px rgba(75, 22, 140, .08);
+}
+
+body.homepage .care-chip:has(input:checked) i {
+    transform: scale(1.1);
+}
+
+body.homepage .care-chip:focus-within {
+    outline: 3px solid rgba(75, 22, 140, .2);
+    outline-offset: 3px;
+}
+
+
+/* ------------------------------------------------------------
+   5. TOWN INPUT
+   ------------------------------------------------------------ */
+
+body.homepage .town-box {
+    display: block;
+    margin-top: 22px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+body.homepage .town-box[hidden] {
+    display: none;
+}
+
+body.homepage .town-box input {
+    margin-top: 8px;
+}
+
+
+/* ------------------------------------------------------------
+   6. SEARCH CONTROLS
+   ------------------------------------------------------------ */
+
+body.homepage .search-panel-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, .8fr);
+    gap: 24px;
+    align-items: center;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+}
+
+
+/* Service dropdown */
+
+body.homepage .service-control {
+    display: block;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+body.homepage .service-control span {
+    display: block;
+    margin-bottom: 9px;
+}
+
+body.homepage .service-control select {
+    width: 100%;
+    cursor: pointer;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+body.homepage .service-control select:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, .12);
+}
+
+
+/* NHIS toggle */
+
+body.homepage .nhis-toggle {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 64px;
+    padding: 14px 16px;
+    border: 1px solid rgba(15, 118, 110, .15);
+    border-radius: 16px;
+    background: rgba(15, 118, 110, .05);
+    cursor: pointer;
+}
+
+body.homepage .nhis-toggle input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+
+/* Toggle slider */
+
+body.homepage .toggle-slider {
+    position: relative;
+    width: 48px;
+    height: 27px;
+    flex-shrink: 0;
+    border-radius: 30px;
+    background: #A9B0BC;
+    transition: background .25s ease;
+}
+
+body.homepage .toggle-slider::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, .12);
+    transition: transform .25s ease;
+}
+
+body.homepage .nhis-toggle input:checked + .toggle-slider {
+    background: var(--teal);
+}
+
+body.homepage .nhis-toggle input:checked + .toggle-slider::before {
+    transform: translateX(21px);
+}
+
+body.homepage .nhis-toggle input:focus-visible + .toggle-slider {
+    outline: 3px solid rgba(15, 118, 110, .25);
+    outline-offset: 3px;
+}
+
+body.homepage .nhis-toggle-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+body.homepage .nhis-toggle-text strong {
+    color: var(--text);
+    font-size: 14px;
+}
+
+body.homepage .nhis-toggle-text small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* ------------------------------------------------------------
+   7. RESULTS SECTION
+   ------------------------------------------------------------ */
+
+body.homepage .home-results-section {
+    margin-top: 50px;
+}
+
+body.homepage .results-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+body.homepage .results-heading h2 {
+    margin: 0;
+    font-size: 30px;
+    color: var(--text);
+}
+
+body.homepage .results-heading p {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* Live indicator */
+
+body.homepage .results-live-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 13px;
+    border: 1px solid rgba(30, 158, 90, .15);
+    border-radius: 50px;
+    background: rgba(30, 158, 90, .06);
+    color: #168A52;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+body.homepage .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #1E9E5A;
+    animation: homepagePulse 1.8s infinite;
+}
+
+
+/* Results layout */
+
+body.homepage #results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+
+/* ------------------------------------------------------------
+   8. HOSPITAL RESULT CARDS
+   Matches search.js: article.card.hospital
+   ------------------------------------------------------------ */
+
+body.homepage #results .card.hospital {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    min-width: 0;
+    padding: 24px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--card);
+    box-shadow: 0 8px 25px rgba(35, 20, 60, .04);
+    cursor: pointer;
+    animation: homepageCardIn .5s ease both;
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        border-color .25s ease;
+}
+
+
+/* Left status stripe */
+
+body.homepage #results .card.hospital::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 5px;
+    background: var(--teal);
+}
+
+body.homepage #results .card.hospital:has(.badge--few)::before {
+    background: #E08A1E;
+}
+
+body.homepage #results .card.hospital:has(.badge--none)::before {
+    background: #8A8F98;
+}
+
+
+body.homepage #results .card.hospital:hover {
+    transform: translateY(-5px);
+    border-color: rgba(75, 22, 140, .2);
+    box-shadow: 0 16px 35px rgba(35, 20, 60, .09);
+}
+
+
+/* Hospital name */
+
+body.homepage #results .card.hospital h2 {
+    margin: 0;
+    color: var(--text);
+    font-size: 21px;
+    line-height: 1.3;
+}
+
+
+/* Distance and travel information */
+
+body.homepage #results .card.hospital > p:not(.hint) {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* Availability badge */
+
+body.homepage #results .badge {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    padding: 9px 13px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* Freshness */
+
+body.homepage #results .conf {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* Action row */
+
+body.homepage #results .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+body.homepage #results .btn-row a {
+    flex: 1;
+    min-width: 110px;
+    min-height: 46px;
+    border-radius: 12px;
+    transition:
+        transform .2s ease,
+        filter .2s ease,
+        box-shadow .2s ease;
+}
+
+body.homepage #results .btn-row a:hover {
+    transform: translateY(-2px);
+}
+
+
+/* Directions button */
+
+body.homepage #results .btn-row .btn--primary {
+    background: var(--blue);
+}
+
+
+/* Expected availability hint */
+
+body.homepage #results .hint {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(224, 138, 30, .08);
+    color: #A65A00;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* Empty result */
+
+body.homepage #results > p.card {
+    grid-column: 1 / -1;
+    padding: 24px;
+    border-radius: 18px;
+    text-align: center;
+    color: var(--muted);
+}
+
+
+/* ------------------------------------------------------------
+   9. EMERGENCY SECTION
+   ------------------------------------------------------------ */
+
+body.homepage .home-emergency-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    margin-top: 50px;
+    padding: 28px 30px;
+    border: 1px solid rgba(198, 40, 40, .12);
+    border-radius: 22px;
+    background: linear-gradient(
+        115deg,
+        rgba(253, 236, 236, .8),
+        rgba(255, 255, 255, .95)
+    );
+    box-shadow: 0 10px 30px rgba(198, 40, 40, .04);
+}
+
+body.homepage .emergency-content {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+body.homepage .emergency-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    border-radius: 16px;
+    background: rgba(198, 40, 40, .1);
+    color: #C62828;
+    font-size: 22px;
+}
+
+body.homepage .emergency-content h2 {
+    margin: 0;
+    color: #9E2424;
+    font-size: 20px;
+}
+
+body.homepage .emergency-content p {
+    margin: 5px 0 0;
+    color: #7C4A4A;
+    font-size: 14px;
+}
+
+
+/* Emergency button */
+
+body.homepage .emergency-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 0 24px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: #C62828;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(198, 40, 40, .15);
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+body.homepage .emergency-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(198, 40, 40, .22);
+}
+
+
+/* ------------------------------------------------------------
+   10. DARK MODE
+   ------------------------------------------------------------ */
+
+body.dark.homepage .hero-tag {
+    background: rgba(124, 58, 237, .15);
+    border-color: rgba(124, 58, 237, .25);
+    color: #C4B5FD;
+}
+
+body.dark.homepage .hero-highlight {
+    color: #C4B5FD;
+}
+
+body.dark.homepage .hero-trust-points span {
+    color: var(--muted);
+}
+
+body.dark.homepage .hero-trust-points i {
+    color: #2DD4BF;
+}
+
+body.dark.homepage .hero-orbit {
+    border-color: rgba(196, 181, 253, .15);
+}
+
+body.dark.homepage .hero-medical-icon {
+    background: linear-gradient(135deg, #6D28D9, #8B5CF6);
+    box-shadow: 0 25px 55px rgba(124, 58, 237, .25);
+}
+
+body.dark.homepage .home-search-panel {
+    border-color: var(--border);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .15);
+}
+
+body.dark.homepage .care-chip:has(input:checked) {
+    background: rgba(124, 58, 237, .15);
+    border-color: #8B5CF6;
+    color: #C4B5FD;
+}
+
+body.dark.homepage .care-chip i {
+    color: #C4B5FD;
+}
+
+body.dark.homepage .nhis-toggle {
+    background: rgba(15, 118, 110, .12);
+    border-color: rgba(45, 212, 191, .2);
+}
+
+body.dark.homepage .toggle-slider {
+    background: #64748B;
+}
+
+body.dark.homepage .nhis-toggle input:checked + .toggle-slider {
+    background: #0F766E;
+}
+
+body.dark.homepage .results-live-indicator {
+    background: rgba(30, 158, 90, .12);
+    border-color: rgba(30, 158, 90, .25);
+    color: #6EE7B7;
+}
+
+body.dark.homepage .live-dot {
+    background: #6EE7B7;
+}
+
+body.dark.homepage #results .badge--free {
+    background: rgba(22, 138, 82, .18);
+    color: #6EE7B7;
+}
+
+body.dark.homepage #results .badge--few {
+    background: rgba(196, 122, 0, .18);
+    color: #FBBF24;
+}
+
+body.dark.homepage #results .badge--none {
+    background: rgba(148, 163, 184, .15);
+    color: #CBD5E1;
+}
+
+body.dark.homepage #results .hint {
+    background: rgba(224, 138, 30, .12);
+    color: #FBBF24;
+}
+
+body.dark.homepage .home-emergency-section {
+    background: linear-gradient(
+        115deg,
+        rgba(127, 29, 29, .25),
+        rgba(30, 41, 59, .9)
+    );
+    border-color: rgba(248, 113, 113, .2);
+}
+
+body.dark.homepage .emergency-icon {
+    background: rgba(248, 113, 113, .12);
+    color: #F87171;
+}
+
+body.dark.homepage .emergency-content h2 {
+    color: #FCA5A5;
+}
+
+body.dark.homepage .emergency-content p {
+    color: #CBD5E1;
+}
+
+
+/* ------------------------------------------------------------
+   11. ANIMATIONS
+   ------------------------------------------------------------ */
+
+@keyframes homepageFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes homepageCardIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes homepageFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes homepageOrbit {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes homepagePulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(30, 158, 90, .35);
+    }
+
+    50% {
+        box-shadow: 0 0 0 7px rgba(30, 158, 90, 0);
+    }
+}
+
+
+/* ------------------------------------------------------------
+   12. TABLET RESPONSIVENESS
+   ------------------------------------------------------------ */
+
+@media (max-width: 900px) {
+
+    body.homepage .home-main {
+        padding: 30px 20px 50px;
+    }
+
+    body.homepage .home-hero {
+        gap: 20px;
+        min-height: auto;
+    }
+
+    body.homepage .hero-decoration {
+        width: 230px;
+        height: 230px;
+        margin-right: 10px;
+    }
+
+    body.homepage .hero-orbit-one {
+        width: 190px;
+        height: 190px;
+    }
+
+    body.homepage .hero-orbit-two {
+        width: 220px;
+        height: 220px;
+    }
+
+    body.homepage .hero-medical-icon {
+        width: 100px;
+        height: 100px;
+        font-size: 43px;
+        border-radius: 26px;
+    }
+
+    body.homepage .care-chips {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body.homepage .search-panel-controls {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+
+/* ------------------------------------------------------------
+   13. MOBILE RESPONSIVENESS
+   ------------------------------------------------------------ */
+
+@media (max-width: 650px) {
+
+    body.homepage .home-main {
+        padding: 24px 15px 40px;
+    }
+
+    body.homepage .home-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 18px 0 30px;
+    }
+
+    body.homepage .hero-content {
+        width: 100%;
+    }
+
+    body.homepage .home-hero h1 {
+        margin: 18px 0 15px;
+        font-size: clamp(36px, 9vw, 48px);
+        letter-spacing: -1px;
+    }
+
+    body.homepage .hero-trust-points {
+        gap: 12px;
+    }
+
+    body.homepage .hero-trust-points span {
+        font-size: 12px;
+    }
+
+    body.homepage .hero-decoration {
+        width: 190px;
+        height: 190px;
+        margin: 0 auto;
+    }
+
+    body.homepage .hero-orbit-one {
+        width: 155px;
+        height: 155px;
+    }
+
+    body.homepage .hero-orbit-two {
+        width: 185px;
+        height: 185px;
+    }
+
+    body.homepage .hero-medical-icon {
+        width: 85px;
+        height: 85px;
+        font-size: 36px;
+        border-radius: 22px;
+    }
+
+    body.homepage .home-search-panel {
+        padding: 20px;
+        border-radius: 20px;
+    }
+
+    body.homepage .care-chips {
+        gap: 10px;
+    }
+
+    body.homepage .care-chip {
+        min-height: 85px;
+        padding: 12px 8px;
+        border-radius: 14px;
+    }
+
+    body.homepage .care-chip span {
+        font-size: 13px;
+    }
+
+    body.homepage .care-chip i {
+        font-size: 21px;
+    }
+
+    body.homepage .search-panel-controls {
+        gap: 18px;
+        margin-top: 22px;
+        padding-top: 20px;
+    }
+
+    body.homepage .home-results-section {
+        margin-top: 35px;
+    }
+
+    body.homepage .results-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    body.homepage .results-heading h2 {
+        font-size: 26px;
+    }
+
+    body.homepage #results {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    body.homepage #results .card.hospital {
+        padding: 20px;
+        border-radius: 18px;
+    }
+
+    body.homepage #results .card.hospital h2 {
+        font-size: 19px;
+    }
+
+    body.homepage .home-emergency-section {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        margin-top: 35px;
+        padding: 22px;
+    }
+
+    body.homepage .emergency-content {
+        align-items: flex-start;
+    }
+
+    body.homepage .emergency-button {
+        width: 100%;
+    }
+}
+
+
+/* ------------------------------------------------------------
+   14. SMALL PHONES
+   ------------------------------------------------------------ */
+
+@media (max-width: 380px) {
+
+    body.homepage .home-main {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    body.homepage .care-chips {
+        gap: 8px;
+    }
+
+    body.homepage .care-chip {
+        padding: 10px 5px;
+    }
+
+    body.homepage .care-chip span {
+        font-size: 12px;
+    }
+
+    body.homepage .hero-trust-points {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    body.homepage #results .btn-row {
+        flex-direction: column;
+    }
+
+    body.homepage #results .btn-row a {
+        width: 100%;
+    }
+}
+
+
+/* ------------------------------------------------------------
+   15. REDUCE MOTION FOR ACCESSIBILITY
+   ------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    body.homepage *,
+    body.homepage *::before,
+    body.homepage *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+/* =========================================
+   HOSPITAL CARD IMAGES
+========================================= */
+
+.hospital-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    border-radius: 14px;
+    margin-bottom: 16px;
+}
+
+@media (max-width: 650px) {
+  .hero-decoration { display: none; }
+}
+
+/* ===== Hamburger menu (Mimi) ===== */
+
+/* Laptop: the box is invisible, so the header looks exactly the same as before */
+.nav-toggle  { display: none; }
+.header-menu { display: contents; }
+
+/* Phone */
+@media (max-width: 650px) {
+  .header-inner { flex-wrap: wrap; }
+
+  /* Show the ☰ button on the right */
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    background: none;
+    border: 1px solid currentColor;
+    border-radius: 12px;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  /* Hide the menu until ☰ is tapped */
+  .header-menu {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px 0 4px;
+  }
+  .header-menu.open { display: flex; }
+
+  /* Items inside the open menu sit on their own rows */
+  .header-menu .main-nav,
+  .header-menu .nav-actions,
+  .header-menu .header-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+  }
+
+    .header-menu .main-nav { order: -1; }
+}
+
+@media (max-width: 650px) {
+  .hero-decoration { display: none; }
+}
+
+
+/* =========================================================
+   BEDLINK - HOSPITAL DETAILS PAGE
+   ========================================================= */
+
+.hospital-page {
+    width: min(1440px, 92%);
+    margin: 0 auto;
+    padding: 35px 0 60px;
+    color: #f8fafc;
+}
+
+/* BACK BUTTON */
+.hospital-back {
+    margin-bottom: 24px;
+}
+
+.hospital-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 24px;
+    border: 2px solid #b84aff;
+    border-radius: 40px;
+    color: #f8fafc;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.25s ease;
+}
+
+.hospital-back-btn:hover {
+    background: #6d28d9;
+    box-shadow: 0 0 18px rgba(168, 85, 247, 0.35);
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   HOSPITAL HERO
+   ========================================================= */
+
+.hospital-hero {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 35px;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.hospital-hero-image {
+    width: 100%;
+    height: 310px;
+    overflow: hidden;
+    border-radius: 24px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    background: #1e293b;
+}
+
+.hospital-hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.hospital-hero-image:hover img {
+    transform: scale(1.035);
+}
+
+.hospital-hero-info {
+    min-width: 0;
+}
+
+.hospital-title-wrap {
+    display: flex;
+    align-items: stretch;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.hospital-title-accent {
+    flex-shrink: 0;
+    width: 9px;
+    border-radius: 20px;
+    background: linear-gradient(
+        180deg,
+        #d946ef,
+        #7c3aed
+    );
+}
+
+.hospital-title-wrap h1 {
+    margin: 0;
+    font-size: clamp(1.8rem, 3vw, 3rem);
+    line-height: 1.15;
+    font-weight: 800;
+    color: #f8fafc;
+}
+
+.hospital-location-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px 22px;
+    margin-bottom: 28px;
+    color: #cbd5e1;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.hospital-distance {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hospital-distance i {
+    color: #a5b4fc;
+}
+
+.hospital-live-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 15px;
+    border: 1px solid #10b981;
+    border-radius: 50px;
+    background: rgba(16, 185, 129, 0.08);
+    color: #f1f5f9;
+    font-size: 0.95rem;
+}
+
+.live-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 10px #10b981;
+}
+
+
+/* HERO ACTION BUTTONS */
+
+.hospital-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.hospital-call-btn,
+.hospital-directions-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 65px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 750;
+    transition: 0.25s ease;
+}
+
+.hospital-call-btn {
+    color: #f8fafc;
+    border: 2px solid #c946f7;
+    background: transparent;
+}
+
+.hospital-call-btn:hover {
+    background: rgba(192, 38, 211, 0.12);
+    box-shadow: 0 0 20px rgba(192, 38, 211, 0.2);
+    transform: translateY(-2px);
+}
+
+.hospital-directions-btn {
+    color: white;
+    border: 1px solid transparent;
+    background: linear-gradient(
+        120deg,
+        #9333ea,
+        #6d28d9,
+        #a855f7
+    );
+    box-shadow: 0 6px 20px rgba(109, 40, 217, 0.2);
+}
+
+.hospital-directions-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(147, 51, 234, 0.35);
+}
+
+
+/* =========================================================
+   AVAILABILITY LAYOUT
+   ========================================================= */
+
+.hospital-availability {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 32px;
+}
+
+.availability-panel {
+    position: relative;
+    overflow: hidden;
+    padding: 24px;
+    border: 1px solid rgba(168, 85, 247, 0.55);
+    border-radius: 25px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(31, 41, 65, 0.96),
+            rgba(15, 23, 42, 0.98)
+        );
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.12),
+        inset 0 0 25px rgba(124, 58, 237, 0.04);
+}
+
+.availability-panel::before {
+    content: "";
+    position: absolute;
+    top: -80px;
+    right: -60px;
+    width: 220px;
+    height: 150px;
+    border-radius: 50%;
+    background: rgba(139, 92, 246, 0.09);
+    filter: blur(35px);
+    pointer-events: none;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.panel-heading h2 {
+    margin: 0;
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: #f8fafc;
+}
+
+.panel-icon {
+    font-size: 2rem;
+}
+
+.beds-icon {
+    color: #22d3ee;
+}
+
+.blood-icon {
+    color: #22d3ee;
+}
+
+
+/* =========================================================
+   BED AVAILABILITY
+   ========================================================= */
+
+.bed-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.bed-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.bed-row:last-child {
+    border-bottom: none;
+}
+
+.bed-type {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: #f8fafc;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.bed-type i {
+    width: 35px;
+    text-align: center;
+    font-size: 1.45rem;
+    color: #d946ef;
+}
+
+.bed-row:nth-child(1) .bed-type i {
+    color: #c084fc;
+}
+
+.bed-row:nth-child(2) .bed-type i {
+    color: #e879f9;
+}
+
+.bed-row:nth-child(3) .bed-type i {
+    color: #d946ef;
+}
+
+.bed-row:nth-child(4) .bed-type i {
+    color: #c084fc;
+}
+
+.bed-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 150px;
+    padding: 10px 18px;
+    border-radius: 50px;
+    font-weight: 800;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.bed-count-good {
+    color: #d1fae5;
+    border: 1px solid #10b981;
+    background: linear-gradient(
+        90deg,
+        rgba(16, 185, 129, 0.2),
+        rgba(5, 150, 105, 0.25)
+    );
+    box-shadow: inset 0 0 12px rgba(16, 185, 129, 0.08);
+}
+
+.bed-count-low {
+    color: #fef3c7;
+    border: 1px solid #f59e0b;
+    background: linear-gradient(
+        90deg,
+        rgba(245, 158, 11, 0.2),
+        rgba(217, 119, 6, 0.15)
+    );
+}
+
+.bed-count-none {
+    color: #e2e8f0;
+    border: 1px solid #64748b;
+    background: rgba(100, 116, 139, 0.25);
+}
+
+
+/* =========================================================
+   BLOOD AVAILABILITY
+   ========================================================= */
+
+.blood-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.blood-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 95px;
+    padding: 12px 8px;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    border-radius: 18px;
+    background: rgba(30, 41, 59, 0.55);
+    text-align: center;
+    transition: 0.25s ease;
+}
+
+.blood-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(34, 211, 238, 0.6);
+}
+
+.blood-type {
+    font-size: 1.65rem;
+    font-weight: 850;
+    color: #f8fafc;
+}
+
+.blood-status {
+    display: inline-block;
+    font-weight: 800;
+    font-size: 1rem;
+}
+
+.blood-good .blood-status {
+    color: #6ee7b7;
+    text-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+}
+
+.blood-low .blood-status {
+    color: #facc15;
+    text-shadow: 0 0 10px rgba(234, 179, 8, 0.2);
+}
+
+.blood-very-low .blood-status {
+    color: #fb7185;
+    text-shadow: 0 0 10px rgba(244, 63, 94, 0.25);
+}
+
+.blood-none .blood-status {
+    color: #cbd5e1;
+}
+
+
+/* =========================================================
+   EMERGENCY BANNER
+   ========================================================= */
+
+.hospital-emergency {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 25px;
+    padding: 25px 35px;
+    margin-top: 25px;
+    border: 1px solid rgba(244, 63, 94, 0.7);
+    border-radius: 25px;
+    background:
+        linear-gradient(
+            100deg,
+            rgba(136, 19, 64, 0.65),
+            rgba(38, 25, 53, 0.95)
+        );
+    box-shadow:
+        inset 0 0 25px rgba(244, 63, 94, 0.07),
+        0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.emergency-icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 115px;
+    height: 100px;
+    border-right: 2px solid rgba(251, 113, 133, 0.55);
+    color: #fb7185;
+    font-size: 3.7rem;
+}
+
+.emergency-message h2 {
+    margin: 0;
+    color: #f8fafc;
+    font-size: clamp(1.5rem, 3vw, 2.4rem);
+    font-weight: 850;
+}
+
+.emergency-call-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-width: 230px;
+    padding: 18px 30px;
+    border-radius: 20px;
+    color: white;
+    background: linear-gradient(
+        100deg,
+        #f43f5e,
+        #e11d48
+    );
+    font-size: 1.2rem;
+    font-weight: 850;
+    text-decoration: none;
+    box-shadow: 0 8px 25px rgba(225, 29, 72, 0.25);
+    transition: 0.25s ease;
+}
+
+.emergency-call-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(244, 63, 94, 0.4);
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .hospital-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hospital-hero-image {
+        height: 350px;
+    }
+
+    .hospital-availability {
+        grid-template-columns: 1fr;
+    }
+
+    .hospital-emergency {
+        grid-template-columns: auto 1fr;
+    }
+
+    .emergency-call-btn {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .hospital-page {
+        width: 94%;
+        padding-top: 20px;
+    }
+
+    .hospital-hero-image {
+        height: 230px;
+    }
+
+    .hospital-title-wrap h1 {
+        font-size: 1.8rem;
+    }
+
+    .hospital-location-info {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hospital-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .hospital-call-btn,
+    .hospital-directions-btn {
+        min-height: 55px;
+    }
+
+    .availability-panel {
+        padding: 18px;
+    }
+
+    .panel-heading h2 {
+        font-size: 1.35rem;
+    }
+
+    .bed-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .bed-count {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .blood-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hospital-emergency {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 25px 20px;
+    }
+
+    .emergency-icon-wrap {
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 2px solid rgba(251, 113, 133, 0.4);
+        padding-bottom: 15px;
+    }
+
+    .emergency-message h2 {
+        font-size: 1.5rem;
+    }
+
+    .emergency-call-btn {
+        min-width: 0;
+    }
+
+}
+
+/* =========================================================
+   HOSPITAL DETAILS PAGE
+   ========================================================= */
+
+.page-hospital {
+    background: #0b1228;
+    color: #f8fafc;
+}
+
+.hospital-page {
+    width: min(1440px, 94%);
+    margin: auto;
+    padding: 24px 0 40px;
+}
+
+/* Back button */
+.hospital-back {
+    margin-bottom: 24px;
+}
+
+.hospital-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 24px;
+    border: 2px solid #b44aff;
+    border-radius: 30px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    transition: .25s ease;
+}
+
+.hospital-back-btn:hover {
+    background: #6d28d9;
+    transform: translateX(-3px);
+}
+
+/* HERO */
+.hospital-hero {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 32px;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.hospital-hero-image {
+    width: 100%;
+    height: 340px;
+    overflow: hidden;
+    border-radius: 24px;
+    border: 1px solid rgba(255,255,255,.12);
+    background: #1c2940;
+}
+
+.hospital-hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.hospital-hero-info {
+    min-width: 0;
+}
+
+.hospital-title-wrap {
+    display: flex;
+    align-items: stretch;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.hospital-title-accent {
+    width: 10px;
+    min-width: 10px;
+    border-radius: 20px;
+    background: linear-gradient(#d946ef, #7c3aed);
+}
+
+.hospital-title-wrap h1 {
+    margin: 0;
+    font-size: clamp(28px, 3.2vw, 44px);
+    line-height: 1.15;
+    font-weight: 800;
+}
+
+.hospital-location-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.hospital-distance {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #cbd5e1;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.hospital-distance i {
+    color: #a5b4fc;
+}
+
+.hospital-live-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    border: 1px solid #10b981;
+    border-radius: 30px;
+    background: rgba(16,185,129,.10);
+    color: #6ee7b7;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.live-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 10px #10b981;
+}
+
+/* HERO BUTTONS */
+.hospital-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.hospital-call-btn,
+.hospital-directions-btn {
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 800;
+    transition: .25s ease;
+}
+
+.hospital-call-btn {
+    color: #fff;
+    border: 2px solid #c44cff;
+    background: transparent;
+}
+
+.hospital-call-btn:hover {
+    background: rgba(168,85,247,.15);
+}
+
+.hospital-directions-btn {
+    color: #fff;
+    background: linear-gradient(135deg, #9333ea, #6d28d9);
+    border: 1px solid #a855f7;
+}
+
+.hospital-directions-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(124,58,237,.3);
+}
+
+/* AVAILABILITY GRID */
+.hospital-availability {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.availability-panel {
+    border: 1px solid rgba(168,85,247,.5);
+    border-radius: 24px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #16223b, #111b31);
+    box-shadow: 0 10px 30px rgba(0,0,0,.15);
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    background: linear-gradient(110deg, rgba(124,58,237,.25), rgba(20,184,166,.12));
+}
+
+.panel-heading h2 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.panel-icon {
+    font-size: 30px;
+}
+
+.beds-icon {
+    color: #22d3ee;
+}
+
+.blood-icon {
+    color: #22d3ee;
+}
+
+/* BED ROWS */
+.bed-list {
+    padding: 8px 20px 20px;
+}
+
+.bed-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 4px;
+    border-bottom: 1px solid rgba(148,163,184,.3);
+}
+
+.bed-row:last-child {
+    border-bottom: none;
+}
+
+.bed-ward-name {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.bed-ward-icon {
+    width: 36px;
+    text-align: center;
+    font-size: 24px;
+    color: #d946ef;
+}
+
+.bed-count {
+    padding: 9px 18px;
+    min-width: 125px;
+    text-align: center;
+    border-radius: 30px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.bed-count--available {
+    background: rgba(34,197,94,.2);
+    color: #4ade80;
+    border: 1px solid #22c55e;
+}
+
+.bed-count--low {
+    background: rgba(234,179,8,.2);
+    color: #facc15;
+    border: 1px solid #eab308;
+}
+
+.bed-count--none {
+    background: rgba(148,163,184,.2);
+    color: #cbd5e1;
+    border: 1px solid #64748b;
+}
+
+/* BLOOD GRID */
+.blood-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding: 20px;
+}
+
+.blood-card {
+    min-height: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #475569;
+    border-radius: 16px;
+    background: rgba(15,23,42,.65);
+    gap: 6px;
+}
+
+.blood-type {
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.blood-status {
+    font-weight: 800;
+    font-size: 14px;
+}
+
+.blood-status--good {
+    color: #4ade80;
+}
+
+.blood-status--low {
+    color: #facc15;
+}
+
+.blood-status--very-low {
+    color: #fb7185;
+}
+
+.blood-status--none {
+    color: #cbd5e1;
+}
+
+/* EMERGENCY BANNER */
+.hospital-emergency {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 24px 35px;
+    border: 1px solid #ec4899;
+    border-radius: 24px;
+    background: linear-gradient(110deg, #4c163b, #1e293b);
+    box-shadow: 0 10px 30px rgba(0,0,0,.15);
+}
+
+.emergency-icon-wrap {
+    width: 110px;
+    min-width: 110px;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 2px solid rgba(244,114,182,.5);
+    color: #fb7185;
+    font-size: 45px;
+}
+
+.emergency-message {
+    flex: 1;
+}
+
+.emergency-message h2 {
+    margin: 0;
+    font-size: clamp(22px, 3vw, 36px);
+    font-weight: 900;
+}
+
+.emergency-call-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 18px 35px;
+    min-width: 220px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #f43f5e, #e11d48);
+    color: #fff;
+    font-size: 22px;
+    font-weight: 900;
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+.emergency-call-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(225,29,72,.3);
+}
+
+/* RESPONSIVE */
+@media (max-width: 950px) {
+    .hospital-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hospital-hero-image {
+        height: 300px;
+    }
+
+    .hospital-availability {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .hospital-page {
+        width: 92%;
+        padding-top: 18px;
+    }
+
+    .hospital-hero-image {
+        height: 220px;
+        border-radius: 18px;
+    }
+
+    .hospital-title-wrap h1 {
+        font-size: 28px;
+    }
+
+    .hospital-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .hospital-actions a {
+        min-height: 55px;
+    }
+
+    .panel-heading h2 {
+        font-size: 21px;
+    }
+
+    .bed-row {
+        flex-wrap: wrap;
+    }
+
+    .bed-ward-name {
+        font-size: 17px;
+    }
+
+    .bed-count {
+        min-width: 100px;
+        font-size: 13px;
+    }
+
+    .blood-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hospital-emergency {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px 20px;
+    }
+
+    .emergency-icon-wrap {
+        width: 100%;
+        height: auto;
+        min-width: 0;
+        border-right: none;
+        border-bottom: 2px solid rgba(244,114,182,.5);
+        padding-bottom: 15px;
+    }
+
+    .emergency-call-btn {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* =========================================================
+   HOSPITAL PAGE - LIGHT MODE (Mimi)
+   Used when the dark-mode button is OFF (body has no .dark class)
+   ========================================================= */
+body.page-hospital:not(.dark) {
+    background: var(--bg);
+    color: var(--text);
+}
+
+body.page-hospital:not(.dark) .hospital-back-btn,
+body.page-hospital:not(.dark) .hospital-call-btn {
+    color: var(--blue);
+}
+
+body.page-hospital:not(.dark) .hospital-back-btn:hover {
+    color: #fff;
+}
+
+body.page-hospital:not(.dark) .hospital-hero-image {
+    background: var(--card);
+    border-color: var(--border);
+}
+
+body.page-hospital:not(.dark) .hospital-distance       { color: var(--muted); }
+body.page-hospital:not(.dark) .hospital-distance i     { color: var(--blue); }
+body.page-hospital:not(.dark) .hospital-live-status    { color: var(--green); }
+
+/* Panels */
+body.page-hospital:not(.dark) .availability-panel {
+    background: var(--card);
+    border-color: var(--border);
+    box-shadow: 0 10px 30px rgba(75, 22, 140, .08);
+}
+
+body.page-hospital:not(.dark) .panel-heading {
+    background: linear-gradient(110deg, rgba(124, 58, 237, .12), rgba(20, 184, 166, .08));
+}
+
+body.page-hospital:not(.dark) .beds-icon,
+body.page-hospital:not(.dark) .blood-icon      { color: var(--teal); }
+body.page-hospital:not(.dark) .bed-row         { border-bottom-color: var(--border); }
+body.page-hospital:not(.dark) .bed-ward-icon   { color: #a21caf; }
+
+/* Bed badges: darker text so it is easy to read on white */
+body.page-hospital:not(.dark) .bed-count--available { color: var(--green); }
+body.page-hospital:not(.dark) .bed-count--low       { color: var(--orange); }
+body.page-hospital:not(.dark) .bed-count--none      { color: var(--grey); }
+
+/* Blood cards */
+body.page-hospital:not(.dark) .blood-card {
+    background: var(--bg);
+    border-color: var(--border);
+}
+body.page-hospital:not(.dark) .blood-status--good     { color: var(--green); }
+body.page-hospital:not(.dark) .blood-status--low      { color: var(--orange); }
+body.page-hospital:not(.dark) .blood-status--very-low { color: var(--red); }
+body.page-hospital:not(.dark) .blood-status--none     { color: var(--grey); }
+
+/* Urgent banner */
+body.page-hospital:not(.dark) .hospital-emergency {
+    background: linear-gradient(110deg, var(--red-soft), var(--card));
+}
+body.page-hospital:not(.dark) .emergency-icon-wrap { color: var(--red); }
+
+/* Light mode: text that was still white */
+body.page-hospital:not(.dark) .hospital-title-wrap h1,
+body.page-hospital:not(.dark) .panel-heading h2,
+body.page-hospital:not(.dark) .bed-ward-name,
+body.page-hospital:not(.dark) .blood-type,
+body.page-hospital:not(.dark) .emergency-message h2 {
+    color: var(--text);
+}
