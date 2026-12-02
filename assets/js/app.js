@@ -248,6 +248,8 @@ const HOSPITAL_IMAGES = {
   'tema general hospital': '/bedlink/assets/img/hospitals/tema-general.jpg',
   'pentecost hospital': '/bedlink/assets/img/hospitals/pentecost-hospital.jpg',
   'ga east municipal hospital': '/bedlink/assets/img/hospitals/ga-east.jpg',
+    'nyaho medical centre': '/bedlink/assets/img/hospitals/nyaho-clinic.jpg',
+  'lister hospital': '/bedlink/assets/img/hospitals/lister-hospital.jpg',
 };
 
 const DEFAULT_HOSPITAL_IMAGE =
