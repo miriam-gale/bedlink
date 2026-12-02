@@ -3714,3 +3714,258 @@ body.dark.error-403-page .error-page p a { color: #C4B5FD; }
     }
         .amb #town { margin-bottom: 16px; }  /* space before "Ward needed" */
 }
+
+/* =========================================
+   AMBULANCE MATCH RESULTS (results.php)
+========================================= */
+
+.amb-results {
+    padding-top: 20px;
+    padding-bottom: 32px;
+}
+
+/* Page header */
+.amb-results__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding: 16px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.amb-results__title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.amb-results__hero-img {
+    width: 88px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.amb-results__header h1 {
+    margin: 0;
+    font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+    color: var(--text);
+}
+
+.amb-results__radius {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--blue);
+    font-size: 0.9rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+body.dark .amb-results__radius {
+    color: #C4B5FD;
+}
+
+/* Results list */
+.amb-results__list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Empty state */
+.amb-results__empty {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 20px;
+    text-align: center;
+}
+
+.amb-results__empty p {
+    margin: 0 0 12px;
+    color: var(--text);
+    font-size: 1rem;
+}
+
+#amb-coordinator {
+    color: var(--orange);
+    font-weight: 700;
+}
+
+/* Hospital match card */
+.amb-card {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 20px;
+    padding: 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Optional modifiers you can toggle in amb-results.js */
+.amb-card.amb-card--best {
+    border: 2px solid var(--green);
+}
+
+.amb-card.amb-card--urgent {
+    border-left: 6px solid var(--red);
+}
+
+/* Photo */
+.amb-card__photo-wrap {
+    width: 180px;
+    height: 124px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.amb-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Body & metrics */
+.amb-card__body {
+    min-width: 0;
+}
+
+.amb-card__name {
+    margin: 0 0 4px;
+    font-size: 1.25rem;
+    color: var(--text);
+}
+
+.amb-card__town {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.amb-card__metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+}
+
+.amb-card__metrics > div {
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+}
+
+.amb-card__metrics dt {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.amb-card__metrics dd {
+    margin: 2px 0 0;
+    font-family: var(--display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.amb-card__eta {
+    color: var(--green) !important;
+}
+
+/* Action buttons */
+.amb-card__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 150px;
+}
+
+.amb-card__actions .btn {
+    width: 100%;
+}
+
+/* Tablet */
+@media (max-width: 860px) {
+    .amb-card {
+        grid-template-columns: 140px minmax(0, 1fr);
+    }
+
+    .amb-card__photo-wrap {
+        width: 140px;
+        height: 105px;
+    }
+
+    .amb-card__actions {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        flex-wrap: wrap;
+        min-width: 0;
+    }
+
+    .amb-card__actions .btn {
+        flex: 1 1 140px;
+        width: auto;
+    }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+    .amb-results__header {
+        padding: 14px;
+    }
+
+    .amb-results__hero-img {
+        width: 68px;
+        height: 48px;
+    }
+
+    .amb-card {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 14px;
+    }
+
+    .amb-card__photo-wrap {
+        width: 100%;
+        height: 165px;
+    }
+
+    .amb-card__metrics {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .amb-card__actions {
+        flex-direction: column;
+    }
+
+    .amb-card__actions .btn {
+        width: 100%;
+        flex: none;
+    }
+}
