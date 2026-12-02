@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../includes/auth.php';
-// requireRole(['ambulance_crew', 'community_driver']);
+requireRole(['ambulance_crew', 'doctor', 'midwife', 'coordinator']);   // same roles as api/match.php and api/hold.php
 
 $pageTitle = 'Ambulance';
 $bodyClass = 'dark';
@@ -19,7 +19,7 @@ require __DIR__ . '/../includes/header.php';
         </div>
 
         <img
-            src="/bedlink/assets/img/ambulance-hero.png"
+            src="/bedlink/assets/img/ambulance-hero.jpg"
             alt="<?= e(t('amb.hero_alt')) ?>"
             class="amb-hero-image"
         >
@@ -32,19 +32,18 @@ require __DIR__ . '/../includes/header.php';
         <?= e(t('amb.gps_wait')) ?>
     </p>
 
-    <label for="town">
-        <?= e(t('amb.choose_town')) ?>
-</label>
-
+    <!-- Shown only when GPS fails (ambulance.js un-hides it) -->
+    <div id="town-box" hidden>
+        <label for="town"><?= e(t('amb.choose_town')) ?></label>
         <input
             id="town"
             type="text"
             list="towns"
             autocomplete="off"
-                        placeholder="<?= e(t('amb.town')) ?>"
+            placeholder="<?= e(t('amb.town')) ?>"
         >
-
         <datalist id="towns"></datalist>
+    </div>
     
 
 

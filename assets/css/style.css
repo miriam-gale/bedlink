@@ -4921,3 +4921,1390 @@ body.dark.homepage .emergency-content p {
 @media (max-width: 650px) {
   .hero-decoration { display: none; }
 }
+
+/* ==========================================================
+   BEDLINK — AMBULANCE RESULTS: BASE CARD LAYOUT
+   (the base rules lived in amb-results.css, which is not in the repo;
+   the overrides further down in this file build on these)
+   ========================================================== */
+
+.amb-results {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+.amb-results__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.amb-results__header h1 {
+    margin: 0;
+    font-size: clamp(24px, 3.5vw, 34px);
+}
+
+.amb-results__radius {
+    display: inline-block;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.amb-results__list {
+    display: grid;
+    gap: 16px;
+}
+
+.amb-results__empty {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+}
+
+.amb-results__empty[hidden] {
+    display: none;
+}
+
+/* One hospital card: photo | details | buttons */
+.amb-card {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) auto;
+    align-items: stretch;
+    gap: 18px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    color: var(--text);
+}
+
+.amb-card__photo-wrap {
+    width: 220px;
+    min-height: 150px;
+    overflow: hidden;
+    background: var(--bg);
+}
+
+.amb-card__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 150px;
+    max-height: 190px;
+    object-fit: cover;
+}
+
+.amb-card__body {
+    min-width: 0;
+    padding: 16px 0;
+}
+
+.amb-card__name {
+    margin: 0 0 4px;
+    font-size: 20px;
+    line-height: 1.25;
+}
+
+.amb-card__town {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.amb-card__metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+}
+
+.amb-card__metrics dt {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.amb-card__metrics dd {
+    margin: 2px 0 0;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.amb-card__actions {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    min-width: 150px;
+    padding: 16px 16px 16px 0;
+}
+
+/* Tablet and phone: stack photo, details, buttons */
+@media (max-width: 760px) {
+    .amb-card {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    .amb-card__photo-wrap {
+        width: 100%;
+        min-height: 0;
+    }
+    .amb-card__image {
+        min-height: 0;
+        height: 170px;
+        max-height: none;
+    }
+    .amb-card__body {
+        padding: 14px 16px 6px;
+    }
+    .amb-card__actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        padding: 8px 16px 16px;
+    }
+    .amb-card__actions .btn {
+        flex: 1 1 110px;
+    }
+}
+
+/* ==========================================================
+   BEDLINK — AMBULANCE RESULTS (LIGHT & DARK MODE)
+   ========================================================== */
+
+body:not(.dark) {
+    background: var(--bg, #f4f0ff);
+    color: var(--text, #171329);
+}
+
+body.dark {
+    background: var(--bg, #111827);
+    color: var(--text, #f8fafc);
+}
+
+.amb-results__title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.amb-results__hero-img {
+    width: 76px;
+    height: 48px;
+    max-width: 76px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+    display: block;
+}
+
+/* Remove red border on hospital result cards */
+.amb-card,
+.amb-card--urgent,
+.amb-card--alert,
+.amb-card.is-urgent {
+    border-color: var(--border);
+    outline: none;
+}
+
+/* Disable ::before glyph on ETA so broken mojibake never appears */
+.amb-card__eta::before {
+    content: none;
+    display: none;
+}
+
+/* Full-body light mode surface & contrast consistency */
+body:not(.dark) .amb-results,
+body:not(.dark) .amb-card,
+body:not(.dark) .amb-results__radius,
+body:not(.dark) .amb-results__empty,
+body:not(.dark) .amb-card__metrics > div {
+    background: var(--card, #ffffff);
+    color: var(--text, #171329);
+    border-color: var(--border, #e5ddf2);
+}
+
+body:not(.dark) .amb-card__metrics > div {
+    background: var(--bg, #f4f0ff);
+}
+
+body:not(.dark) .amb-card__town,
+body:not(.dark) .amb-results__radius,
+body:not(.dark) .amb-card__metrics dt {
+    color: var(--muted, #625b73);
+}
+
+body:not(.dark) .amb-card__beds,
+body:not(.dark) [class*="amb-card__bed"],
+body:not(.dark) [class*="amb-result__bed"],
+body:not(.dark) [class*="bed-count"] {
+    color: var(--text, #171329);
+    background: var(--bg, #f4f0ff);
+    border: 1px solid var(--border, #d8cfe8);
+}
+
+body:not(.dark) .amb-card__alert,
+body:not(.dark) [class*="amb-card__alert"],
+body:not(.dark) [class*="amb-result__alert"],
+body:not(.dark) [class*="alert-badge"],
+body:not(.dark) [class*="coordinator"] {
+    color: #8a1538;
+    background: #ffe4ec;
+    border: 1px solid #f7b2c6;
+}
+
+/* ==========================================================
+   BEDLINK — AMBULANCE HANDOVER PAGE (LIGHT & DARK MODE)
+   ========================================================== */
+
+.amb-handover {
+    --ho-bg: #f4f0ff;
+    --ho-surface: #ffffff;
+    --ho-surface-soft: #f8f6fc;
+    --ho-border: #e2daef;
+    --ho-text: #171329;
+    --ho-muted: #5e5873;
+    --ho-accent-red: #e12d4b;
+    --ho-accent-red-hover: #c9223e;
+    --ho-green-bg: linear-gradient(90deg, rgba(16, 138, 79, 0.14) 0%, rgba(16, 138, 79, 0.06) 100%);
+    --ho-green-border: rgba(16, 138, 79, 0.45);
+    --ho-green-text: #0f7a46;
+    --ho-green-badge: #22c55e;
+    --ho-btn-outline-border: #94a3b8;
+
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 32px 20px 56px;
+    color: var(--ho-text);
+}
+
+body.dark .amb-handover,
+[data-theme="dark"] .amb-handover {
+    --ho-bg: #111622;
+    --ho-surface: #171d2b;
+    --ho-surface-soft: #1d2536;
+    --ho-border: #2a3449;
+    --ho-text: #f8fafc;
+    --ho-muted: #9aa6bd;
+    --ho-green-bg: linear-gradient(90deg, #175c38 0%, #14362a 100%);
+    --ho-green-border: #258552;
+    --ho-green-text: #4ade80;
+    --ho-green-badge: #4ade80;
+    --ho-btn-outline-border: #43577a;
+}
+
+body.dark {
+    background: var(--bg, #111622);
+    color: var(--text, #f8fafc);
+}
+
+/* ── Top Header Row ─────────────────────────────────────── */
+.amb-ho-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.amb-ho-header__icon {
+    width: 64px;
+    height: 64px;
+    color: var(--ho-accent-red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.amb-ho-header__icon svg {
+    width: 58px;
+    height: 58px;
+}
+
+.amb-ho-header__divider {
+    width: 1px;
+    height: 58px;
+    background: var(--ho-border);
+    flex-shrink: 0;
+}
+
+.amb-ho-header__text h1 {
+    margin: 0 0 4px;
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ho-text);
+}
+
+.amb-ho-header__text p {
+    margin: 0;
+    font-size: 0.98rem;
+    color: var(--ho-muted);
+}
+
+/* ── Green Confirmation Banner ──────────────────────────── */
+.amb-ho-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 22px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    background: var(--ho-green-bg);
+    border: 1px solid var(--ho-green-border);
+}
+
+.amb-ho-banner__left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.amb-ho-check-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--ho-green-badge);
+    color: #0b2416;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.amb-ho-check-badge svg {
+    width: 22px;
+    height: 22px;
+}
+
+.amb-ho-check-badge--sm {
+    width: 34px;
+    height: 34px;
+}
+
+.amb-ho-check-badge--sm svg {
+    width: 17px;
+    height: 17px;
+}
+
+.amb-ho-banner__title {
+    margin: 0 0 3px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--ho-green-text);
+}
+
+.amb-ho-banner__sub {
+    margin: 0;
+    font-size: 0.93rem;
+    color: var(--ho-text);
+    opacity: 0.9;
+}
+
+.amb-ho-banner__ref {
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.08);
+    border: 1px solid var(--ho-green-border);
+    font-size: 0.88rem;
+    color: var(--ho-text);
+    white-space: nowrap;
+}
+
+body.dark .amb-ho-banner__ref {
+    background: rgba(15, 23, 42, 0.45);
+}
+
+/* ── Main Two-Column Details Grid ───────────────────────── */
+.amb-ho-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.amb-ho-card {
+    background: var(--ho-surface);
+    border: 1px solid var(--ho-border);
+    border-radius: 14px;
+    padding: 20px 22px;
+}
+
+.amb-ho-card__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--ho-border);
+}
+
+.amb-ho-card__head-icon {
+    width: 22px;
+    height: 22px;
+    color: var(--ho-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.amb-ho-card__head-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.amb-ho-card__head h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ho-text);
+}
+
+/* ── Hospital Details Card ──────────────────────────────── */
+.amb-ho-hospital {
+    display: flex;
+    align-items: stretch;
+    gap: 18px;
+}
+
+.amb-ho-hospital__img {
+    width: 175px;
+    height: 155px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--ho-border);
+    flex-shrink: 0;
+}
+
+.amb-ho-hospital__info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    min-width: 0;
+}
+
+.amb-ho-hospital__name {
+    margin: 0 0 6px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--ho-text);
+}
+
+.amb-ho-hospital__town {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 16px;
+    font-size: 0.95rem;
+    color: var(--ho-muted);
+}
+
+.amb-ho-hospital__town svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.amb-ho-hospital__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ho-border);
+}
+
+.amb-ho-stat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.amb-ho-stat__icon {
+    width: 24px;
+    height: 24px;
+    color: var(--ho-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.amb-ho-stat__icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.amb-ho-stat__icon--blood {
+    color: var(--ho-accent-red);
+}
+
+.amb-ho-stat__label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--ho-muted);
+}
+
+.amb-ho-stat__value {
+    display: block;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--ho-text);
+}
+
+/* ── Patient Details Card ───────────────────────────────── */
+.amb-ho-patient-list {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.amb-ho-patient-row {
+    display: grid;
+    grid-template-columns: 145px 1fr;
+    align-items: center;
+    gap: 12px;
+}
+
+.amb-ho-patient-row dt {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.92rem;
+    color: var(--ho-muted);
+}
+
+.amb-ho-row-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--ho-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.amb-ho-row-icon svg {
+    width: 17px;
+    height: 17px;
+}
+
+.amb-ho-row-icon--blood {
+    color: var(--ho-accent-red);
+}
+
+.amb-ho-patient-row dd {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--ho-text);
+}
+
+/* ── Bottom Three-Column Status Strip ───────────────────── */
+.amb-ho-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: var(--ho-surface);
+    border: 1px solid var(--ho-border);
+    border-radius: 14px;
+    margin-bottom: 26px;
+    overflow: hidden;
+}
+
+.amb-ho-strip__item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 22px;
+}
+
+.amb-ho-strip__item + .amb-ho-strip__item {
+    border-left: 1px solid var(--ho-border);
+}
+
+.amb-ho-strip__icon {
+    width: 34px;
+    height: 34px;
+    color: var(--ho-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.amb-ho-strip__icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+.amb-ho-strip__label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--ho-muted);
+    margin-bottom: 3px;
+}
+
+.amb-ho-strip__value {
+    display: block;
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--ho-text);
+}
+
+.amb-ho-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--ho-green-text);
+    background: rgba(34, 197, 94, 0.14);
+    border: 1px solid var(--ho-green-border);
+}
+
+/* ── Bottom Action Buttons ──────────────────────────────── */
+.amb-ho-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.amb-ho-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 24px;
+    border-radius: 10px;
+    font-size: 0.96rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.amb-ho-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.amb-ho-btn--secondary {
+    background: transparent;
+    color: var(--ho-text);
+    border: 1px solid var(--ho-btn-outline-border);
+}
+
+.amb-ho-btn--secondary:hover {
+    background: var(--ho-surface-soft);
+}
+
+.amb-ho-btn--primary {
+    background: var(--ho-accent-red);
+    color: #ffffff;
+    border: 1px solid var(--ho-accent-red);
+}
+
+.amb-ho-btn--primary:hover {
+    background: var(--ho-accent-red-hover);
+    border-color: var(--ho-accent-red-hover);
+}
+
+/* ── Responsive Layout ──────────────────────────────────── */
+@media (max-width: 900px) {
+    .amb-ho-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .amb-ho-strip {
+        grid-template-columns: 1fr;
+    }
+
+    .amb-ho-strip__item + .amb-ho-strip__item {
+        border-left: none;
+        border-top: 1px solid var(--ho-border);
+    }
+}
+
+@media (max-width: 600px) {
+    .amb-ho-banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .amb-ho-hospital {
+        flex-direction: column;
+    }
+
+    .amb-ho-hospital__img {
+        width: 100%;
+        height: 170px;
+    }
+
+    .amb-ho-patient-row {
+        grid-template-columns: 120px 1fr;
+    }
+
+    .amb-ho-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+}
+
+/* ── Print Clean-up for "Print Summary" ─────────────────── */
+@media print {
+    header,
+    footer,
+    .amb-ho-actions {
+        display: none !important;
+    }
+
+    .amb-handover {
+        padding: 0;
+        color: #000000;
+    }
+}
+
+/* ==========================================================
+   JEFF — ACTIVE AMBULANCE TRIP SCREEN (.amb-trip)
+   ========================================================== */
+
+.amb-trip {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 20px;
+    padding-bottom: 36px;
+    color: var(--text);
+}
+
+.amb-trip__card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 20px;
+    color: var(--text);
+}
+
+.amb-trip__hospital-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    overflow: hidden;
+}
+
+.amb-trip__hospital-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    z-index: 1;
+}
+
+.amb-trip__hospital-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.amb-trip__hospital-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.amb-trip__hospital-name {
+    margin: 0 0 6px;
+    font-size: 1.45rem;
+    line-height: 1.2;
+    color: var(--text);
+}
+
+.amb-trip__bed-line {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.amb-trip__bed-icon {
+    width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.amb-trip__bed-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.amb-trip__decor-img {
+    max-width: 180px;
+    max-height: 92px;
+    width: auto;
+    height: auto;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.amb-trip__decor-img--road {
+    align-self: flex-end;
+    max-width: 220px;
+    max-height: 110px;
+}
+
+.amb-trip__progress-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.amb-trip__timer-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--text);
+}
+
+.amb-trip__timer-icon {
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+}
+
+.amb-trip__timer-icon svg {
+    width: 44px;
+    height: 44px;
+}
+
+.amb-trip__timer-caption {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.amb-trip__countdown {
+    display: block;
+    font-size: 2.25rem;
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--text);
+}
+
+.amb-trip__timer-box.is-urgent .amb-trip__countdown,
+.amb-trip__timer-box.is-urgent .amb-trip__timer-icon {
+    color: var(--danger, #dc2626);
+}
+
+.amb-trip__stages {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(84px, 1fr));
+    gap: 12px;
+    flex: 1;
+    min-width: 280px;
+}
+
+.amb-trip__stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+}
+
+.amb-trip__stage-dot {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: var(--bg);
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.amb-trip__stage-dot svg {
+    width: 18px;
+    height: 18px;
+}
+
+.amb-trip__stage.is-done .amb-trip__stage-dot {
+    background: var(--ok, #16a34a);
+    border-color: var(--ok, #16a34a);
+    color: var(--bg);
+}
+
+.amb-trip__stage.is-current .amb-trip__stage-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+    box-shadow: 0 0 0 5px var(--border);
+}
+
+.amb-trip__stage-text {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.amb-trip__stage.is-current .amb-trip__stage-text,
+.amb-trip__stage.is-done .amb-trip__stage-text {
+    color: var(--text);
+}
+
+.amb-trip__handover-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.amb-trip__handover-icon {
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+}
+
+.amb-trip__handover-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.amb-trip__section-title {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--text);
+}
+
+.amb-trip__ticks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.amb-trip__tick {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.amb-trip__tick.is-done {
+    color: var(--text);
+}
+
+.amb-trip__tick-mark {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+.amb-trip__tick.is-done .amb-trip__tick-mark {
+    background: var(--ok, #16a34a);
+    border-color: var(--ok, #16a34a);
+    color: var(--bg);
+}
+
+.amb-trip__alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: var(--card);
+    border: 2px solid var(--danger, #dc2626);
+    color: var(--text);
+}
+
+.amb-trip__alert-body {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.amb-trip__alert-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--danger, #dc2626);
+    color: var(--bg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.amb-trip__alert-text {
+    margin: 0;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.amb-trip__hold-instead {
+    min-height: 48px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.amb-trip__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.amb-trip__actions-row--top {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.amb-trip__actions-row--cancel {
+    display: flex;
+}
+
+.amb-trip__btn {
+    min-height: 48px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.amb-trip__btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.amb-trip__btn--arrived {
+    background: var(--ok, #16a34a);
+    border-color: var(--ok, #16a34a);
+    color: var(--bg);
+}
+
+.amb-trip__btn--cancel {
+    background: var(--card);
+    border-color: var(--danger, #dc2626);
+    color: var(--danger, #dc2626);
+    max-width: 260px;
+    width: 100%;
+}
+
+@media (max-width: 720px) {
+    .amb-trip__decor-img {
+        display: none;
+    }
+
+    .amb-trip__ticks {
+        grid-template-columns: 1fr;
+    }
+
+    .amb-trip__actions-row--top {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .amb-trip__btn--arrived {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    .amb-trip__btn--cancel {
+        max-width: none;
+        width: 100%;
+    }
+}
+
+/* ==========================================================
+   IPHONE SE PORTRAIT & COMPACT MOBILE TWEAKS (<= 375px)
+   ========================================================== */
+
+@media (max-width: 375px) {
+    .amb-trip {
+        gap: 12px;
+        padding-top: 14px;
+        padding-bottom: 24px;
+    }
+
+    .amb-trip__card {
+        padding: 14px;
+        border-radius: 14px;
+    }
+
+    .amb-trip__hospital-name {
+        font-size: 1.18rem;
+    }
+
+    .amb-trip__progress-card {
+        gap: 16px;
+    }
+
+    .amb-trip__countdown {
+        font-size: 1.75rem;
+    }
+
+    .amb-trip__stages {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        min-width: 0;
+        gap: 6px;
+    }
+
+    .amb-trip__stage-dot {
+        width: 28px;
+        height: 28px;
+        font-size: 0.78rem;
+    }
+
+    .amb-trip__stage-text {
+        font-size: 0.72rem;
+        line-height: 1.15;
+    }
+
+    .amb-trip__tick {
+        justify-content: flex-start;
+        padding: 9px 10px;
+        font-size: 0.9rem;
+    }
+
+    .amb-trip__btn,
+    .amb-trip__hold-instead {
+        min-height: 48px;
+        padding: 10px 12px;
+        font-size: 0.92rem;
+    }
+}
+
+/* ==========================================================
+   IPHONE SE PORTRAIT (<= 375px) — RESULTS & HANDOVER
+   ========================================================== */
+
+@media (max-width: 375px) {
+    /* Results page */
+    .amb-results {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .amb-results__title-wrap {
+        gap: 10px;
+    }
+
+    .amb-results__hero-img {
+        display: none;
+    }
+
+    .amb-card {
+        padding: 14px;
+    }
+
+    .amb-card__actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .amb-card__actions .btn,
+    .amb-card__actions a.btn {
+        min-height: 48px;
+        width: 100%;
+    }
+
+    /* Handover page */
+    .amb-handover {
+        padding: 16px 12px 28px;
+    }
+
+    .amb-ho-header {
+        gap: 12px;
+    }
+
+    .amb-ho-header__icon,
+    .amb-ho-header__icon svg {
+        width: 44px;
+        height: 44px;
+    }
+
+    .amb-ho-banner,
+    .amb-ho-card,
+    .amb-ho-strip__item {
+        padding: 14px;
+    }
+
+    .amb-ho-hospital__stats {
+        grid-template-columns: 1fr;
+    }
+
+    .amb-ho-patient-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .amb-ho-btn {
+        min-height: 48px;
+    }
+}
+
+/* =====================================================================
+   BED BOARD (staff/bedboard.php) - .bb- classes. APPEND to bottom of style.css
+   ===================================================================== */
+.bb-page{--bb-ink:#1b1340;--bb-muted:#5d5880;--bb-purple:#5b21b6;--bb-line:#d9d2f3;--bb-card:#fff;--bb-bg-soft:#f3f0fc;
+  --bb-free:#16a34a;--bb-free-bg:#e6f8ec;--bb-free-bd:#a9e3bd;
+  --bb-occ:#dc2626;--bb-occ-bg:#fde7e9;--bb-occ-bd:#f5b5bb;
+  --bb-cln:#b7791f;--bb-cln-bg:#fff3cf;--bb-cln-bd:#f1d98a;
+  --bb-held:#1d4ed8;--bb-held-bg:#e1ecfd;--bb-held-bd:#a9c4f5;
+  max-width:1180px;margin:0 auto;padding:24px 16px 48px;color:var(--bb-ink)}
+body.dark .bb-page,[data-theme="dark"] .bb-page{--bb-ink:#efeafd;--bb-muted:#b2a9d6;--bb-line:#3b3266;--bb-card:#1e1838;--bb-bg-soft:#171230;
+  --bb-free-bg:#12301f;--bb-free-bd:#1f6b3d;--bb-occ-bg:#3a1520;--bb-occ-bd:#8a2b3a;
+  --bb-cln-bg:#3a2e0e;--bb-cln-bd:#8a6d1c;--bb-held-bg:#142447;--bb-held-bd:#2f55a8;--bb-free:#4ade80;--bb-occ:#f87171;--bb-cln:#fbbf24;--bb-held:#60a5fa}
+.bb-ico{width:1.4em;height:1.4em;flex:none}
+.bb-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.bb-head-icon{color:var(--bb-purple);display:grid}.bb-head-icon .bb-ico{width:52px;height:52px}
+.bb-title{font-size:2.1rem;line-height:1.1;margin:0;font-weight:800}
+.bb-subtitle{margin:4px 0 0;color:var(--bb-muted)}
+.bb-role{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:var(--bb-bg-soft);color:var(--bb-purple);font-weight:600;font-size:.9rem}
+.bb-toolbar{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px 18px;margin-bottom:18px;background:var(--bb-bg-soft);border:1px solid var(--bb-line);border-radius:16px}
+.bb-field{display:flex;align-items:center;gap:12px}.bb-label{font-weight:700}
+.bb-select{min-width:210px;padding:10px 14px;border:1px solid var(--bb-line);border-radius:10px;background:var(--bb-card);color:var(--bb-ink);font:inherit}
+.bb-btn-outline{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1.5px solid var(--bb-purple);border-radius:10px;background:var(--bb-card);color:var(--bb-purple);font:inherit;font-weight:700;cursor:pointer}
+.bb-btn-outline:hover{background:var(--bb-purple);color:#fff}
+.bb-divert{display:flex;align-items:center;gap:8px;position:relative}
+.bb-info{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--bb-muted);background:transparent;color:var(--bb-muted);font-size:.75rem;font-weight:700;cursor:pointer;line-height:1}
+.bb-switch{width:60px;height:30px;border-radius:999px;border:0;background:#c9c4df;position:relative;cursor:pointer;transition:background .2s}
+.bb-switch.is-on{background:var(--bb-occ)}
+.bb-knob{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.bb-switch.is-on .bb-knob{transform:translateX(30px)}
+.bb-tip{position:absolute;top:calc(100% + 8px);left:0;z-index:5;width:260px;padding:10px 12px;border-radius:10px;background:var(--bb-ink);color:var(--bb-card);font-size:.85rem}
+.bb-sync{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:.85rem}
+.bb-refresh{border:0;background:transparent;color:var(--bb-purple);cursor:pointer;padding:4px;display:grid}
+.bb-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px}
+.bb-stat{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:14px;border:1px solid}
+.bb-stat-ico{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.55)}
+.bb-stat-ico .bb-ico{width:28px;height:28px}
+.bb-stat-name{font-weight:700}.bb-stat-num{font-size:2.1rem;font-weight:800;line-height:1.1}
+.bb-stat.bb-free,.bb-bed.bb-free,.bb-choice.bb-free{background:var(--bb-free-bg);border-color:var(--bb-free-bd);color:var(--bb-free)}
+.bb-stat.bb-occupied,.bb-bed.bb-occupied,.bb-choice.bb-occupied{background:var(--bb-occ-bg);border-color:var(--bb-occ-bd);color:var(--bb-occ)}
+.bb-stat.bb-cleaning,.bb-bed.bb-cleaning,.bb-choice.bb-cleaning{background:var(--bb-cln-bg);border-color:var(--bb-cln-bd);color:var(--bb-cln)}
+.bb-stat.bb-held,.bb-bed.bb-held,.bb-choice.bb-held{background:var(--bb-held-bg);border-color:var(--bb-held-bd);color:var(--bb-held)}
+.bb-stat .bb-stat-name{color:var(--bb-ink)}
+.bb-layout{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
+.bb-board,.bb-panel{background:var(--bb-card);border:1px solid var(--bb-line);border-radius:16px;padding:18px}
+.bb-board-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.bb-board-title{margin:0;font-size:1.3rem}
+.bb-legend{display:flex;gap:16px;list-style:none;margin:0;padding:0;font-size:.88rem;flex-wrap:wrap}
+.bb-legend li{display:flex;align-items:center;gap:6px}
+.bb-dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.bb-dot.bb-free{background:#22c55e}.bb-dot.bb-occupied{background:#ef4444}.bb-dot.bb-cleaning{background:#eab308}.bb-dot.bb-held{background:#2563eb}
+.bb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.bb-bed{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid;border-radius:12px;text-align:left;font:inherit;cursor:pointer;min-height:70px}
+.bb-bed .bb-ico{width:30px;height:30px}
+.bb-bed-body{display:flex;flex-direction:column;gap:4px;align-items:flex-start;color:var(--bb-ink)}
+.bb-bed-name{font-weight:700}.bb-bed-sub{font-size:.72rem;color:var(--bb-ink)}
+.bb-bed:hover{filter:brightness(.97)}
+.bb-bed.is-selected{outline:2.5px solid var(--bb-purple);outline-offset:1px}
+.bb-bed:focus-visible,.bb-choice:focus-visible,.bb-switch:focus-visible,.bb-info:focus-visible,.bb-btn-outline:focus-visible,.bb-select:focus-visible{outline:3px solid var(--bb-purple);outline-offset:2px}
+.bb-pill{display:inline-flex;align-items:center;gap:5px;padding:2px 12px;border-radius:999px;font-size:.82rem;font-weight:600;color:var(--bb-ink)}
+.bb-pill.bb-free{background:#b9efc9}.bb-pill.bb-occupied{background:#f8c3c8}.bb-pill.bb-cleaning{background:#fbe39a}.bb-pill.bb-held{background:#bcd4fb}
+body.dark .bb-pill,[data-theme="dark"] .bb-pill{background:rgba(255,255,255,.14)}
+.bb-lock{width:14px;height:14px}
+.bb-panel-empty{margin:0;color:var(--bb-muted)}
+.bb-panel-head{display:flex;justify-content:space-between;align-items:center}
+.bb-panel-head h2{margin:0;font-size:1.4rem}
+.bb-close{border:0;background:transparent;font-size:1.6rem;line-height:1;color:var(--bb-ink);cursor:pointer}
+.bb-current{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bb-locked{padding:10px 12px;border-radius:10px;background:var(--bb-held-bg);color:var(--bb-ink);font-size:.9rem}
+.bb-update-title{font-size:1.05rem;margin:18px 0 10px}.bb-update-title span{font-weight:400;color:var(--bb-muted)}
+.bb-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bb-choice{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border:1px solid;border-radius:12px;font:inherit;cursor:pointer;position:relative}
+.bb-choice span{color:var(--bb-ink);font-weight:600}
+.bb-choice.is-active{outline:2.5px solid var(--bb-purple)}
+.bb-choice.is-active::after{content:"\2713";position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;background:var(--bb-purple);color:#fff;font-size:.8rem;display:grid;place-items:center}
+.bb-saved{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding:10px 12px;border-radius:10px;background:var(--bb-free-bg);font-size:.9rem}
+.bb-saved.is-error{background:var(--bb-occ-bg)}
+.bb-undo{border:0;background:transparent;color:var(--bb-purple);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+@media (max-width:960px){.bb-stats{grid-template-columns:repeat(2,1fr)}.bb-layout{grid-template-columns:1fr}.bb-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.bb-grid{grid-template-columns:repeat(2,1fr)}.bb-stats{grid-template-columns:1fr}.bb-sync{margin-left:0}.bb-title{font-size:1.7rem}}
+@media (prefers-reduced-motion:reduce){.bb-switch,.bb-knob{transition:none}}
+
+/* ===== Bed Board additions (append to the bottom of style.css, after your existing .bb- block) ===== */
+.bb-message{margin:0 0 12px;color:var(--bb-muted)}
+.bb-message[hidden]{display:none}
+.bb-qr{max-width:420px;width:calc(100% - 32px)}
+.bb-qr-form{display:flex;flex-direction:column;gap:10px}
+.bb-qr-form h2{margin:0 0 4px;font-size:1.25rem}
+.bb-qr-input{padding:10px 12px;border:1px solid var(--bb-line,#d9d2f3);border-radius:10px;font:inherit;width:100%;box-sizing:border-box}
+.bb-qr-error{margin:0;color:var(--bb-occ,#dc2626);font-size:.9rem}
+.bb-qr-error[hidden]{display:none}
+.bb-qr-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
