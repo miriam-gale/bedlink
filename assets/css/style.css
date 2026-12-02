@@ -6133,3 +6133,87 @@ body.page-hospital:not(.dark) .emergency-message h2 {
     padding: 6px 14px;
     white-space: nowrap;
 }
+
+/* Admin: Users page (Mimi) */
+.admin-search {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.admin-search input {
+    flex: 1;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+}
+
+.admin-edit__form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    align-items: end;
+}
+
+.admin-edit__form label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 600;
+}
+
+.admin-edit__form small {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.admin-edit__form select {
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+}
+
+.admin-edit__buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.admin-actions {
+    white-space: nowrap;
+}
+
+.admin-actions form,
+.admin-actions a {
+    display: inline-block;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+.admin-status {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: .85rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.admin-status--ok   { background: rgba(22, 138, 82, .14);  color: var(--green); }
+.admin-status--warn { background: rgba(196, 122, 0, .14);  color: var(--orange); }
+.admin-status--off  { background: rgba(98, 91, 115, .18);  color: var(--muted); }
+
+.admin-tag {
+    margin-left: 6px;
+    padding: 1px 8px;
+    border-radius: 20px;
+    background: var(--blue);
+    color: #fff;
+    font-size: .75rem;
+}
