@@ -6041,3 +6041,95 @@ body.page-hospital:not(.dark) .blood-type,
 body.page-hospital:not(.dark) .emergency-message h2 {
     color: var(--text);
 }
+
+/* =========================================================
+   ADMIN PAGES (Miriam)
+   ========================================================= */
+.admin-page {
+    width: min(1200px, 94%);
+    margin: 24px auto 48px;
+}
+
+.admin-page h1 {
+    margin-bottom: 18px;
+}
+
+.admin-flash {
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+.admin-flash--ok  { background: rgba(22, 138, 82, .12); color: var(--green); border: 1px solid var(--green); }
+.admin-flash--err { background: var(--red-soft);        color: var(--red);   border: 1px solid var(--red); }
+
+.admin-panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.admin-panel h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 14px;
+    font-size: 1.25rem;
+}
+
+.admin-count {
+    min-width: 28px;
+    padding: 2px 10px;
+    border-radius: 20px;
+    background: var(--blue);
+    color: #fff;
+    font-size: .9rem;
+    text-align: center;
+}
+
+.admin-empty {
+    color: var(--muted);
+    margin: 0;
+}
+
+/* The table scrolls sideways on phones instead of squashing */
+.admin-table-wrap {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.admin-table th {
+    color: var(--muted);
+    font-size: .85rem;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+
+.admin-table tbody tr:hover {
+    background: rgba(124, 58, 237, .06);
+}
+
+.admin-table form {
+    margin: 0;
+}
+
+.admin-btn {
+    min-height: 36px;
+    padding: 6px 14px;
+    white-space: nowrap;
+}
