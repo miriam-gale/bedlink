@@ -6,87 +6,374 @@
 $words = [
 
   // --- Shared buttons and messages ---
-  'ui.yes'                => 'Ɛ̃',   // EN: Yes
-  'ui.cancel'             => 'Te fli ɖe eme',   // EN: Cancel
-  'ui.back'               => 'Megbe',   // EN: Back
-  'ui.close'              => 'Tu',   // EN: Close
-  'ui.call'               => 'Yɔ',   // EN: Call
-  'ui.directions'         => 'Mɔfiamewo',   // EN: Directions
-  'ui.offline'            => 'Èle Internet dzi o. Nyatakaka mamlɛtɔ siwo wodzra ɖo la ɖeɖefia.',   // EN: You are offline. Showing the last saved information.
+  'ui.yes' => 'Ẽ', 
+'ui.cancel' => 'Te fli ɖe eme',  
+'ui.back' => 'Trɔ yi megbe', 
+'ui.close' => 'Tsɔ', 
+'ui.call' => 'Yɔyɔ',  
+'ui.directions' => 'Mɔfiamewo',  
+'ui.offline' => 'Mèle internet dzi o. Nyatakaka mamlɛtɔ siwo wodzra ɖo la ɖeɖefia.', 
+'err.server' => 'Nane gblẽ. Taflatse gadze agbagba ake.', 
+'err.offline' => 'Internet kadodo aɖeke meli o.', 
+'nav.language' => 'Gbegbɔgblɔ',  
+'nav.login' => 'Ge ɖe eme', 
+'nav.logout' => 'Do le eme', 
+'nav.find_bed' => 'Di aba', 
+'theme.toggle' => 'Trɔ viviti ƒe nɔnɔme', 
+'nav.menu' => 'Menu vevitɔ',  
+'nav.search' => 'Di aba', 
+'nav.ambulance' => 'Ambulance',  
+'nav.bedboard' => 'Abati ƒe ʋuƒo',  
+'nav.incoming' => 'Ele vavam', 
+'nav.theme' => 'Trɔ kekeli alo viviti ƒe nɔnɔme', 
 
-  'err.server'            => 'Nane gblẽ. Taflatse gadze agbagba ake.',   // EN: Something went wrong. Please try again.
-  'err.offline'           => 'Internet ƒe kadodo aɖeke meli o.',   // EN: No internet connection.
+'conf.live' => 'Agbe', 
+'conf.recent' => 'Nyitsɔ laa', 
+'conf.uncertain' => 'Kakaɖedzi mele eŋu o · yɔ do ŋgɔ', 
 
-  // --- Menu ---
-  'nav.language'          => 'Gbegbɔgblɔ',   // EN: Language
-  'nav.login'             => 'Ge ɖe eme',   // EN: Log in
-  'nav.logout'            => 'Do go le eme',   // EN: Log out
-  'nav.menu'              => 'Menu vevitɔ',   // EN: Main menu
-  'nav.search'            => 'Di aba aɖe',   // EN: Find a bed
-  'nav.ambulance'         => 'Dɔnɔdzikpɔʋu',   // EN: Ambulance
-  'nav.bedboard'          => 'Abatidzivɔ',   // EN: Bed board
-  'nav.incoming'          => 'Nusiwo gbɔna',   // EN: Incoming
-  'nav.theme'             => 'Trɔ kekeli alo viviti ƒe nɔnɔme',   // EN: Switch light or dark mode
+'pub.search.title' => 'Di aba femaxee si te ɖe ŋuwò', 
+'pub.search.nhis_only'=> 'Dziɖuɖu & NHIS ɖeɖeko', 
+'pub.search.none' => 'Womekpɔ aba femaxee aɖeke le teƒe si te ɖe afima ŋu o. Te ward bubu kpɔ alo nàƒo ka na 112.', 
+'pub.card.free.one' => '{n} aba femaxee', 
+'pub.card.free.other' => '{n} abatiwo femaxee', 
+'pub.card.updated' => 'Wowɔ yeye {ɣeyiɣi} min va yi', 
 
-  // --- How fresh the information is ---
-  'conf.live'             => 'Nɔ agbe',   // EN: Live
-  'conf.recent'           => 'Si gbɔ medidi o',   // EN: Recent
-  'conf.uncertain'        => 'Kakaɖedzimanɔamesi · yɔ do ŋgɔ',   // EN: Uncertain · call ahead
+'pub.search.gps_wait' => 'Afisi nèle didi...', 
+'pub.search.gps_ok' => 'Mele kɔdzi siwo te ɖe ŋuwò fiam', 
+'pub.search.gps_fail' => 'Míete ŋu ke ɖe afi si nèle ŋu o. Ŋlɔ wò du:',  
+'pub.search.gps_town' => 'Wole kɔdzi siwo te ɖe {du} ŋu fiam', 
+'pub.search.town' => 'Wò du', 
+'pub.search.ward' => 'Beléle ka ƒomevie?', 
+'pub.search.service' => 'Ele be wòanɔ esi', 
+'pub.search.any' => 'Nusianu',  
+'pub.search.nhis' => 'Dziɖuɖu kple NHIS kɔdziwo ɖeɖeko', 
+'pub.card.dist' => '{km} km · abe {min} min', 
+'pub.card.soon' => '{n} ateŋu anye femaxee le gaƒoƒo 2 me', 
 
-  // --- Public search page ---
-  'pub.search.title'      => 'Di aba si te ɖe ŋuwò femaxee',   // EN: Find a free bed near you
-    'pub.search.gps_wait'   => 'Afisi nèle didi...',   // EN: Finding where you are...
-  'pub.search.gps_ok'     => 'Kɔdzi siwo te ɖe ŋuwò ɖeɖefia',   // EN: Showing hospitals near you
-  'pub.search.gps_fail'   => 'Míete ŋu ke ɖe afi si nèle ŋu o. Ŋlɔ wò du la ɖe agbalẽ me:',   // EN: We could not find your location. Type your town:
-  'pub.search.gps_town'   => 'Wole kɔdzi siwo te ɖe {town} ŋu fia.',   // EN: Showing hospitals near {town}
-    'pub.search.town'       => 'Wò du',   // EN: Your town
-  'pub.search.ward'       => 'Beléle ka ƒomevie?',   // EN: What kind of care?
-  'pub.search.service'    => 'Ele be wòanɔ esi',   // EN: Must have
-  'pub.search.any'        => 'Nu sia nu',   // EN: Anything
-  'pub.search.nhis'  => 'Dziɖuɖu & NHIS ɖeɖeko',   // EN: Government & NHIS only
-  'pub.search.none'       => 'Womekpɔ aba femaxee aɖeke le teƒe si te ɖe afima ŋu o. Te kɔdzi bubu kpɔ alo nàƒo ka na 112',   // EN: No free beds found nearby. Try another ward or call 112.
-  'pub.card.free.one'     => '{n} aba femaxee',   // EN: {n} free bed
-  'pub.card.free.other'   => '{n} abadzivɔwo femaxee',   // EN: {n} free beds
-    'pub.card.dist'         => '{km} km · abe {min} min',   // EN: {km} km · about {min} min
-  'pub.card.soon'         => '{n} ateŋu anye ablɔɖe le gaƒoƒo 2 me',   // EN: {n} may be free within 2 hours
-  'pub.card.updated'      => 'Wowɔ asitɔtrɔ le eŋu {time} si va yi',   // EN: Updated {time} ago
+'pub.hero.tag' => 'Mlɔƒe ƒe Kadodo Ghana',  
+'pub.hero.title_a' => 'Di a', 
+'pub.hero.title_free' => 'femaxee',  
+'pub.hero.title_b' => 'kɔdzi ƒe aba si te ɖe ŋuwò', 
+'pub.hero.point_live' => 'Mlɔƒe yeyewo le ɣeyiɣi ŋutɔŋutɔ me', 
+'pub.hero.point_near' => 'Kɔdzi siwo te ɖe afima ŋu', 
+'pub.hero.point_nhis' => 'Dziɖuɖu & NHIS ƒe tiatiawɔblɔɖe', 
+'pub.search.nhis_hint'=> 'Beléle na ame si ƒe asi bɔbɔ gbã', 
+'pub.search.town_ph' => 'Ge ɖe wò du me', 
+'pub.results.title' => 'Kɔdzi siwo te ɖe afima ŋu', 
+'pub.results.sub' => 'Di beléle si li si te ɖe ŋuwò', 
+'pub.results.live' => 'Agbe me tsonu', 
+'pub.urgent.title' => 'Èhiã beléle kpata?', 
+'pub.urgent.text' => 'Xɔ kpekpeɖeŋu le beléle kpata gbɔ ɖoɖo me.', 
+'pub.urgent.call' => 'Ƒo ka na ame 112', 
 
-  // --- Get help ---
-  'help.button'           => 'Di kpekpeɖeŋu fifia',   // EN: Get help now
-  'help.hold'             => 'Lée ɖe asi sɛkɛnd 3',   // EN: Hold for 3 seconds
+'help.button' => 'Xɔ kpekpeɖeŋu fifia', 
+'help.hold' => 'Lée ɖe asi sɛkɛnd 3', 
 
-  // --- Wards ---
-  'ward.emergency'        => 'Kpomenya',   // EN: Emergency
-  'ward.maternity'        => 'Vidzidzi',   // EN: Maternity
-  'ward.children'         => 'Ðeviwo tɔ',   // EN: Children's
-  'ward.general'          => 'Gbadza',   // EN: General
-    'ward.icu'              => 'ICU',   // EN: ICU
+'ward.general' => 'Amegã', 
 
-  // --- Services ---
-  'svc.ct_scan'           => 'CT scan',   // EN: CT scan
-  'svc.icu'               => 'ICU',       // EN: ICU
-  'svc.trauma_surgery'    => 'Amekoko si wowɔna na nuveviwɔame',   // EN: Trauma surgery
-  'svc.theatre'           => 'Amekokoxɔ',   // EN: Theatre (operating room)
-  'svc.blood_bank'        => 'Ʋudzraɖoƒe',   // EN: Blood bank
-  'svc.obstetrics'        => 'Vidzidziŋutinunya',   // EN: Obstetrics (pregnancy and birth care)
+'footer.tagline' => 'Amewo ƒe kadodo kple beléle si li, kabakaba wu.', 
+'footer.sub' => 'Kpe asi ɖe belélename ƒe ɖoɖowɔwɔ ŋu le Ghana katã.', 
+'footer.call' => 'Yɔyɔ', 
+'footer.emergency' => 'Kpekpeɖeŋunana kpata', 
+'footer.explore' => 'Dzro BedLink me', 
+'footer.find_desc' => 'Di beléle si li', 
 
-  // --- Footer ---
-  'footer.tagline'        => 'Amewo ƒe kadodo kple beléle si li, kabakaba wu.',   // EN: Connecting people to available care, faster.
-  'footer.sub'            => 'Kpekpeɖeŋu nana belélename ƒe ɖoɖowɔwɔ le Ghana katã.',   // EN: Supporting care coordination across Ghana.
-  'footer.call'           => 'Yɔ',   // EN: Call
-  'footer.emergency'      => 'Kpekpeɖeŋunana kpata',   // EN: Emergency assistance
-  'footer.explore'        => 'Dzro BedLink me',   // EN: Explore BedLink
-  'footer.find_desc'      => 'Di beléle si li',   // EN: Search for available care
-
-  // --- Not allowed page ---
-  'err.403.title'         => 'Màte ŋu aʋu axa sia o',   // EN: You can't open this page
-  'err.403.text'          => 'Axa sia nye zãla ƒomevi bubu tɔ. Ne èsusu be vodadae nye esia la, te ɖe wò kɔdzidzikpɔla ŋu.',   // EN: This page is for a different kind of user. If you think this is a mistake, contact your hospital admin.
-  'err.403.home'          => 'Yi ɖadi aba',   // EN: Go to Find a bed
-    'err.403.login'         => 'Ge ɖe eme kple akɔnta bubu',   // EN: Log in with another account
-
+'err.403.title' => 'Màteŋu aʋu axa sia o', 
+'err.403.text' => 'Axa sia nye zãla ƒomevi bubu tɔ. Ne èsusu be vodadae nye esia la, te ɖe wò kɔdzidzikpɔla ŋu.', 
+'err.403.home' => 'Yi ɖadi aba', 
+'err.403.login' => 'Ge ɖe eme kple akɔnta bubu', 
 
 
+// === P2: Jeff — dɔnɔdzikpɔʋu kple dɔwɔlawo === 
+// --- Dɔnɔdzikpɔƒe ƒe aƒeme (AMB-01) --- . 
+'amb.ward' => 'Dɔwɔƒe hiã', 
+'amb.needs' => 'Hiahiãwo',  
+'amb.blood' => 'Ʋu hiã', 
+'amb.blood_type' => 'Ʋu ƒe ƒomevi',  
+'amb.units' => 'Ʋu ƒe akpawo', 
+'amb.town' => 'Du alo dzesi',  
+'amb.need_location' => 'Míehiã wò teƒe be míadi kɔdzi.', 
+'amb.gps_wait' => 'Wò teƒe didi...', 
+'amb.gps_ok' => 'GPS ± {m} m, 1999 ƒe ɣleti gbãtɔ me.', 
+'amb.gps_fail' => 'GPS aɖeke meli o. Ŋlɔ wò du alo dzesi aɖe:',  
+'amb.gps_town' => '{du} zazã', 
+'amb.choose_town' => 'Tia wò du alo dzesi', 
+'amb.title' => 'Di kɔdzi nyuitɔ kekeake', 
+'amb.subtitle' => 'Tia nusi wò dɔnɔa hiã', 
+'amb.find' => 'Di kɔdzi nyuitɔ kekeake', 
+'amb.hero_alt' => 'Bedlink ƒe dɔnɔdzikpɔʋu kpata', 
+'amb.units_less' => 'Ðe ʋu ƒe akpawo dzi kpɔtɔ', 
+'amb.units_more' => 'Dzi ʋu ƒe xexlẽme ɖe edzi', 
 
+'ward.emergency' => 'Nudzɔdzɔ kpata', 
+'ward.maternity' => 'Vidzidzi', 
+'ward.icu' => 'ICU', 
+'ward.children' => "Ðeviwo tɔ", 
+
+'svc.ct_scan' => 'CT-dɔdamɔnu',  
+'svc.trauma_surgery' => 'Afɔku ƒe ʋuʋu.',
+
+'svc.icu' => 'ICU', 
+
+// --- Nusiwo sɔ + Ðo kpe edzi be wolé ɖe asi (AMB-02) --- 
+'amb.results_title' => 'Kɔdzi nyuitɔwo kekeake na wò', 
+'amb.eta' => '{min} min ƒe didime',  
+'amb.beds.one' => 'Abati 1 femaxee',  
+'amb.beds.other' => '{n} aba femaxee', 
+'amb.updated' => 'wowɔ asitɔtrɔ le {min} min va yi', 
+'amb.hold' => 'Lé aba & xlɔ̃ nu kɔdzi', 
+'amb.confirm_hold' => 'Ðo kpe asiléle dzi', 
+'amb.blood_hold' => 'Azɔ hã léle {units} units ƒe {ƒomevi} ʋu', 
+'amb.no_match' => 'Womewɔ ɖeka le {km} km. me o.', 
+'amb.no_blood' => 'Ʋu aɖeke mehiã o', 
+'amb.no_blood_nearby' => 'Ʋu ma ƒomevi aɖeke mele teƒe si te ɖe afima ŋu o.', 
+'amb.widen' => 'Kkeke didi ɖe enu', 
+'amb.coordinator_told'=> 'Wogblɔe na nutome ƒe ɖoɖowɔla.', 
+
+// --- Nuwo tsɔtsɔ de asi na ame (AMB-03) --- . 
+'ho.triage' => 'Tɔtrɔ', 
+'ho.not_measured' => 'Womedzidze naneke haɖe o', 
+'ho.treatment' => 'Atikewɔwɔ si wona',  
+'ho.notes' => 'Nyatakakawo', 
+'ho.no_names' => 'Dɔdaƒe ŋuti nuŋlɔɖiwo ɖeɖeko. Mègaŋlɔ ŋkɔ alo ID xexlẽdzesi gbeɖe o.', 
+'ho.send' => 'Dɔ ɖe kɔdzi', 
+'ho.skip' => 'Trɔ asi le asiɖeɖe le eŋu', 
+'ho.need_triage' => 'Tia vovototodedeameme ƒe amadede gbã.', 
+'ho.need_treatment' => 'Tia atikewɔwɔ, alo "Aɖeke meli o".', 
+
+'triage.red' => 'Dzĩ', 
+'triage.yellow' => 'Dzĩ',  
+'triage.green' => 'Amadede dzẽ', 
+'triage.none' => 'Womewɔ triage o',  
+
+'vital.pulse' => 'Pulse', 
+'vital.bp_sys' => 'BP dzi',  
+'vital.bp_dia' => 'BP ƒe anyime',  
+'vital.spo2' => 'SpO2 %, 1999 ƒe ɣleti gbãtɔ me.', 
+'vital.resp' => 'Gbegbɔgbɔ/min', 
+'vital.gcs' => 'GCS, 1999 me. ',
+
+'treat.oxygen' => 'Oksijɛn',  
+'treat.iv_fluids' => 'IV ƒe tsiwo',  
+'treat.splint' => 'Akɔtadzesi', 
+'treat.bleeding_control' => 'Ʋu ƒe dodo dzi ɖuɖu', 
+'treat.cpr' => 'CPR', 
+'treat.medicine' => 'Atikewɔwɔ',  
+'treat.none' => 'Ame aɖeke meli o',  
+
+// --- Mɔzɔzɔ (AMB-04) --- . 
+'trip.held_for' => 'Abati si wolé na', 
+'trip.navigate' => 'Tsɔe', 
+'trip.start' => 'Dze mɔzɔzɔ gɔme',  
+'trip.arrived' => 'Míeɖo', 
+'trip.cancel' => 'Te fli ɖe mɔzɔzɔa me', 
+'trip.confirm_cancel' => 'Te fli ɖe mɔzɔzɔ sia me eye nàɖe asi le aba la ŋua?', 
+'trip.rejected' => 'Kɔdzi gblɔ be ao: {susu}', 
+'trip.diverting' => 'Kɔdzi sia le mɔ trɔm fifia.', 
+'trip.hold_instead' => 'Lé {ŋkɔ} ({min} min) ɖe eteƒe', 
+
+'stage.pending' => 'Wodɔ ɖa',  
+'stage.accepted' => 'Woxɔe',  
+'stage.in_transit' => 'Le mɔ dzi', 
+'stage.arrived' => 'Eva ɖo', 
+
+'tick.sent' => 'Woɖoe ɖa', 
+'tick.seen' => 'Ekpɔe', 
+'tick.ready' => 'Team dzra ɖo',  
+'tick.none' => 'Womeɖo asiɖeɖe le ame ŋu haɖe o', 
+
+// --- Abatidzivɔ (NUR-01) --- . 
+'bed.ward' => 'Awuƒe', 
+'bed.scan' => 'Skan aba',  
+'bed.free' => 'Femaxee',  
+'bed.occupied' => 'Woxɔe',  
+'bed.cleaning' => 'Dzadzɛnyenye',  
+'bed.held' => 'Wolée',  
+'bed.held_explain' => 'Wolée na dɔnɔdzikpɔʋu si gbɔna. Etrɔna le eɖokui si ne wova ɖo alo te fli ɖe eme.', 
+'bed.saved' => '{label} nye {nɔnɔme} fifia', 
+'bed.synced' => 'Wowɔ ɖeka kple {s} s va yi', 
+
+// --- Mɔɖeɖe ɖe nu ŋu (NUR-M1 / NUR-M2) --- . 
+'divert.title' => 'Trɔ mɔ na dɔnɔdzikpɔʋuwo', 
+'divert.label' => 'Tɔtrɔ', 
+'divert.on' => 'Tɔtrɔ yi teƒe bubu le ON', 
+'divert.turn_on' => 'Trɔ mɔɖeɖe ɖe nu ŋu', 
+'divert.confirm_off' => 'Tsi mɔɖeɖe ɖe nu ŋua?', 
+'divert.how_long' => 'Ɣeyiɣi didi kae?', 
+'divert.until_off' => 'Va se ɖe esime matsie', 
+'divert.reason' => 'Susu',  
+'divert.full' => 'Kɔdzi yɔ fũ', 
+'divert.no_staff' => 'Ati aɖeke meli o',  
+'divert.equipment_down' => 'Dɔwɔnuwo le anyigba',  
+'divert.other' => 'Ame bubu', 
+'divert.crews_alerted.one' => 'Woxlɔ̃ nu dɔnɔdzikpɔʋu ƒe dɔwɔlawo 1', 
+'divert.crews_alerted.other' => '{n} dɔnɔdzikpɔlawo xlɔ̃ nu', 
+
+// --- Ame si va (NUR-03 / NUR-04) --- . 
+'inc.title' => 'Dɔnɔ siwo gbɔna',  
+'inc.new' => 'Dɔnɔ yeye gbɔna', 
+'inc.tap_for_sound' => 'Zi afi sia afi zi ɖeka be nàʋu ɣlidodoa.', 
+'inc.eta' => '{min} min · {km} km',  
+'inc.no_gps' => 'GPS aɖeke metso dɔnɔdzikpɔʋua gbɔ o', 
+'inc.bed' => 'Abati {aba}', 
+'inc.five_min' => 'medidi wu miniti 5 o', 
+'inc.not_measured' => 'Womedzidze nu veviwo o', 
+'inc.treatment' => 'Atikewɔwɔ: {nuka}', 
+'inc.accept' => 'Lɔ̃ ɖe edzi', 
+'inc.reject' => 'Gbe ({s} s)',  
+'inc.reject_why' => 'Nukatae nèle gbegbem?', 
+'inc.r_no_bed' => 'Abati aɖeke meli o',  
+'inc.r_no_staff' => 'Ati aɖeke meli o', 
+'inc.r_equipment' => 'Dɔwɔnuwo ƒe kuxi', 
+'inc.got_it' => "Mexɔe", 
+'inc.claimed' => 'Èle dɔnɔ sia gbɔ kpɔm.', 
+'inc.claimed_by' => '{ŋkɔ} ye kpɔ egbɔ', 
+'inc.done_accept' => 'Woxɔe', 
+'inc.done_reject' => 'Wogbe', 
+
+'shift.title' => 'Trɔ tɔtrɔ ƒe ɖaseɖigbalẽ',  
+'shift.beds' => 'Abatiwo', 
+'shift.held' => 'Womateŋu atrɔ aba siwo wolé ɖe asi le afisia o.', 
+'shift.equipment' => 'Dɔwɔnuwo ƒe dɔwɔwɔ', 
+'shift.specialists' => 'Eŋutinunyala siwo le dɔ wɔm', 
+'shift.summary' => 'Tɔtrɔwo ƒe kpukpui', 
+'shift.nothing' => 'Tɔtrɔ aɖeke meli o', 
+'shift.skipped' => 'Wodzo',  
+'shift.submit' => 'Dzra tɔtrɔ yeye ɖo', 
+'shift.changes.one' => 'Tɔtrɔ 1',  
+'shift.changes.other' => '{n} tɔtrɔwo',  
+
+'eq.ct_scan' => 'CT-mɔ̃', 
+'eq.xray' => 'X-ray', 
+'eq.ventilator' => 'Yagbɔgbɔmɔ̃',  
+'eq.fefewɔƒe' => 'Fefewɔƒe', 
+'eq.oxygen_plant' => 'Oxygen numiemie',  
+
+'sp.surgeon' => 'Amekola', 
+'sp.obstetrician' => 'Vidzidziŋutinunyala',  
+'sp.anaesthetist' => 'Alɔ̃dɔdɔ ƒe atikewɔla',  
+'sp.paediatrician' => 'Ðeviwo ƒe dɔdala', 
+
+// --- Ʋudzraɖoƒe (BLD-01) --- . 
+'ʋu.units.one' => '1 unit', 
+'ʋu.units.other' => '{n} units',  
+'ʋu.dzraɖoƒe' => 'Dzraɖoƒe: {n}', 
+'blood.saved' => '{type} wowɔ yeyee ɖe {n}', 
+
+// --- Wotsɔe kpe ɖe eŋu na ambulance ƒe axawo: emetsonuwo, mɔzɔzɔ, asiɖeɖe le ame ŋu (Jeff) --- 
+'trip.title' => 'Mɔzɔzɔ si le dɔ dzi',  
+'trip.bed_code' => 'Mlɔƒe: {kɔda}', 
+'trip.call_hospital' => 'Yɔyɔ', 
+'trip.progress_label' => 'Lé ɣeyiɣidzidzenu kple mɔzɔzɔ ƒe afɔɖeɖewo', 
+'trip.handover_status'=> 'Adzɔxexe ƒe Nɔnɔme', 
+'trip.actions_label' => 'Mɔzɔzɔ ƒe nuwɔnawo',  
+'amb.radius_km' => '{km} km, 1999 ƒe ɣleti gbãtɔ me',
+'amb.eta_label' => 'ETA, 1999 ƒe ɣleti gbãtɔ me', 
+'amb.beds_label' => 'Abatiwo',  
+'amb.updated_label' => 'Wowɔ asitɔtrɔ', 
+'ho.title' => 'Adzɔxexe', 
+'ho.subtitle' => 'Ðo kpe asiɖeɖe le nu ŋu ŋuti nyatakakawo le ete be nàwu asitɔtrɔa nu.', 
+'ho.held_title' => 'Wolé aba dzidzedzetɔe!', 
+'ho.held_sub' => 'Woxlɔ̃ nu kɔdzia eye wole dzadzram ɖo ɖe wò vava ŋu.', 
+'ho.reference' => 'Nufiame', 
+'ho.transfer_details' => 'Tɔtrɔ ŋuti nyatakakawo', 
+'ho.hospital_details' => 'Dɔdzikpɔƒe Ŋuti Nyatakakawo', 
+'ho.hospital_img_alt' => 'Kɔdzixɔ xɔm', 
+'ho.beds_reserved' => 'Wodzra abawo ɖo', 
+'ho.blood_reserved' => 'Ʋu si wodzra ɖo', 
+'ho.patient_details' => 'Dɔnɔ Ŋuti Nyatakakawo', 
+'ho.patient_id' => 'Dɔnɔ ƒe ID', 
+'ho.services' => 'Dɔwɔƒewo',  
+'ho.summary_status' => 'Nɔnɔme si wotsɔ na amewo ƒe kpukpui',  
+'ho.handover_time' => 'Ɣeyiɣi si wotsɔ de asi na ame', 
+'ho.eta_live' => 'Le mɔzɔzɔ me', 
+'ho.status_label' => 'Nɔnɔme', 
+'ho.coordinator_alert' => 'Dɔwɔƒe ƒe Nuxlɔ̃ame', 
+'ho.print_summary' => 'Ta Kpuie', 
+'ho.return_dashboard' => 'Trɔ yi Dashboard gbɔ', 
+'ho.need_complaint' => 'Ŋlɔ kuxi vevitɔa hafi nàɖoe ɖa.', 
+'ho.sent_at' => 'Wodɔe le {ɣeyiɣi}', 
+'ho.draft_saved' => 'Wodzra nuŋɔŋlɔa ɖo ɖe teƒea le {ɣeyiɣi} me. Agate kpɔ ake ne ele Internet dzi.', 
+'ho.offline_saved' => 'Network madeamedzi: wodzrae ɖo abe draft ene. Gbugbɔ dze agbagba ne èle Internet dzi.', 
+'ho.confirm_arrive' => 'Ðo kpe vava kple asiɖeɖe le eŋu dzi? Abati si wolé ɖe asi la ava zu ame si me amewo le.', 
+'ho.arrived_ok' => 'Nutsɔtsɔ na amewo wu enu. Amewo le aba dzi fifia.', 
+'ho.cancelled_ok' => 'Woɖe asi le mɔzɔzɔa ŋu eye woɖe asi le aba ŋu.', 
+'trip.cancel_reason' => 'Ambulance dɔwɔlawo te fli ɖe eme', 
+'trip.ended' => 'Mɔzɔzɔ sia wu enu. Nuléƒea vɔ alo wotu.', 
+'trip.no_reason' => 'Wometsɔ susu aɖeke na o', 
+'ho.none' => 'Ame aɖeke meli o', 
+'ho.already_sent' => 'Woɖo asiɖeɖe le nu ŋu xoxo ɖe mɔzɔzɔ sia ta.', 
+'ho.form_title' => 'Dɔ asiɖeɖe le dɔ ŋu ɖe kɔdzi', 
+'ho.age' => 'Ƒe si wotsɔ ƒo ƒui',  
+'ho.sex' => 'Gbɔdɔdɔ', 
+'ho.sex_unknown' => 'Womenya o',  
+'ho.sex_female' => 'Nyɔnu', 
+'ho.sex_male' => 'Ŋutsu', 
+'ho.complaint' => 'Kuxi vevitɔ',  
+'ho.vitals' => 'Vitals (gblẽe ɖi ƒuƒlu ne womedzidzee o)', 
+'ho.pulse' => 'Pulse (ƒoƒo le miniti ɖeka me)', 
+'ho.bp' => 'Ʋu ƒe sisi (e.g. 120/80)', 
+'ho.resp' => 'Yagbɔgbɔ ƒe agbɔsɔsɔme (le miniti ɖeka me)', 
+'ho.spo2' => 'Oxygen ƒe agbɔsɔsɔ SpO2 (%)', 
+'ho.temp' => 'Dzoxɔxɔ (°C)',
+'ho.gcs' => 'GCS (3 vaseɖe 15)', 
+'ho.retry_send' => 'Gbugbɔ dze agbagba be yeaɖoe ɖa', 
+'ho.back_to_trip' => 'Trɔ yi mɔzɔzɔ gbɔ', 
+'ho.too_late' => 'Ne mɔzɔzɔa gakpɔtɔ le mɔ dzi ko hafi woateŋu aɖo asiɖeɖe le eŋu.', 
+'trip.send_handover' => 'Dɔ asiɖeɖe le ame ŋu', 
+
+// --- Abatidzikpɔƒe (dɔwɔlawo/abadzivɔ.php) (Jeff) --- 
+'bb.title' => 'Abatidzikpɔƒe',  
+'bb.subtitle' => 'Abati gbagbe ƒe nɔnɔme na {kɔdzi}', 
+'bb.subtitle_default' => 'Abati gbagbe ƒe nɔnɔme na wò kɔdzi', 
+'bb.role_badge' => 'Dɔwɔla Gãwo',  
+'bb.toolbar_label' => 'Abatidzikpɔmɔ̃wo',  
+'bb.ward' => 'Dɔwɔƒe', 
+'bb.loading' => 'Wole abawo tsɔm...', 
+'bb.load_failed' => 'Mete ŋu tsɔ abawo o. Kpɔ wò kadodoa ɖa.', 
+'bb.no_wards' => 'Womeɖo dɔnɔdzikpɔƒe aɖeke na kɔdzi sia haɖe o.', 
+'bb.no_beds' => 'Abati aɖeke mele xɔ sia me haɖe o.', 
+'bb.scan_qr' => 'Kpɔ QR', 
+
+'bb.qr_title' => 'Di aba', 
+'bb.qr_label' => 'QR ƒe kɔda alo aba ƒe ŋkɔ', 
+'bb.qr_find' => 'Di aba',  
+'bb.qr_not_found' => 'Abati aɖeke mele kɔdzi sia si sɔ kple kɔda ma o.', 
+'bb.qr_many' => 'Ŋkɔ ma le aba siwo wu ɖeka ŋu. Zã QR-dzesi la.', 
+'bb.divert_label' => 'Trɔ asi le nu ŋu (Ŋutete Blibo)', 
+'bb.divert_help_label'=> 'Nukae divert wɔna?', 
+'bb.divert_help' => 'Trɔ ne kɔdzi sia yɔ fũ. Woaɖo dɔnɔdzikpɔʋuwo ɖe kɔdzi si kplɔe ɖo si te ɖe wo ŋu wu.', 
+'bb.divert_confirm' => 'Trɔ asi le Mɔɖeɖea ŋu? Woadzudzɔ dɔnɔdzikpɔʋuwo ɖoɖo ɖe kɔdzi sia.', 
+'bb.divert_on' => 'Divert le dɔ wɔm', 
+'bb.divert_off' => 'Tɔtrɔ le mɔ bubu nu', 
+'bb.divert_failed' => 'Mete ŋu trɔ Mɔɖeɖe o. Gate kpɔ ake.', 
+'bb.synced_at' => 'Wowɔ ɖeka mamlɛtɔ: {ɣeyiɣi}', 
+'bb.refresh' => 'Gbugbɔ yeye', 
+'bb.free_beds' => 'Abati Femaxee',  
+'bb.occupied_beds' => 'Abati siwo woxɔna', 
+'bb.held_ambulance' => 'Wolé (Ambulance)', 
+'bb.ward_beds' => 'Abatiwo - {ward}', 
+'bb.free' => 'Femaxee', 
+'bb.occupied' => 'Woxɔe',  
+'bb.cleaning' => 'Dzadzɛnyenye',  
+'bb.held' => 'Wolée', 
+'bb.held_locked' => 'Wolée (Wotue)', 
+'bb.held_for' => 'Wolée na {unit}', 
+'bb.unit_unknown' => 'ambulance',  
+'bb.eta_min' => 'ETA: {min} min',  
+'bb.hold_left' => 'Hold wu enu le {min} min me', 
+'bb.locked_msg' => 'Wolé aba sia na dɔnɔdzikpɔʋu si gbɔna eye womateŋu atrɔe o.', 
+'bb.select_bed' => 'Tia aba aɖe be nàwɔ eƒe nɔnɔme yeyee.', 
+'bb.close' => 'Tsɔ', 
+'bb.current_status' => 'Nɔnɔme si li fifia:', 
+'bb.update_status' => 'Tsɔ nɔnɔme yeye', 
+'bb.saves_instantly' => '(dzra ɖo enumake)', 
+'bb.saved' => 'Wodzrae ɖo',  
+'bb.undo' => 'Trɔ asi le eŋu', 
+'bb.undone' => 'Tɔtrɔ si womewɔ o', 
+'bb.save_failed' => 'Mete ŋu dzrae ɖo o. Ðewohĩ aba la trɔ teti koe nye ema.', 
+
+// === P3: Hariel — gege ɖe eme, akɔntabubuwo, dzikpɔla === 
 'login.title' => 'Ge ɖe eme', 
 'login.email' => 'Email', 
 'login.password' => 'Nyagbegbɔgblɔ',  
@@ -95,8 +382,28 @@ $words = [
 'login.expired' => 'Wodo le eme elabena mèle dɔ wɔm o. Taflatse gage ɖe eme ake.', 
 'login.err.empty' => 'Ŋlɔ wò e-mail kple nyagbe ɣaɣla.', 
 'login.err.bad' => 'Email alo nyagbe si mesɔ o.', 
-'login.err.locked' => 'Nyagbe ɣaɣla siwo mesɔ o sɔ gbɔ akpa. Wotu akɔnta sia hena ɣeyiɣi aɖe. ' , 
+'login.err.locked' => 'Nyagbe ɣaɣla siwo mesɔ o sɔ gbɔ akpa. Wotu akɔnta sia hena ɣeyiɣi aɖe.', 
 'login.err.pending' => 'Wò akɔnta le lalam be dɔdzikpɔla nada asi ɖe edzi.', 
 'login.err.inactive' => 'Wotɔ te akɔnta sia. Taflatse te ɖe dɔdzikpɔla aɖe ŋu.', 
+'admin.ok.approved' => 'Woda asi ɖe akɔntabubu dzi.', 
+'admin.ok.hospital_approved' => 'Woda asi ɖe kɔdzi dzi.', 
+'admin.ok.role' => 'Akpa si wowɔ la trɔ.', 
+'admin.ok.unlocked' => 'Woʋu akɔnta.', 
+'admin.ok.disabled' => 'Akɔntabubu nuwɔametɔ.', 
+'admin.ok.enabled' => 'Wowɔ akɔntabubu ŋudɔ.', 
+'admin.err.denied' => 'Womeɖe mɔ na wò be nàwɔ esia o.', 
+'admin.err.notfound' => 'Womeke ɖe nuŋlɔɖi ma ŋu o.', 
+'admin.err.already' => 'Naneke meli woatrɔ o: ele nenema xoxo.', 
+'admin.err.self' => 'Màte ŋu awɔ esia na wò ŋutɔ wò akɔnta o.', 
+'admin.err.role' => 'Akpa ma meli o.', 
+'admin.err.hospital' => 'Tia kɔdzi si dzi woda asi ɖo na akpa sia.', 
+'admin.err.region' => 'Tia nuto aɖe na ɖoɖowɔla.', 
+
+'placeholder.driver' => 'Nutoa me ʋukula', 
+'placeholder.dispatch' => 'Dɔɖola', 
+'placeholder.account' => 'Nye akɔnta',  
+'placeholder.soon' => 'Axa sia gbɔna kpuie.', 
+'nav.open_menu' => 'Ʋu nuɖuɖudzraɖoƒe', 
+'nav.close_menu' => 'Tsɔ nuɖuɖu ƒe ƒuƒoƒo',
 ];
 return array_filter($words, fn($w) => $w !== '');   // skip the ones not translated yet
