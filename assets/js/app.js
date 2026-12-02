@@ -243,6 +243,11 @@ const HOSPITAL_IMAGES = {
   'ridge hospital': '/bedlink/assets/img/hospitals/ridge.jpg',
   'korle bu teaching hospital': '/bedlink/assets/img/hospitals/korle-bu.jpg',
   'mamprobi polyclinic': '/bedlink/assets/img/hospitals/mamprobi.jpg',
+  '37 military hospital': '/bedlink/assets/img/hospitals/37-hospital.jpg',
+  'achimota hospital': '/bedlink/assets/img/hospitals/achimota-hospital.jpg',
+  'tema general hospital': '/bedlink/assets/img/hospitals/tema-general.jpg',
+  'pentecost hospital': '/bedlink/assets/img/hospitals/pentecost-hospital.jpg',
+  'ga east municipal hospital': '/bedlink/assets/img/hospitals/ga-east.jpg',
 };
 
 const DEFAULT_HOSPITAL_IMAGE =
