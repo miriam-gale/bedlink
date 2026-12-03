@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../includes/auth.php';
-// requireRole(['ambulance_crew', 'community_driver']);
+requireRole(['ambulance_crew', 'doctor', 'midwife', 'coordinator']);   // same roles as api/match.php and api/hold.php
 
 $pageTitle = 'Ambulance';
 $bodyClass = 'dark';
@@ -18,11 +18,7 @@ require __DIR__ . '/../includes/header.php';
             <p><?= e(t('amb.subtitle')) ?></p>
         </div>
 
-        <img
-            src="/bedlink/assets/img/ambulance-hero.png"
-            alt="<?= e(t('amb.hero_alt')) ?>"
-            class="amb-hero-image"
-        >
+        <img src="/bedlink/assets/img/ambulance-hero.png" alt="<?= e(t('amb.hero_alt')) ?>" class="amb-hero-image">
 
     </section>
 
@@ -32,20 +28,13 @@ require __DIR__ . '/../includes/header.php';
         <?= e(t('amb.gps_wait')) ?>
     </p>
 
-    <label for="town">
-        <?= e(t('amb.choose_town')) ?>
-</label>
-
-        <input
-            id="town"
-            type="text"
-            list="towns"
-            autocomplete="off"
-                        placeholder="<?= e(t('amb.town')) ?>"
-        >
-
+    <!-- Shown only when GPS fails (ambulance.js un-hides it) -->
+    <div id="town-box" hidden>
+        <label for="town"><?= e(t('amb.choose_town')) ?></label>
+        <input id="town" type="text" list="towns" autocomplete="off" placeholder="<?= e(t('amb.town')) ?>">
         <datalist id="towns"></datalist>
-    
+    </div>
+
 
 
     <!-- HOSPITAL SEARCH FORM -->
@@ -64,8 +53,8 @@ require __DIR__ . '/../includes/header.php';
                 <input type="radio" name="ward" value="emergency" checked>
 
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M3 20V8h3v8h15v4H3Z"/>
-                    <path d="M7 12h14M7 8h14M12 4h4M14 2v4"/>
+                    <path d="M3 20V8h3v8h15v4H3Z" />
+                    <path d="M7 12h14M7 8h14M12 4h4M14 2v4" />
                 </svg>
 
                 <span><?= e(t('ward.emergency')) ?></span>
@@ -76,10 +65,10 @@ require __DIR__ . '/../includes/header.php';
                 <input type="radio" name="ward" value="maternity">
 
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="12" cy="5" r="3"/>
-                    <path d="M8 22v-5a4 4 0 0 1 8 0v5"/>
-                    <path d="M8 13l4 3 4-3"/>
-                    <path d="M17 8c2 0 3 1 3 3"/>
+                    <circle cx="12" cy="5" r="3" />
+                    <path d="M8 22v-5a4 4 0 0 1 8 0v5" />
+                    <path d="M8 13l4 3 4-3" />
+                    <path d="M17 8c2 0 3 1 3 3" />
                 </svg>
 
                 <span><?= e(t('ward.maternity')) ?></span>
@@ -90,8 +79,8 @@ require __DIR__ . '/../includes/header.php';
                 <input type="radio" name="ward" value="icu">
 
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="2" y="3" width="20" height="18" rx="2"/>
-                    <path d="M4 12h4l2-4 3 8 2-4h5"/>
+                    <rect x="2" y="3" width="20" height="18" rx="2" />
+                    <path d="M4 12h4l2-4 3 8 2-4h5" />
                 </svg>
 
                 <span><?= e(t('ward.icu')) ?></span>
@@ -102,10 +91,10 @@ require __DIR__ . '/../includes/header.php';
                 <input type="radio" name="ward" value="children">
 
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="8" cy="7" r="3"/>
-                    <circle cx="17" cy="7" r="3"/>
-                    <path d="M2 21v-2a6 6 0 0 1 12 0v2"/>
-                    <path d="M14 14a6 6 0 0 1 8 5v2"/>
+                    <circle cx="8" cy="7" r="3" />
+                    <circle cx="17" cy="7" r="3" />
+                    <path d="M2 21v-2a6 6 0 0 1 12 0v2" />
+                    <path d="M14 14a6 6 0 0 1 8 5v2" />
                 </svg>
 
                 <span><?= e(t('ward.children')) ?></span>
@@ -123,9 +112,9 @@ require __DIR__ . '/../includes/header.php';
                 <input type="checkbox" name="svc" value="ct_scan">
 
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="12" cy="12" r="9"/>
-                    <circle cx="12" cy="12" r="4"/>
-                    <path d="M12 3v2M12 19v2M3 12h2M19 12h2"/>
+                    <circle cx="12" cy="12" r="9" />
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 3v2M12 19v2M3 12h2M19 12h2" />
                 </svg>
 
                 <span><?= e(t('svc.ct_scan')) ?></span>
@@ -136,8 +125,8 @@ require __DIR__ . '/../includes/header.php';
                 <input type="checkbox" name="svc" value="trauma_surgery">
 
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
-                    <path d="M12 7v8M8 11h8"/>
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+                    <path d="M12 7v8M8 11h8" />
                 </svg>
 
                 <span><?= e(t('svc.trauma_surgery')) ?></span>
@@ -148,9 +137,9 @@ require __DIR__ . '/../includes/header.php';
                 <input type="checkbox" name="svc" value="theatre">
 
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M3 21h18M5 17h14M7 17v4M17 17v4"/>
-                    <path d="M8 3h8M12 3v5M5 8h14M7 8v5M17 8v5"/>
-                    <circle cx="12" cy="11" r="2"/>
+                    <path d="M3 21h18M5 17h14M7 17v4M17 17v4" />
+                    <path d="M8 3h8M12 3v5M5 8h14M7 8v5M17 8v5" />
+                    <circle cx="12" cy="11" r="2" />
                 </svg>
 
                 <span><?= e(t('svc.theatre')) ?></span>
@@ -195,32 +184,16 @@ require __DIR__ . '/../includes/header.php';
 
                     <div class="amb-quantity">
 
-                        <button
-                            type="button"
-                            class="amb-quantity-btn"
-                            id="units-minus"
-                            aria-label="<?= e(t('amb.units_less')) ?>"
-                        >−</button>
+                        <button type="button" class="amb-quantity-btn" id="units-minus"
+                            aria-label="<?= e(t('amb.units_less')) ?>">−</button>
 
 
-                        <input
-                            type="number"
-                            name="units"
-                            id="units-input"
-                            min="0"
-                            max="10"
-                            value="0"
-                            inputmode="numeric"
-                            aria-label="<?= e(t('amb.units')) ?>"
-                        >
+                        <input type="number" name="units" id="units-input" min="0" max="10" value="0"
+                            inputmode="numeric" aria-label="<?= e(t('amb.units')) ?>">
 
 
-                        <button
-                            type="button"
-                            class="amb-quantity-btn"
-                            id="units-plus"
-                            aria-label="<?= e(t('amb.units_more')) ?>"
-                        >+</button>
+                        <button type="button" class="amb-quantity-btn" id="units-plus"
+                            aria-label="<?= e(t('amb.units_more')) ?>">+</button>
 
                     </div>
 
@@ -232,10 +205,7 @@ require __DIR__ . '/../includes/header.php';
 
 
         <!-- FIND HOSPITAL BUTTON -->
-        <button
-            class="btn btn-big btn--primary"
-            type="submit"
-        >
+        <button class="btn btn-big btn--primary" type="submit">
             <?= e(t('amb.find')) ?>
         </button>
 
@@ -250,4 +220,3 @@ require __DIR__ . '/../includes/header.php';
 
 <!-- EXISTING FOOTER -->
 <?php require __DIR__ . '/../includes/footer.php'; ?>
-
