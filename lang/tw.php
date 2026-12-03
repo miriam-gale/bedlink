@@ -5,83 +5,405 @@
 // DRAFT: every line must be checked by a native Twi speaker before release. Remove "// CHECK" once confirmed.
 return [
 
-  // --- Shared buttons and messages ---
-  'ui.yes'              => 'Aane',                                                   // CHECK
-  'ui.cancel'           => 'Gyae',                                                   // CHECK
-  'ui.back'             => 'San kɔ akyi',                                            // CHECK
-  'ui.close'            => 'To mu',                                                  // CHECK
-  'ui.call'             => 'Frɛ',                                                    // CHECK
-  'ui.directions'       => 'Kwan a wobɛfa',                                          // CHECK
-  'ui.offline'          => 'Intanɛt nni hɔ. Yɛrekyerɛ nsɛm a yɛkoraa no akyire yi.', // CHECK
-  'err.server'          => 'Biribi ankɔ yie. Yɛsrɛ wo, san bɔ mmɔden bio.',          // CHECK
-  'err.offline'         => 'Intanɛt nni hɔ.',                                        // CHECK
+  'ui.yes' => 'Yiw', 
+'ui.cancel' => 'Twa mu',  
+'ui.back' => 'Akyi', 
+'ui.close' => 'Kɔto mu',  
+'ui.call' => 'Frɛ', 
+'ui.directions' => 'Akwankyerɛ', 
+'ui.offline' => 'Wo nni intanɛt so. Nsɛm a etwa to a wɔakora so a wɔrekyerɛ.', 
+'err.server' => 'Biribi ankɔ yiye. Mesrɛ wo, sɔ hwɛ bio.', 
+'err.offline' => 'Intanɛt nkitahodi biara nni hɔ.', 
+'nav.language' => 'Kasa', 
+'nav.login' => 'Kɔ mu', 
+'nav.logout' => 'Fi mu',  
+'nav.find_bed' => 'Hwehwɛ mpa', 
+'theme.toggle' => 'Sesa esum tebea',  
+'nav.menu' => 'Menu titiriw', 
+'nav.search' => 'Hwehwɛ mpa',  
+'nav.ambulance' => 'Ambulance',  
+'nav.bedboard' => 'Mpa so kyerɛwpon',  
+'nav.incoming' => 'Ɛreba', 
+'nav.theme' => 'Sesa hann anaa esum tebea', 
 
-  // --- Menu ---
-  'nav.language'        => 'Kasa',                                                   // CHECK
-  'nav.login'           => 'Wura mu',                                                // CHECK
-  'nav.logout'          => 'Fi mu',                                                  // CHECK
-  'nav.menu'            => 'Menu',                                                   // CHECK
-  'nav.search'          => 'Hwehwɛ mpa',                                             // CHECK
-  'nav.ambulance'       => 'Ambulans',                                               // CHECK
-  'nav.bedboard'        => 'Mpa ho nsɛm',                                            // CHECK
-  'nav.incoming'        => 'Ayarefoɔ a wɔreba',                                      // CHECK
-  'nav.theme'           => 'Sesa hann ne sum',                                       // CHECK
+'conf.live' => 'Ntena ase', 
+'conf.recent' => 'Nnansa yi ara',  
+'conf.uncertain' => 'Ɛnyɛ yiye · frɛ di kan',  
 
-  // --- How fresh the information is ---
-  'conf.live'           => 'Seesei ara',                                             // CHECK
-  'conf.recent'         => 'Nnansa yi',                                              // CHECK
-  'conf.uncertain'      => 'Yɛnnim pɛpɛɛpɛ · frɛ kan',                               // CHECK
+'pub.search.title' => 'Hwehwɛ mpa a wontua hwee a ɛbɛn wo', 
+'pub.search.nhis_only'=> 'Aban & NHIS nko ara', 
+'pub.search.none' => 'Wɔanhu mpa a wontua hwee wɔ baabi a ɛbɛn hɔ. Sɔ ward foforo hwɛ anaa frɛ 112.', 
+'pub.card.free.one' => '{n} mpa a wontua hwee', 
+'pub.card.free.other' => '{n} mpa a wontua hwee',  
+'pub.card.updated' => 'Wɔayɛ no foforo {bere} simma a atwam ni', 
 
-  // --- Public search page ---
-  'pub.search.title'    => 'Hwehwɛ mpa a ɛda hɔ wɔ wo nkyɛn', 
-    'pub.search.gps_wait' => 'Yɛrehwehwɛ baabi a wowɔ…',                               // CHECK
-  'pub.search.gps_ok'   => 'Yɛrekyerɛ ayaresabea a ɛbɛn wo',                         // CHECK
-  'pub.search.gps_fail' => 'Yɛanhu baabi a wowɔ. Kyerɛw wo kuro din:',               // CHECK
-  'pub.search.gps_town' => 'Yɛrekyerɛ ayaresabea a ɛbɛn {town}',                     // CHECK
-  'pub.search.town'     => 'Wo kuro',                                                // CHECK
-  'pub.search.ward'     => 'Ayaresa bɛn na wohia?',                                  // CHECK
-  'pub.search.service'  => 'Ɛsɛ sɛ ɛwɔ hɔ',                                          // CHECK
-  'pub.search.any'      => 'Biara',                                                  // CHECK                   // CHECK
-  'pub.search.nhis'=> 'Aban ne NHIS nko ara',                                   // CHECK
-  'pub.search.none'     => 'Yɛanhu mpa biara a ɛda hɔ wɔ wo nkyɛn. Hwɛ dan foforɔ anaa frɛ 112.', // CHECK
-  'pub.card.free.one'   => 'Mpa {n} da hɔ',                                          // CHECK
-  'pub.card.free.other' => 'Mpa {n} da hɔ',
-    'pub.card.dist'       => 'Kilomita {km} · bɛyɛ simma {min}',                       // CHECK
-  'pub.card.soon'       => 'Mpa {n} betumi ada hɔ nnɔnhwerew 2 mu',                  // CHECK                                      // CHECK
-  'pub.card.updated'    => 'Yɛsesaa no {time} a atwam',                              // CHECK
+'pub.search.gps_wait' => 'Worehwehwɛ baabi a wowɔ...', 
+'pub.search.gps_ok' => 'Wɔrekyerɛ ayaresabea ahorow a ɛbɛn wo',  
+'pub.search.gps_fail' => 'Yɛantumi anhu wo beae. Type wo kurom:',  
+'pub.search.gps_town' => 'Wɔrekyerɛ ayaresabea ahorow a ɛbɛn {kurow}',  
+'pub.search.town' => 'Wo kurom', 
+'pub.search.ward' => 'Ɔhwɛ bɛn?', 
+'pub.search.service' => 'Ɛsɛ sɛ wonya',  
+'pub.search.any' => 'Biribiara', 
+'pub.search.nhis' => 'Aban ne NHIS ayaresabea nkutoo',  
+'pub.card.dist' => '{km} km · bɛyɛ {min} min', 
+'pub.card.soon' => '{n} betumi ayɛ nea wontua hwee wɔ nnɔnhwerew 2 ntam', 
 
-  // --- Get help ---
-  'help.button'         => 'Nya mmoa seesei',                                        // CHECK
-  'help.hold'           => 'Mia so kɔsi sɛkɛn 3',                                    // CHECK
+'pub.hero.tag' => 'BedLink Ghana', 
+'pub.hero.title_a' => 'Hwehwɛ bi',  
+'pub.hero.title_free' => 'wɔde ne ho',  
+'pub.hero.title_b' => 'ayaresabea mpa a ɛbɛn wo', 
+'pub.hero.point_live' => 'Mpa ho nsɛm foforo a ɛba bere ankasa',  
+'pub.hero.point_near' => 'Ayaresabea ahorow a ɛbɛn', 
+'pub.hero.point_nhis' => 'Aban & NHIS akwan horow',  
+'pub.search.nhis_hint'=> 'Ɔhwɛ a ne bo yɛ den kan',  
+'pub.search.town_ph' => 'Hyɛ wo kurom', 
+'pub.results.title' => 'Ayaresabea ahorow a ɛbɛn',  
+'pub.results.sub' => 'Hwehwɛ ɔhwɛ a ɛwɔ hɔ a ɛbɛn wo',  
+'pub.results.live' => 'Tɔ nkwa so aba', 
+'pub.urgent.title' => 'Wohia ɔhwɛ a egye ntɛmpɛ?', 
+'pub.urgent.text' => 'Nya mmoa a wode bɛduru ayarehwɛ a egye ntɛmpɛ ho.', 
+'pub.urgent.call' => 'Frɛ 112', 
 
-  // --- Wards and services ---
-  'ward.emergency'      => 'Ntɛmntɛm ayaresa',                                   // CHECK
-  'ward.maternity'      => 'Awodan',                                                 // CHECK
-  'ward.children'       => 'Mmofra dan',                                             // CHECK
-  'ward.general'        => 'Ayarefoɔ dan',                                           // CHECK
-  'ward.icu'            => 'ICU',
-  'svc.ct_scan'         => 'CT scan',
-    'svc.trauma_surgery'  => 'Apirakuru oprehyɛn',                                     // CHECK
-  'svc.theatre'         => 'Oprehyɛn dan',                                           // CHECK
-  'svc.icu'             => 'ICU',
-    'svc.blood_bank'      => 'Mogya korabea',                                          // CHECK
-  'svc.obstetrics'      => 'Awoɔ ho ayaresa',                                        // CHECK
+'help.button' => 'Nya mmoa seesei',  
+'help.hold' => 'Kura mu sikani 3',  
 
-  // --- Footer ---
-  'footer.tagline'      => 'Yɛde nkurɔfoɔ ka ayaresa a ɛwɔ hɔ ho, ntɛm.',            // CHECK
-  'footer.sub'          => 'Yɛboa ayaresa nhyehyɛeɛ wɔ Ghana nyinaa.',               // CHECK
-  'footer.call'         => 'Frɛ',                                                    // CHECK
-  'footer.emergency'    => 'Mmoa ntɛmntɛm',                                          // CHECK
-  'footer.explore'      => 'Hwɛ BedLink mu',                                         // CHECK
-  'footer.find_desc'    => 'Hwehwɛ ayaresa a ɛwɔ hɔ',                                // CHECK
+'ward.general' => 'Ɔsahene', 
 
-  // --- Not allowed page ---
-  'err.403.title'       => 'Wontumi mmue krataafa yi',                               // CHECK
-  'err.403.text'        => 'Krataafa yi yɛ ma obi foforɔ. Sɛ wosusu sɛ mfomsoɔ wɔ mu a, ka kyerɛ wo ayaresabea panin.', // CHECK
-    'err.403.home'        => 'Kɔ "Hwehwɛ mpa"',                                        // CHECK
-  'err.403.login'       => 'Fa akawnt foforɔ wura mu',                               // CHECK
+'footer.tagline' => 'Nnipa a wɔde bɛka ɔhwɛ a ɛwɔ hɔ ho, ntɛmntɛm.', 
+'footer.sub' => 'Wɔreboa ɔhwɛ nhyehyɛe a ɛwɔ Ghana nyinaa.', 
+'footer.call' => 'Frɛ', 
+'footer.emergency' => 'Mmoa a egye ntɛmpɛ', 
+'footer.explore' => 'Hwehwɛ BedLink', 
+'footer.find_desc' => 'Hwehwɛ ɔhwɛ a ɛwɔ hɔ', 
+
+'err.403.title' => 'Worentumi mmue krataafa yi', 
+'err.403.text' => 'Kratafa yi yɛ ma ɔdefo soronko bi. Sɛ wususuw sɛ eyi yɛ mfomso a, kɔ wo ayaresabea admin nkyɛn.', 
+'err.403.home' => 'Kɔ Hwehwɛ mpa', 
+'err.403.login' => 'Fa akontaabu foforo kɔ mu', 
 
 
+// === P2: Jeff — ambulance ne adwumayɛfo === 
+// --- Ambulance fie (AMB-01) --- . 
+'amb.ward' => 'Ward hia', 
+'amb.needs' => 'Ahiade',  
+'amb.blood' => 'Mogya ho hia',  
+'amb.blood_type' => 'Mogya su',  
+'amb.units' => 'Mogya akuw', 
+'amb.town' => 'Kurow anaa agyiraehyɛde',  
+'amb.need_location' => 'Yɛhia wo beaeɛ na yɛahwehwɛ ayaresabea.', 
+'amb.gps_wait' => 'Worehwehwɛ wo beae...', 
+'amb.gps_ok' => 'GPS ± {m} m', 
+'amb.gps_fail' => 'GPS biara nni hɔ. Type wo kurom anaa asase agyiraehyɛde bi:', 
+'amb.gps_town' => 'Wɔde {kurow} redi dwuma',  
+'amb.choose_town' => 'Paw wo kurom anaa wo agyiraehyɛde', 
+'amb.title' => 'Hwehwɛ ayaresabea a eye sen biara', 
+'amb.subtitle' => 'Paw nea wo ɔyarefo hia', 
+'amb.find' => 'Hwehwɛ ayaresabea a eye sen biara', 
+'amb.hero_alt' => 'Bedlink ambulance a egye ntɛmpɛ',  
+'amb.units_less' => 'Twe mogya units so', 
+'amb.units_more' => 'Ma mogya units nkɔ soro',  
+
+'ward.emergency' => 'Ntɛmpɛ', 
+'ward.maternity' => 'Awoɔ', 
+'ward.icu' => 'ICU', 
+'ward.children' => "Mmofra deɛ", 
+
+'svc.ct_scan' => 'CT scan',  
+'svc.trauma_surgery' => 'Apirakuru ho oprehyɛn',  
+'svc.theatre' => 'Oprehyɛn dan', 
+'svc.icu' => 'ICU', 
+
+// --- Nsɛsoɔ + Si so dua sɛ kura (AMB-02) --- . 
+'amb.results_title' => 'Ayaresabea ahorow a eye sen biara ma wo', 
+'amb.eta' => '{min} min akyirikyiri', 
+'amb.beds.one' => 'mpa 1 a wontua hwee',  
+'amb.beds.other' => '{n} mpa a wontua hwee', 
+'amb.updated' => 'wɔayɛ no foforo {min} simma a atwam ni', 
+'amb.hold' => 'Kura mpa & kɔkɔbɔ ayaresabea', 
+'amb.confirm_hold' => 'Si so dua sɛ wobɛkura mu', 
+'amb.blood_hold' => 'Asan nso kura {units} units a ɛyɛ {type} mogya',  
+'amb.no_match' => 'Nhyia biara nni {km} km.', 
+'amb.no_blood' => 'Mogya biara nhia', 
+'amb.no_blood_nearby' => 'Mogya biara nni hɔ a ɛte saa wɔ baabi a ɛbɛn hɔ.', 
+'amb.widen' => 'Trɛw hwehwɛ mu', 
+'amb.coordinator_told'=> 'Wɔaka akyerɛ ɔmantam ntamgyinafo no.', 
+
+// --- Nneɛma a wɔde ma (AMB-03) --- .
+'ho.triage' => 'Triage', 
+'ho.not_measured' => 'Wɔnsusuu biribiara de besi nnɛ', 
+'ho.treatment' => 'Ayaresa a wɔde ama',  
+'ho.notes' => 'Nsɛm a wɔakyerɛw', 
+'ho.no_names' => 'Ayaresa nsɛm nkutoo. Mma nkyerɛw edin anaa ID nɔma da.', 
+'ho.send' => 'Fa kɔ ayaresabea', 
+'ho.skip' => 'Twaw nsa a wɔde ma',  
+'ho.need_triage' => 'Di kan paw triage kɔla.', 
+'ho.need_treatment' => 'Paw ayaresa, anaa "Biribiara nni hɔ".', 
+
+'triage.red' => 'Kɔkɔbɔ', 
+'triage.yellow' => 'Kɔkɔɔ', 
+'triage.green' => 'Ahoɔden a ɛyɛ ahabammono',  
+'triage.none' => 'Wɔnnyɛ triage', 
+
+'vital.pulse' => 'Apɔw-mu-teɛteɛ',  
+'vital.bp_sys' => 'BP soro', 
+'vital.bp_dia' => 'BP ase',  
+'vital.spo2' => 'SpO2 %', 'Nneɛma a wɔde di dwuma wɔ ɔkwan a ɛfata so.' ,
+'vital.resp' => 'Ahome/simma',  
+'vital.gcs' => 'GCS, 1999 no',
+
+'treat.oxygen' => 'Ɔkyiden',  
+'treat.iv_fluids' => 'IV nsuo',  
+'treat.splint' => 'Nkyekyɛmu',  
+'treat.bleeding_control' => 'Mogya a ɛretu',  
+'treat.cpr' => 'CPR', 
+'treat.medicine' => 'Aduruyɛ',  
+'treat.none' => 'Obiara nni hɔ',  
+
+// --- Akwantuo (AMB-04) --- . 
+'trip.held_for' => 'Mpa a wɔde ahyɛ mu ma', 
+'trip.navigate' => 'Kɔfa', 
+'trip.start' => 'Fi ase akwantu',  
+'trip.arrived' => 'Yɛadu hɔ', 
+'trip.cancel' => 'Twa akwantuo mu',  
+'trip.confirm_cancel' => 'Twa akwantu yi mu na gyae mpa no?', 
+'trip.rejected' => 'Ayaresabea kae sɛ dabi: {ntease}',  
+'trip.diverting' => 'Ayaresabea yi reyɛ adwuma seesei.', 
+'trip.hold_instead' => 'Kɔkura {din} ({min} min) mmom', 
+
+'stage.pending' => 'Wɔsomaa', 
+'stage.accepted' => 'Wɔagye atom',  
+'stage.in_transit' => 'Wɔ kwan so',  
+'stage.arrived' => 'Wɔadu hɔ', 
+
+'tick.sent' => 'Wɔsomaa', 
+'tick.seen' => 'Wɔahu', 
+'tick.ready' => 'Akuw no ayɛ krado',  
+'tick.none' => 'Wɔnnsomaa nsa a wɔde ama no de besi nnɛ',  
+
+// --- Mpa so nnua (NUR-01) --- . 
+'bed.ward' => 'Ward', 
+'bed.scan' => 'Scan mpa',  
+'bed.free' => 'Wɔde kwa',  
+'bed.occupied' => 'Wɔde',  
+'bed.cleaning' => 'Ahotew',  
+'bed.held' => 'Wɔkuraa', 
+'bed.held_explain' => 'Wɔakura mu ama ambulance a ɛreba. Ɛsakra ankasa bere a wɔba anaasɛ wɔtwa mu no.', 
+'bed.saved' => '{label} yɛ {gyinabea} mprempren', 
+'bed.synced' => 'Wɔayɛ {s} s a atwam', 
+
+// --- Akwantuo (NUR-M1 / NUR-M2) --- . 
+'divert.title' => 'Dwen ambulance ahorow', 
+'divert.label' => 'Wɔredan', 
+'divert.on' => 'Akwankyerɛ no yɛ ON', 
+'divert.turn_on' => 'Dane diverting no',  
+'divert.confirm_off' => 'Dum kwan a wobɛfa so no?', 
+'divert.how_long' => 'Bere tenten ahe?', 
+'divert.until_off' => 'Kosi sɛ mɛdum no', 
+'divert.reason' => 'Nteaseɛ', 
+'divert.full' => 'Ayaresabea ayɛ ma',  
+'divert.no_staff' => 'Adwumayɛfo biara nni hɔ',  
+'divert.equipment_down' => 'Nnwinnade a ɛwɔ fam',  
+'divert.other' => 'Afoforo', 
+'divert.crews_alerted.one' => 'Wɔabɔ ambulance adwumayɛfo 1 kɔkɔ', 
+'divert.crews_alerted.other' => '{n} ambulance adwumayɛfoɔ a wɔabɔ wɔn kɔkɔ', 
+
+// --- Nea ɛba (NUR-03 / NUR-04) --- . 
+'inc.title' => 'Ayarefo a wɔreba',  
+'inc.new' => 'Ɔyarefo foforo reba',  
+'inc.tap_for_sound' => 'Kɔ baabiara pɛnkoro na dane alarm nnyigyei no.', 
+'inc.eta' => '{simma} min · {km} kilomita',  
+'inc.no_gps' => 'GPS biara nni hɔ a efi ambulance no hɔ', 
+'inc.bed' => 'Mpa {mpa}', 
+'inc.five_min' => 'ennu simma 5 kwan', 
+'inc.not_measured' => 'Wɔnnsusuw nneɛma a ɛho hia',  
+'inc.treatment' => 'Ayaresa: {dɛn}', 
+'inc.accept' => 'Gye tom', 
+'inc.reject' => 'Pow ({s} s)',
+'inc.reject_why' => 'Adɛn nti na worepo?', 
+'inc.r_no_bed' => 'Mpa biara nni hɔ',  
+'inc.r_no_staff' => 'Adwumayɛfo biara nni hɔ',  
+'inc.r_equipment' => 'Nnwinnade ho haw',
+'inc.got_it' => 'Me deɛ',  
+'inc.claimed' => 'Wo na woredi ɔyarefo yi ho dwuma.', 
+'inc.claimed_by' => 'Wɔde {din} na ɛdi ho dwuma',  
+'inc.done_accept' => 'Wɔagye atom',  
+'inc.done_reject' => 'Wɔapow', 
+
+// --- Nsakraeɛ nhwehwɛmu (NUR-02) --- . 
+'shift.title' => 'Nsakrae nhwehwɛmu nhyehyɛe', 
+'shift.beds' => 'Mpa', 
+'shift.held' => 'Wɔrentumi nsakra mpa a wɔakura mu wɔ ha.', 
+'shift.equipment' => 'Nnwinnade a ɛyɛ adwuma',  
+'shift.specialists' => 'Abenfo a wɔreyɛ adwuma', 
+'shift.summary' => 'Nsakraeɛ ho nsɛm tiawa', 
+'shift.nothing' => 'Nsakrae biara nni hɔ', 
+'shift.skipped' => 'Wɔahuruw', 
+'shift.submit' => 'Sie shift update',  
+'shift.changes.one' => '1 nsakrae', 
+'shift.changes.other' => '{n} nsakraeɛ',  
+
+'eq.ct_scan' => 'CT scanner', 
+'eq.xray' => 'X-ray', 
+'eq.ventilator' => 'Mframa a wɔde ma',  
+'eq.agoruhwɛ' => 'Agorudibea', 
+'eq.oxygen_plant' => 'Oxygen afifide', 
+
+'sp.surgeon' => 'Oduruyɛfo a ɔyɛ oprehyɛn',  
+'sp.obstetrician' => 'Awo ho ɔyaresafo', 
+'sp.anaesthetist' => 'Oduruyɛfo a ɔde aduru a ɛma obi dwensɔ',  
+'sp.paediatrician' => 'Mmofra oduruyɛfo',  
+
+// --- Mogya sikakorabea (BLD-01) --- . 
+'mogya.akwan.baako' => '1 unit', 
+'mogya.nkyekyɛm.afoforo' => '{n} akuw',  
+'mogya.reserve' => 'Reserve: {n}', 
+'blood.saved' => '{type} wɔayɛ no foforo akɔ {n}', 
+
+// --- Wɔde aka ho ama ambulance nkratafa: nea efii mu bae, akwantu, nsa a wɔde ma (Jeff) --- 
+'trip.title' => 'Akwantuo a ɛyɛ nnam', 
+'trip.bed_code' => 'Mpa: {kɔdo}', 
+'trip.call_hospital' => 'Frɛ', 
+'trip.progress_label' => 'Kura bere ne akwantu fã ahorow',  
+'trip.handover_status'=> 'Nneɛma a Wɔde Ma Gyinabea', 
+'trip.actions_label' => 'Akwantu nneyɛe', 
+'amb.radius_km' => '{km} kilomita', 
+'amb.eta_label' => 'ETA, 1999. Ɔde ne nsa kyerɛɛ ne so.', 
+'amb.beds_label' => 'Mpa',  
+'amb.updated_label' => 'Wɔayɛ no foforo', 
+'ho.title' => 'Nneɛma a wɔde ma', 
+'ho.subtitle' => 'Si so dua sɛ wobɛma wo nsa aka ho nsɛm a ɛwɔ aseɛ ha no na woawie transfer no.', 
+'ho.held_title' => 'Wɔakura mpa no yiye!', 
+'ho.held_sub' => 'Wɔabɔ ayaresabea no kɔkɔ na wɔresiesie wɔn ho ama wo mmae.', 
+'ho.reference' => 'Nkyerɛkyerɛmu',  
+'ho.transfer_details' => 'Nsɛm a wɔde kɔ baabi foforo',  
+'ho.hospital_details' => 'Ayaresabea Ho Nsɛm', 
+'ho.hospital_img_alt' => 'Wɔregye ayaresabea dan',  
+'ho.beds_reserved' => 'Mpa a Wɔde Siesie', 
+'ho.blood_reserved' => 'Mogya a Wɔde Sie',  
+'ho.patient_details' => 'Ɔyarefo Ho Nsɛm',  
+'ho.patient_id' => 'Ɔyarefo ID', 
+'ho.services' => 'Nnwuma', 
+'ho.summary_status' => 'Handover nsɛm a wɔaboaboa ano tebea',  
+'ho.handover_time' => 'Nneɛma a Wɔde Ma',  
+'ho.eta_live' => 'Wɔde kwan so', 
+'ho.status_label' => 'Gyinabea',  
+'ho.coordinator_alert' => 'Nkitahodifo Kɔkɔbɔ',  
+'ho.print_summary' => 'Print Nsɛm a Wɔaboaboa Ano',  
+'ho.return_dashboard' => 'San kɔ Dashboard so', 
+'ho.need_complaint' => 'Hyɛ ɔhaw titiriw no ansa na wode amena.', 
+'ho.sent_at' => 'Wɔde kɔe wɔ {bere}', 
+'ho.draft_saved' => 'Wɔakora draft so wɔ mpɔtam hɔ wɔ {bere} mu. Wɔbɛsan abɔ mmɔden bere a ɛwɔ intanɛt so no.', 
+'ho.offline_saved' => 'Netwɛk a enye: wɔakora so sɛ draft. San bɔ mmɔden bere a wowɔ intanɛt so no.', 
+'ho.confirm_arrive' => 'Si so dua sɛ woaba na wode ama? Mpa a wɔakura mu no bɛyɛ nea nnipa te.', 
+'ho.arrived_ok' => 'Nneɛma a wɔde ma no awie. Mprempren wɔate mpa so.', 
+'ho.cancelled_ok' => 'Wɔatwa akwantu no mu na wɔayi mpa no adi.', 
+'trip.cancel_reason' => 'Ambulance adwumayɛfoɔ na wɔatwa mu', 
+'trip.ended' => 'Akwantu yi aba awiei. Hol no sae anaasɛ wɔtoo mu.', 
+'trip.no_reason' => 'Wɔmfa ntease biara mma', 
+'ho.none' => 'Obiara nni hɔ', 
+'ho.already_sent' => 'Wɔde nsa akɔma dedaw ama akwantu yi.', 
+'ho.form_title' => 'Fa nsa a wode bɛma ayaresabea no kɔma ayaresabea', 
+'ho.age' => 'Mfe a wɔadi bɛyɛ',  
+'ho.sex' => 'Ɔbarima ne ɔbea nna',  
+'ho.sex_unknown' => 'Wɔnnim', 
+'ho.sex_female' => 'Ɔbea', 
+'ho.sex_male' => 'Ɔbarima',  
+'ho.complaint' => 'Ɔhaw titiriw',  
+'ho.vitals' => 'Vitals (gyaw hɔ kwa sɛ wɔansusuw a)', 
+'ho.pulse' => 'Pulse (ɛbɔ simma biara)', 
+'ho.bp' => 'Mogya nhyɛsoɔ (e.g. 120/80)',  
+'ho.resp' => 'Ɔhome dodow (simma biara)',  
+'ho.spo2' => 'Oxygen dodow SpO2 (%)', 
+'ho.temp' => 'Ɔhyew (°C)', 
+'ho.gcs' => 'GCS (3 kosi 15)',  
+'ho.retry_send' => 'San bɔ mmɔden sɛ wobɛsoma', 
+'ho.back_to_trip' => 'San kɔ akwantuo so', 
+'ho.too_late' => 'Wobetumi de nsa a wɔde bɛma bere a akwantu no da so ara rekɔ so nkutoo.', 
+'trip.send_handover' => 'Fa nsa a wode bɛma',  
+
+// --- Mpa Ho Board (adwumayɛfo/bedboard.php) (Jeff) --- . 
+'bb.title' => 'Mpa a Wɔde Di Dwuma', 
+'bb.subtitle' => 'Mpa a ɛte ase tebea ma {ayaresabea}',  
+'bb.subtitle_default' => "Mpa a ɛte ase tebea ma w'ayaresabea", 
+'bb.role_badge' => 'Adwumayɛfo Panyin',  
+'bb.toolbar_label' => 'Mpa kyerɛwpon sohwɛ',  
+'bb.ward' => 'Ward', 
+'bb.loading' => 'Mpa a wɔde bɛhyɛ mu...', 
+'bb.load_failed' => 'Wantumi anhyɛ mpa so. Hwɛ wo nkitahodi no.', 
+'bb.no_wards' => 'Wɔnnsiesie ward biara mma ayaresabea yi de besi nnɛ.', 
+'bb.no_beds' => 'Mpa biara nni ward yi mu de besi nnɛ.', 
+'bb.scan_qr' => 'Skan QR', 
+'bb.qr_title' => 'Hwehwɛ mpa',  
+'bb.qr_label' => 'QR koodu anaa mpa din',  
+'bb.qr_find' => 'Hwehwɛ mpa', 
+'bb.qr_not_found' => 'Mpa biara nni ayaresabea yi a ɛne saa koodu no hyia.', 
+'bb.qr_many' => 'Mpa bɛboro baako na ɛwɔ saa din no. Fa QR code no di dwuma.',
+'bb.divert_label' => 'Kyerɛw (Tumi a Ɛyɛ Nyinaa)',  
+'bb.divert_help_label'=> 'Dɛn na divert yɛ?', 
+'bb.divert_help' => 'Dane bere a ayaresabea yi ayɛ ma. Wɔde ambulance bɛkɔ ayaresabea a edi hɔ a ɛbɛn hɔ no.', 
+'bb.divert_confirm' => 'Dane Divert? Wɔbɛgyae ambulance a wɔde bɛkɔ ayaresabea yi.', 
+'bb.divert_on' => 'Divert no ayɛ adwuma', 
+'bb.divert_off' => 'Divert no adum', 
+'bb.divert_failed' => 'Wantumi ansesa Divert. Sɔ hwɛ bio.', 
+'bb.synced_at' => 'Wɔde sync a etwa to: {bere}', 
+'bb.refresh' => 'Nyɛ foforo', 
+'bb.free_beds' => 'Mpa a wontua hwee',  
+'bb.occupied_beds' => 'Mpa a Wɔagye',  
+'bb.held_ambulance' => 'Wɔakura (Ambulance)',  
+'bb.ward_beds' => 'Mpa - {ward}', 
+'bb.free' => 'Ahofadi', 
+'bb.occupied' => 'Wɔagye', 
+'bb.cleaning' => 'Ahotew',  
+'bb.held' => 'Wɔkuraa', 
+'bb.held_locked' => 'Wɔakura (Wɔato mu)',  
+'bb.held_for' => 'Wɔakura mu ma {unit}',  
+'bb.unit_unknown' => 'ambulance bi', 
+'bb.eta_min' => 'ETA: {min} min', 
+'bb.hold_left' => 'Hold ba awiei wɔ {min} min mu',  
+'bb.locked_msg' => 'Wɔde mpa yi sie ama ambulance a ɛreba na wontumi nsakra.', 
+'bb.select_bed' => 'Paw mpa bi na woayɛ ne tebea foforo.', 
+'bb.close' => 'Bɔ', 
+'bb.current_status' => 'Mprempren tebea:', 
+'bb.update_status' => 'Nsakrae tebea',  
+'bb.saves_instantly' => '(ɛkora so ntɛm ara)', 
+'bb.saved' => 'Wɔakora so', 
+'bb.undo' => 'Twe', 
+'bb.undone' => 'Nsakrae a wɔantumi anyɛ',  
+'bb.save_failed' => 'Wantumi ankora. Ebia mpa no asesa nkyɛe.', 
+
+// === P3: Hariel — login, akontaabu, admin === 
+'login.title' => 'Kɔ mu', 
+'login.email' => 'Email',  
+'login.password' => 'Asɛmfua',  
+'login.submit' => 'Kɔ mu', 
+'login.register' => 'Yɛ akontaabu',  
+'login.expired' => 'Wɔafiri mu ɛfiri sɛ na wonyɛ adwuma. Mesrɛ wo, kɔ mu bio.', 
+'login.err.empty' => 'Hyɛ wo email ne wo password.', 
+'login.err.bad' => 'Imel anaa asɛmfua a ɛnteɛ.', 
+'login.err.locked' => 'Asɛmfua a ɛnteɛ pii dodo. Wɔato saa akontaabu yi mu kakra.', 
+'login.err.pending' => 'Wo akonta no retwɛn sɛ ɔhwɛfoɔ bi bɛpene so.', 
+'login.err.inactive' => 'Wɔagyae akonta yi. Yɛsrɛ sɛ wo ne ɔhwɛfo bi nkasa.', 
+'admin.ok.approved' => 'Wɔapene akontaabu so.', 
+'admin.ok.hospital_approved' => 'Ayaresabea a wɔapene so.', 
+'admin.ok.role' => 'Wɔsesa dwumadie.', 
+'admin.ok.unlocked' => 'Wɔabue akontaabu no.', 
+'admin.ok.disabled' => 'Akontaabu no ayɛ adwuma.', 
+'admin.ok.enabled' => 'Wɔama akonta no ayɛ adwuma.', 
+'admin.err.denied' => 'Wɔmma wo kwan sɛ wobɛyɛ eyi.', 
+'admin.err.notfound' => 'Wɔanhu saa kyerɛwtohɔ no.', 
+'admin.err.already' => 'Biribiara nni hɔ a ɛbɛsesa: ɛte saa dedaw.', 
+'admin.err.self' => "Worentumi nyɛ eyi mma w'ankasa wo akontaabu.", 
+'admin.err.role' => 'Saa dwumadie no nni hɔ.', 
+'admin.err.hospital' => 'Paw ayaresabea a wɔapene so ma saa dwumadie yi.', 
+'admin.err.region' => 'Paw ɔmantam bi ma ntamgyinafo.', 
+
+'placeholder.driver' => 'Mpɔtam hɔ draiver', 
+'placeholder.dispatch' => 'Ɔdemafo', 
+'placeholder.account' => 'Me akonta',  
+'placeholder.soon' => 'Kratafa yi reba nnansa yi ara.', 
+'nav.open_menu' => 'Bue menu', 
+'nav.close_menu' => 'To menu no mu', 
   'login.title'       => 'kɔ mu',
   'login.email'       => 'email',
   'login.password'    => 'Asɛmfua',
@@ -109,4 +431,15 @@ return [
   'pub.urgent.title'    => 'Wohia ayaresa ntɛm?',
   'pub.urgent.text'     => 'Nya mmoa na woakɔ ayaresabea ntɛm.',
   'pub.urgent.call'     => 'Frɛ 112',
+
+    // Hospital page (Mimi)
+  'hosp.title'      => 'Ayaresabea',
+  'hosp.beds'       => 'Mpa a ɛda hɔ seesei',
+  'hosp.blood'      => 'Mogya a ɛwɔ hɔ',
+  'hosp.urgent'     => 'Wohia ayaresa ntɛm? Frɛ 112',
+  'hosp.notfound'   => 'Yɛanhu ayaresabea yi.',
+  'blood.good'      => 'Ɛdɔɔso',
+  'blood.low'       => 'Ɛsua',
+  'blood.critical'  => 'Ɛsua koraa',
+  'blood.none'      => 'Ɛnni hɔ',
 ];
