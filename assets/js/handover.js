@@ -438,6 +438,8 @@
         const ward = (window.L && window.L['ward.' + d.ward_type]) ? t('ward.' + d.ward_type) : d.ward_type;
         setText('ho-trip-ref', 'BL-' + String(d.transfer_id).padStart(5, '0'));
         setText('ho-trip-hospital', d.hospital.name);
+        const hospImg = document.querySelector('.amb-ho-hospital__img');
+if (hospImg && typeof getHospitalImage === 'function') hospImg.src = getHospitalImage(d.hospital.name);
         setText('ho-trip-ward', ward);
         setValue('ho-ward', ward);
         setText('ho-trip-bed', d.bed_label);
@@ -476,7 +478,7 @@
     ========================================================== */
 
     document.addEventListener('DOMContentLoaded', () => {
-        initThemeSync();
+       // initThemeSync();
 
         const trip = getTripContext();
         loadTripFromServer(trip);

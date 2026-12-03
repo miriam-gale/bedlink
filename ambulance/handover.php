@@ -67,7 +67,7 @@ require __DIR__ . '/../includes/header.php';
             <div class="amb-ho-hospital">
                 <img
                     class="amb-ho-hospital__img"
-                    src="/bedlink/assets/img/hospital-ridge.png"
+                    src="/bedlink/assets/img/hospitals/hospital-placeholder.jpg"
                     alt="<?= e(t('ho.hospital_img_alt')) ?>"
                 >
                 <div class="amb-ho-hospital__info">
