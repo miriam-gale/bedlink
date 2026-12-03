@@ -111,7 +111,7 @@ return [
 
 'svc.ct_scan' => 'CT scan',  
 'svc.trauma_surgery' => 'Apirakuru ho oprehyɛn',  
-'svc.theatre' => 'Agorudibea', 
+'svc.theatre' => 'Oprehyɛn dan', 
 'svc.icu' => 'ICU', 
 
 // --- Nsɛsoɔ + Si so dua sɛ kura (AMB-02) --- . 
