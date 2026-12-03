@@ -47,6 +47,12 @@ $menus = [
         'nav.ambulance' => '/bedlink/ambulance/',
     ],
 
+    
+    'system_admin' => [
+        'nav.approvals' => '/bedlink/admin/approvals.php',
+        'nav.users'     => '/bedlink/admin/users.php',
+    ],
+
     // More role-specific links will be added as their pages are built.
 ];
 

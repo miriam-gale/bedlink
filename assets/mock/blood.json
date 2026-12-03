@@ -1,0 +1,6 @@
+{"ok": true, "data": {"hospital_id": 2, "stock": [
+  {"blood_type": "A+", "level": "good"}, {"blood_type": "A-", "level": "low"},
+  {"blood_type": "B+", "level": "good"}, {"blood_type": "B-", "level": "none"},
+  {"blood_type": "AB+", "level": "good"}, {"blood_type": "AB-", "level": "critical"},
+  {"blood_type": "O+", "level": "good"}, {"blood_type": "O-", "level": "low"}
+]}}
