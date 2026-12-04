@@ -8506,3 +8506,106 @@ body.dark .bb-pill,[data-theme="dark"] .bb-pill{background:rgba(255,255,255,.14)
         flex-direction: column;
     }
 }
+
+
+
+
+/* ==========================================================
+   GET HELP NOW: hold-to-send button (help.js)  [Mimi]
+   ========================================================== */
+.home-help-section {
+    max-width: 720px;
+    margin: 0 auto 32px;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.help-hold {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    min-height: 64px;
+    border-radius: var(--radius);
+    font-weight: 700;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+}
+
+.help-hold:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* The bar that fills while the button is held */
+.help-hold__fill {
+    position: absolute;
+    inset: 0;
+    width: 0;
+    background: rgba(0, 0, 0, .28);
+    pointer-events: none;
+}
+
+.help-hold.is-holding .help-hold__fill {
+    animation: help-fill var(--help-hold-ms, 3000ms) linear forwards;
+}
+
+@keyframes help-fill {
+    to { width: 100%; }
+}
+
+/* Keep the words above the fill bar */
+.help-hold__label,
+.help-hold__hint {
+    position: relative;
+    display: block;
+}
+
+.help-status {
+    min-height: 1.5em;
+    margin: 12px 0 0;
+    font-weight: 600;
+}
+
+.help-call {
+    display: inline-block;
+    margin-top: 8px;
+}
+
+
+
+/* Get help now: layout fixes */
+.home-help-section {
+    margin-top: 24px;
+}
+
+.help-hold {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+}
+
+.help-hold__label {
+    font-size: 1.15rem;
+}
+
+.help-hold__hint {
+    font-size: .85rem;
+    font-weight: 500;
+    opacity: .9;
+}
+
+
+/* Call 112 link shown after a help request */
+.help-call {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 0 28px;
+    text-decoration: none;
+    font-weight: 700;
+}

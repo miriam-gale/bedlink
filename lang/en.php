@@ -68,6 +68,18 @@ return [
   'help.button'         => 'Get help now',
   'help.hold'           => 'Hold for 3 seconds',
 
+    'help.holding'        => 'Keep holding…',
+  'help.too_early'      => 'Released too early. Hold for 3 seconds.',
+  'help.sending'        => 'Sending your location…',
+    'help.sent'           => 'Help request sent.',
+  'help.texted.one'     => '1 emergency contact was texted.',
+  'help.texted.other'   => '{n} emergency contacts were texted.',
+  'help.no_gps'         => 'We could not get your location. Please call 112.',
+  'help.outside'        => 'Your location looks outside Ghana. Please call 112.',
+  'help.too_many'       => 'Too many requests. Please call 112.',
+  'help.fail'           => 'We could not send the request. Please call 112.',
+  'help.call112'        => 'Call 112 now',
+
   'ward.general'        => 'General',
 
   'footer.tagline'      => 'Connecting people to available care, faster.',

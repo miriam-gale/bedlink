@@ -59,6 +59,18 @@ $words = [
   'help.button'           => 'Na yelikɛbuamɔ bianɛ',   // EN: Get help now
   'help.hold'             => 'Hiɛ sɛkɛndii 3 mli',   // EN: Hold for 3 seconds
 
+    'help.holding'          => 'Kɛ hiɛ nɔ...',   // EN: Keep holding…  (DRAFT: speaker to check)
+  'help.too_early'        => 'Ojie shi shii. Hiɛ sɛkɛndii 3 mli.',   // EN: Released too early. Hold for 3 seconds.  (DRAFT: speaker to check)
+  'help.sending'          => 'Miitsu he ni oyɔɔ lɛ...',   // EN: Sending your location…  (DRAFT: speaker to check)
+  'help.sent'             => 'Atsu yelikɛbuamɔ saji lɛ.',   // EN: Help request sent.  (DRAFT: speaker to check)
+  'help.texted.one'       => 'Atsu sane kɛya mɔ 1.',   // EN: 1 emergency contact was texted.  (DRAFT: speaker to check)
+  'help.texted.other'     => 'Atsu sane kɛya mɛi {n}.',   // EN: {n} emergency contacts were texted.  (DRAFT: speaker to check)
+  'help.no_gps'           => 'Wɔ nyɛɛɛ wɔ na he ni oyɔɔ lɛ. Tswaa 112.',   // EN: We could not get your location. Please call 112.
+  'help.outside'          => 'He ni oyɔɔ lɛ jeɔ Ghana kpo. Ofainɛ, tswaa 112.',   // EN: Your location looks outside Ghana. Please call 112.  (DRAFT: speaker to check)
+  'help.too_many'         => 'Obisɔ pii waa. Ofainɛ, tswaa 112.',   // EN: Too many requests. Please call 112.  (DRAFT: speaker to check)
+  'help.fail'             => 'Nɔ ko eyaaa nɔ jogbaŋŋ. Ofainɛ, tswaa 112.',   // EN: We could not send the request. Please call 112.
+  'help.call112'          => 'Tswaa 112 bianɛ',   // EN: Call 112 now
+
   // --- Wards ---
   'ward.emergency'        => 'Oshra',   // EN: Emergency
   'ward.maternity'        => 'Fɔmɔ',   // EN: Maternity
