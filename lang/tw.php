@@ -160,7 +160,7 @@ return [
 'vital.pulse' => 'Apɔw-mu-teɛteɛ',  
 'vital.bp_sys' => 'BP soro', 
 'vital.bp_dia' => 'BP ase',  
-'vital.spo2' =>  'Nneɛma a wɔde di dwuma wɔ ɔkwan a ɛfata so.' ,
+'vital.spo2' => 'SpO₂ %',
 'vital.resp' => 'Ahome/simma',  
 'vital.gcs' => 'GCS',
 
