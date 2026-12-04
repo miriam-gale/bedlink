@@ -47,7 +47,13 @@ async function load() {
 
   // 2. Blood: levels only (the API never sends units to the public)
   const blood = await api(MOCK ? '/bedlink/assets/mock/blood.json' : '/bedlink/api/blood.php?hospital_id=' + id);
-  if (blood.ok) {
+    const stock = blood.ok ? blood.data.stock : [];
+  if (!stock.length) {                             // failed, or this hospital has no blood bank
+    $('#h-blood').replaceChildren(el('p', {
+      className: 'blood-empty',
+      textContent: t(blood.ok ? 'hosp.blood_none' : 'err.server')
+    }));
+  } else {
     $('#h-blood').replaceChildren(...blood.data.stock.map(s => {
       const card = el('div', { className: 'blood-card' });
       card.append(

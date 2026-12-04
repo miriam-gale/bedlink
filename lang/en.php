@@ -448,6 +448,7 @@ return [
   'hosp.blood'      => 'Blood available',
   'hosp.urgent'     => 'Need urgent care? Call 112',
   'hosp.notfound'   => 'We could not find this hospital.',
+    'hosp.blood_none' => 'No blood bank information for this hospital.',
   'blood.good'      => 'Good',
   'blood.low'       => 'Low',
   'blood.critical'  => 'Very low',

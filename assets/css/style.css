@@ -8659,3 +8659,10 @@ body.dark .banner--ok { background: rgba(16, 185, 129, .15); color: #6EE7B7; }
     .register-page #reg-hospital-box:not([hidden]) { display: contents; }   /* its boxes join the grid */
     .register-page .login-form .btn-big { grid-column: 1 / -1; }
 }
+
+/* Hospital page: message when there is no blood information (Mimi) */
+.blood-grid .blood-empty {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--muted);
+}
