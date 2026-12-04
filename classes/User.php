@@ -326,4 +326,97 @@ class User
             return self::result(true, $active ? 'admin.ok.enabled' : 'admin.ok.disabled');
         });
     }
+
+
+
+    // ======================================================================
+    // Sign up (FR-01, Mimi). Called from register.php.
+    // Public users can log in straight away. Work accounts wait for a system admin
+    // to approve them on admin/approvals.php (FR-05).
+    // ======================================================================
+
+    // The roles people may ask for themselves. Admin-only roles (coordinator, system_admin, ...) are not here.
+    public const SELF_ROLES = ['registered_user', 'ambulance_crew', 'ward_nurse', 'doctor', 'midwife'];
+
+    // Turns "024 123 4567" or "+233 24 123 4567" into "0241234567". Returns '' if it is not a Ghana number.
+    public static function normalisePhone(string $phone): string
+    {
+        $p = preg_replace('/[\s\-()]/', '', $phone);
+        if (str_starts_with($p, '+233')) {
+            $p = '0' . substr($p, 4);
+        }
+        return preg_match('/^0[235]\d{8}$/', $p) ? $p : '';
+    }
+
+    /**
+     * @param array $in full_name, email, phone, role, hospital_id, password, password2 (straight from the form)
+     * @return array ['ok' => true, 'key' => 'reg.ok.active' | 'reg.ok.pending']
+     *            or ['ok' => false, 'errors' => ['field' => 'reg.err.…', ...]]
+     */
+    public static function register(PDO $pdo, array $in): array
+    {
+        $name     = trim((string)($in['full_name'] ?? ''));
+        $email    = strtolower(trim((string)($in['email'] ?? '')));
+        $phone    = self::normalisePhone((string)($in['phone'] ?? ''));
+        $role     = (string)($in['role'] ?? '');
+        $hospital = (int)($in['hospital_id'] ?? 0);
+        $pass     = (string)($in['password'] ?? '');
+        $pass2    = (string)($in['password2'] ?? '');
+        $minLen   = max(8, (int)setting('min_password_length', 8));
+
+        // 1. Check every field on the SERVER too (the browser check can be switched off). Collect all the errors at once.
+        $errors = [];
+        if (!preg_match('/^\p{L}[\p{L}\s.\'-]{1,99}$/u', $name)) {
+            $errors['full_name'] = 'reg.err.name';
+        }
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 120) {
+            $errors['email'] = 'reg.err.email';
+        }
+        if ($phone === '') {
+            $errors['phone'] = 'reg.err.phone';
+        }
+        if (!in_array($role, self::SELF_ROLES, true)) {
+            $errors['role'] = 'reg.err.role';
+        }
+        if (strlen($pass) < $minLen || strlen($pass) > 72 || !preg_match('/[A-Za-z]/', $pass) || !preg_match('/\d/', $pass)) {
+            $errors['password'] = 'reg.err.password';            // 72 = the most bcrypt can use
+        } elseif ($pass !== $pass2) {
+            $errors['password2'] = 'reg.err.match';
+        }
+
+        // 2. Hospital staff must belong to an approved hospital (the database also insists on this).
+        $needsHospital = in_array($role, self::HOSPITAL_ROLES, true);
+        if ($needsHospital && !isset($errors['role'])) {
+            $h = $pdo->prepare('SELECT 1 FROM hospitals WHERE hospital_id = ? AND is_approved = 1 AND is_active = 1');
+            $h->execute([$hospital]);
+            if (!$h->fetchColumn()) {
+                $errors['hospital_id'] = 'reg.err.hospital';
+            }
+        }
+        if ($errors) {
+            return ['ok' => false, 'errors' => $errors];
+        }
+
+        // 3. Save. Public accounts are approved at once; work accounts wait for an admin.
+        $approved = $role === 'registered_user' ? 1 : 0;
+        try {
+            $pdo->beginTransaction();
+            $pdo->prepare('INSERT INTO users (full_name, email, phone, password_hash, role, hospital_id, is_approved)
+                           VALUES (?, ?, ?, ?, ?, ?, ?)')
+                ->execute([$name, $email, $phone, password_hash($pass, PASSWORD_DEFAULT), $role,
+                           $needsHospital ? $hospital : null, $approved]);
+            $id = (int)$pdo->lastInsertId();
+            logAction($pdo, 'register', 'users', $id, null, $role);
+            $pdo->commit();
+        } catch (PDOException $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            if ($e->getCode() === '23000') {                     // UNIQUE: email or phone already used
+                return ['ok' => false, 'errors' => ['email' => 'reg.err.taken']];
+            }
+            throw $e;                                            // anything else: a real server error
+        }
+        return ['ok' => true, 'key' => $approved ? 'reg.ok.active' : 'reg.ok.pending'];
+    }
 }
