@@ -94,6 +94,31 @@ return [
   'err.403.home'        => 'Go to Find a bed',
     'err.403.login'       => 'Log in with another account',
 
+      // --- Sign up (register.php) ---
+  'reg.title'         => 'Create an account',
+  'reg.intro'         => 'Members of the public can use BedLink straight away. Work accounts (ambulance, ward and midwife staff) are checked by an administrator first.',
+  'reg.name'          => 'Full name',
+  'reg.phone'         => 'Phone number',
+  'reg.role'          => 'I am signing up as',
+  'reg.role_hint'     => 'Choose "Registered user" if you are a patient or family member.',
+  'reg.hospital'      => 'Your hospital',
+  'reg.hospital_pick' => 'Choose your hospital',
+  'reg.password2'     => 'Type the password again',
+  'reg.pass_hint'     => 'At least {min} characters, with at least one letter and one number.',
+  'reg.submit'        => 'Create account',
+  'reg.have_account'  => 'Already have an account? Log in',
+  'reg.go_login'      => 'Go to log in',
+  'reg.ok.active'     => 'Your account is ready. You can log in now.',
+  'reg.ok.pending'    => 'Thank you. Your work account has been created and is waiting for an administrator to approve it. You can log in once it is approved.',
+  'reg.err.fix'       => 'Please fix the boxes marked below.',
+  'reg.err.name'      => 'Enter your full name (letters only, at least 2).',
+  'reg.err.email'     => 'Enter a valid email address.',
+  'reg.err.phone'     => 'Enter a Ghana phone number, e.g. 024 123 4567.',
+  'reg.err.role'      => 'Choose a valid account type.',
+  'reg.err.hospital'  => 'Choose your hospital.',
+  'reg.err.password'  => 'The password must be at least {min} characters and include a letter and a number.',
+  'reg.err.match'     => 'The two passwords are not the same.',
+  'reg.err.taken'     => 'An account with this email or phone number already exists. Try logging in.',
 
   // === P2: Jeff — ambulance and staff ===
   // --- Ambulance home (AMB-01) ---

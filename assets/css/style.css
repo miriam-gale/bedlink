@@ -8609,3 +8609,53 @@ body.dark .bb-pill,[data-theme="dark"] .bb-pill{background:rgba(255,255,255,.14)
     text-decoration: none;
     font-weight: 700;
 }
+
+/* ============================================================
+   REGISTER PAGE (register.php, Miriam) — reuses the login card
+   ============================================================ */
+.register-page .login-card { max-width: 640px; }          /* wider than login: 7 boxes */
+.register-page .reg-intro {
+    margin: 0 0 8px;
+    font-size: .95rem;
+    color: var(--muted);
+}
+.register-page .reg-hint,
+.register-page .reg-error {
+    margin: 6px 0 0;
+    font-size: .85rem;
+}
+.register-page .reg-hint  { color: var(--muted); }
+.register-page .reg-error { color: var(--red); font-weight: 600; }
+.register-page .reg-error:empty { display: none; }        /* no gap when the box is fine */
+.register-page .login-form [aria-invalid="true"] { border: 2px solid var(--red); }
+
+/* Success banner after signing up */
+.banner--ok { background: #E6F6EF; color: #0B5B3A; }
+
+/* Dark mode: the normal red is too dark to read on a dark card */
+body.dark.register-page .reg-error { color: #FCA5A5; }
+body.dark.register-page .login-form [aria-invalid="true"] { border-color: #F87171; }
+body.dark .banner--ok { background: rgba(16, 185, 129, .15); color: #6EE7B7; }
+
+/* Wide screens: label on the left, box on the right (phones keep label above box) */
+@media (min-width: 640px) {
+    .register-page .login-form {
+        display: grid;
+        grid-template-columns: 170px 1fr;
+        column-gap: 16px;
+        align-items: center;
+    }
+    .register-page .login-form label {
+        grid-column: 1;
+        margin: 14px 0 0;
+    }
+    .register-page .login-form input,
+    .register-page .login-form select {
+        grid-column: 2;
+        margin-top: 14px;
+    }
+    .register-page .reg-hint,
+    .register-page .reg-error { grid-column: 2; }
+    .register-page #reg-hospital-box:not([hidden]) { display: contents; }   /* its boxes join the grid */
+    .register-page .login-form .btn-big { grid-column: 1 / -1; }
+}
