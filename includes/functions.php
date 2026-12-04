@@ -92,13 +92,8 @@ function homeFor(string $role): string {
         'ambulance_crew'                         => '/bedlink/ambulance/',
         'community_driver'                       => '/bedlink/driver/',
         'dispatcher'                             => '/bedlink/dispatch/',
-        'midwife'                                => '/bedlink/midwife/',
-        'blood_bank'                             => '/bedlink/bloodbank/',
-        'coordinator'                            => '/bedlink/coordinator/',
-        'nbs_officer'                            => '/bedlink/nbs/',
-        'analyst'                                => '/bedlink/analytics/',
         'system_admin'                           => '/bedlink/admin/',
-        'registered_user'                        => '/bedlink/account/',
+        // Public users, and roles whose own pages are not built yet, start on Find a bed
         default                                  => '/bedlink/',
     };
 }
