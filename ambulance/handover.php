@@ -184,6 +184,7 @@ require __DIR__ . '/../includes/header.php';
             <div>
                 <span class="amb-ho-strip__label"><?= e(t('ho.handover_time')) ?></span>
                 <strong id="ho-handover-time" class="amb-ho-strip__value"><?= e(t('ho.eta_live')) ?></strong>
+                <span id="ho-trip-eta" class="amb-ho-strip__sub"></span>
             </div>
         </div>
 
@@ -226,6 +227,7 @@ require __DIR__ . '/../includes/header.php';
         <form id="ho-form" class="amb-ho-form" novalidate>
             <input type="hidden" id="ho-ward">
             <input type="hidden" id="ho-blood">
+            <input type="hidden" id="ho-eta">
 
             <div class="amb-ho-form__row">
                 <label class="amb-ho-field">
@@ -284,6 +286,17 @@ require __DIR__ . '/../includes/header.php';
 
     <!-- Bottom Action Buttons -->
     <div class="amb-ho-actions">
+        <button type="button" class="amb-ho-btn amb-ho-btn--arrived" id="ho-arrive-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            <span><?= e(t('trip.arrived')) ?></span>
+        </button>
+
+        <button type="button" class="amb-ho-btn amb-ho-btn--cancel" id="ho-cancel-btn">
+            <span><?= e(t('trip.cancel')) ?></span>
+        </button>
+
         <button type="button" class="amb-ho-btn amb-ho-btn--secondary" id="ho-print-btn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="6 9 6 2 18 2 18 9"/>

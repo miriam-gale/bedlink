@@ -444,6 +444,20 @@ if (hospImg && typeof getHospitalImage === 'function') hospImg.src = getHospital
         setValue('ho-ward', ward);
         setText('ho-trip-bed', d.bed_label);
         if (window.L && window.L['stage.' + d.stage]) setText('ho-trip-status', t('stage.' + d.stage));
+        // Handover Time = when the handover was sent. ETA = from the crew's latest GPS point.
+        if (d.handover_sent_at) {
+            setText('ho-handover-time', t('ho.sent_at', { time: String(d.handover_sent_at).slice(11, 16) }));
+        } else {
+            setText('ho-handover-time', t('tick.none'));
+        }
+        const onTheWay = ['pending', 'accepted', 'in_transit'].includes(d.stage);
+        if (onTheWay && d.eta_min != null) {
+            trip.etaMin = d.eta_min;
+            setText('ho-trip-eta', t('amb.eta', { min: d.eta_min }));
+            setValue('ho-eta', d.eta_min);
+        } else {
+            setText('ho-trip-eta', '');
+        }
         if (d.blood_units > 0) {
             const blood = d.blood_units + ' x ' + d.blood_type;
             setText('ho-trip-blood', blood);
@@ -467,7 +481,7 @@ if (hospImg && typeof getHospitalImage === 'function') hospImg.src = getHospital
 
     function lockTripControls(statusKey) {
         setText('ho-trip-status', t(statusKey));
-        document.querySelectorAll('#ho-form input, #ho-form select, #ho-form textarea, #ho-send-btn, #ho-update-btn, #ho-cancel-btn')
+        document.querySelectorAll('#ho-form input, #ho-form select, #ho-form textarea, #ho-send-btn, #ho-update-btn, #ho-cancel-btn, #ho-arrive-btn')
             .forEach((el) => {
                 el.disabled = true;
             });
@@ -551,11 +565,18 @@ if (hospImg && typeof getHospitalImage === 'function') hospImg.src = getHospital
             const payload = collectHandoverPayload(trip);
             try {
                 await arriveTrip(trip);
+                trip.stage = 'arrived';
                 clearDraft(trip);
                 setText('ho-trip-bed', t('bed.occupied'));
+                setText('ho-trip-eta', '');
+                document.getElementById('ho-send-card')?.setAttribute('hidden', '');
                 lockTripControls('stage.arrived');
                 notify(t('ho.arrived_ok'), 'success');
-            } catch (_) {
+            } catch (err) {
+                if (err.status && err.status < 500) {      // the server said no: show why, it is not a network problem
+                    notify(err.message, 'warn');
+                    return;
+                }
                 saveDraft(trip, payload);
                 notify(t('ho.offline_saved'), 'warn');
             }
@@ -568,12 +589,15 @@ if (hospImg && typeof getHospitalImage === 'function') hospImg.src = getHospital
 
             try {
                 await moveTrip(trip, 'cancel', t('trip.cancel_reason'));
+                trip.stage = 'cancelled';
                 clearDraft(trip);
                 setText('ho-trip-bed', t('bed.free'));
+                setText('ho-trip-eta', '');
+                document.getElementById('ho-send-card')?.setAttribute('hidden', '');
                 lockTripControls('ho.cancelled');
                 notify(t('ho.cancelled_ok'), 'info');
-            } catch (_) {
-                notify(t('err.server'), 'warn');
+            } catch (err) {
+                notify(err.status && err.status < 500 ? err.message : t('err.server'), 'warn');
             }
         });
     });
