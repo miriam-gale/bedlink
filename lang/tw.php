@@ -68,6 +68,18 @@ return [
 'help.button' => 'Nya mmoa seesei',  
 'help.hold' => 'Kura mu sikani 3',  
 
+'help.holding' => 'Kɔ so kura mu…',
+'help.too_early' => 'Woagyae ntɛm dodo. Kura mu sikani 3.',
+'help.sending' => 'Resoma wo beae…',
+'help.sent' => 'Wɔasoma mmoa adesrɛ no.',
+'help.texted.one' => 'Wɔde nkrataa akɔma wo ɔfrɛfo 1.',
+'help.texted.other' => 'Wɔde nkrataa akɔma wo ɔfrɛfo {n}.',
+'help.no_gps' => 'Yɛantumi anhu wo beae. Yɛsrɛ wo, frɛ 112.',
+'help.outside' => 'Wo beae te sɛ nea ɛnyɛ Ghana mu. Yɛsrɛ wo, frɛ 112.',
+'help.too_many' => 'Wosrɛɛ mmoa mpɛn pii dodo. Yɛsrɛ wo, frɛ 112.',
+'help.fail' => 'Yɛantumi ansoma adesrɛ no. Yɛsrɛ wo, frɛ 112.',
+'help.call112' => 'Frɛ 112 seesei',
+
 'ward.general' => 'Ɔsahene', 
 
 'footer.tagline' => 'Nnipa a wɔde bɛka ɔhwɛ a ɛwɔ hɔ ho, ntɛmntɛm.', 

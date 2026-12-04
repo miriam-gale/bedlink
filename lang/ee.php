@@ -69,6 +69,18 @@ $words = [
   'help.button' => 'Xɔ kpekpeɖeŋu fifia',
   'help.hold' => 'Lée ɖe asi sɛkɛnd 3',
 
+    'help.holding' => 'Ganɔ lée ɖe asi...',   // EN: Keep holding…  (DRAFT: speaker to check)
+  'help.too_early' => 'Cɔ asi ɖa kaba akpa. Lée ɖe asi sɛkɛnd 3.',   // EN: Released too early. Hold for 3 seconds.  (DRAFT: speaker to check)
+  'help.sending' => 'Wole afi si nèle ɖom ɖa...',   // EN: Sending your location…  (DRAFT: speaker to check)
+    'help.sent' => 'Woɖo wò kpekpeɖeŋu ƒe biabia ɖa.',   // EN: Help request sent.  (DRAFT: speaker to check)
+  'help.texted.one' => 'Woɖo nyatakaka ɖa na ame 1.',   // EN: 1 emergency contact was texted.  (DRAFT: speaker to check)
+  'help.texted.other' => 'Woɖo nyatakaka ɖa na ame {n}.',   // EN: {n} emergency contacts were texted.  (DRAFT: speaker to check)
+  'help.no_gps' => 'Míete ŋu ke ɖe afi si nèle ŋu o. Taflatse, yɔ 112.',   // EN: We could not get your location. Please call 112.
+  'help.outside' => 'Afi si nèle la mele Ghana me o. Taflatse, yɔ 112.',   // EN: Your location looks outside Ghana. Please call 112.  (DRAFT: speaker to check)
+  'help.too_many' => 'Èbia kpekpeɖeŋu zi geɖe akpa. Taflatse, yɔ 112.',   // EN: Too many requests. Please call 112.  (DRAFT: speaker to check)
+  'help.fail' => 'Míete ŋu ɖo biabia la ɖa o. Taflatse, yɔ 112.',   // EN: We could not send the request. Please call 112.  (DRAFT: speaker to check)
+  'help.call112' => 'Yɔ 112 fifia',   // EN: Call 112 now
+
   'ward.general' => 'Amegã',
 
   'footer.tagline' => 'Amewo ƒe kadodo kple beléle si li, kabakaba wu.',

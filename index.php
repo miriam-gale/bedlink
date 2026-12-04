@@ -412,6 +412,21 @@ require __DIR__ . '/includes/header.php';
         </a>
 
     </section>
+        <!-- ======================================================
+         5. GET HELP NOW (help.js)
+         Hold the red button for 3 seconds to send your location.
+         ====================================================== -->
+    <section class="home-help-section">
+
+        <button type="button" class="btn btn--danger help-hold" data-help-hold>
+            <span class="help-hold__fill" aria-hidden="true"></span>
+            <span class="help-hold__label"><?= e(t('help.button')) ?></span>
+            <small class="help-hold__hint"><?= e(t('help.hold')) ?></small>
+        </button>
+
+        <p id="help-status" class="help-status" role="status" aria-live="polite"></p>
+
+    </section>
 
 </main>
 
@@ -423,7 +438,7 @@ require __DIR__ . '/includes/header.php';
      and displaying hospital results.
      ========================================================== -->
 <script src="/bedlink/assets/js/search.js" defer></script>
-
+<script src="/bedlink/assets/js/help.js" defer></script>
 
 <!-- ==========================================================
      6. SHARED FOOTER
