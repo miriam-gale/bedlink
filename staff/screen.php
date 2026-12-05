@@ -53,4 +53,5 @@ require __DIR__ . '/../includes/header.php';
     </section>
 </main>
 
+<script src="/bedlink/assets/js/screen.js" defer></script>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

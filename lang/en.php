@@ -631,6 +631,11 @@ return [
 'trip.go_handover' => 'Proceed to handover',
 'trip.cancel_trip' => 'Cancel trip',
 
+'inc.btn_accept'             => 'Accept',
+'inc.btn_reject'             => 'Reject',
+'inc.reject_reason_label'    => 'Reason for rejecting',
+'inc.reject_reason_required' => 'Please give a reason before rejecting.',
+
 
 
 
