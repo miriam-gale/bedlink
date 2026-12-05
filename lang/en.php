@@ -577,6 +577,28 @@ return [
   'shf.submit_request'        => 'Submit Request',
   'shf.request_submitted'     => 'Shift request submitted.',
 
+  // Emergency room TV display (v2.0)
+'scr.eyebrow'        => 'Emergency Department Display',
+'scr.title'          => 'Inbound Ambulances',
+'scr.live'           => 'Live',
+'scr.summary_label'  => 'Inbound transfer counts',
+'scr.total_inbound'  => 'Total Inbound',
+'scr.inbound_heading'=> 'Active Transfers',
+'scr.empty'          => 'No inbound ambulances at the moment.',
+
+// Sign-up & account words (English baseline)
+'auth.signup_title'  => 'Create Account',
+'auth.full_name'     => 'Full Name',
+'auth.email'         => 'Email Address',
+'auth.phone'         => 'Phone Number',
+'auth.role'          => 'Role',
+'auth.hospital'      => 'Hospital',
+'auth.language'      => 'Preferred Language',
+'auth.password'      => 'Password',
+'auth.confirm_pass'  => 'Confirm Password',
+'auth.submit_signup' => 'Sign Up',
+'auth.have_account'  => 'Already have an account? Sign in',
+
 
   // === P4: Yaw — matching, trips, emergency ===
 
