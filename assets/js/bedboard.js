@@ -86,6 +86,13 @@
         return state.beds.find((b) => String(b.bed_id) === String(state.selectedBedId)) || null;
     }
 
+    function isAllWardsSelected(wardObj) {
+        if (String(state.selectedWardId ?? '').toLowerCase() === 'all') {
+            return true;
+        }
+        return Boolean(wardObj && wardObj.is_all === true);
+    }
+
     function renderHeaderAndSync() {
         if (state.hospitalName) {
             setText('bb-hospital-subtitle', t('bb.subtitle_hospital', { name: state.hospitalName }));
@@ -162,6 +169,7 @@
         if (!grid || !tpl) return;
 
         const beds = state.beds;
+        const showWardName = isAllWardsSelected(wardObj);
         renderSummaryCounters(beds);
         renderWardHeading(wardObj, beds);
 
@@ -193,11 +201,19 @@
             }
 
             nameEl.textContent = bed.label || '';
+
+            if (showWardName && bed.ward_name && nameEl && nameEl.parentNode) {
+                const wardEl = document.createElement('span');
+                wardEl.className = 'bb-bed-ward';
+                wardEl.textContent = bed.ward_name;
+                nameEl.insertAdjacentElement('afterend', wardEl);
+            }
+
             pillEl.classList.add(`bb-${status}`);
             pillTextEl.textContent = t(STATUS_KEYS[status] || STATUS_KEYS.free);
 
             if (status === 'held') {
-                if (lockEl) lockEl.hidden = false;
+                if (lockEl) lockEl.removeAttribute('hidden');
                 if (subEl && (bed.held_for || bed.eta_min !== undefined)) {
                     subEl.hidden = false;
                     subEl.textContent = t('bb.held_meta', {
@@ -205,6 +221,8 @@
                         min: bed.eta_min ?? ''
                     });
                 }
+            } else if (lockEl) {
+                lockEl.setAttribute('hidden', '');
             }
 
             grid.appendChild(frag);
@@ -314,7 +332,7 @@
 
         const beds = Array.isArray(d.beds) ? d.beds : [];
         beds.forEach((b) => {
-            b.ward_id = wardId;
+            b.ward_id = b.ward_id ?? wardId;
         });
 
         state.selectedWardId = String(wardId);

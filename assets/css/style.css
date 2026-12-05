@@ -9118,3 +9118,5 @@ body.dark .banner--ok { background: rgba(16, 185, 129, .15); color: #6EE7B7; }
 .bb-note--inline {
     margin-top: 0;
 }
+
+.bb-lock[hidden] { display: none; }
