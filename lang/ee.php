@@ -267,9 +267,6 @@ $words = [
   'sp.paediatrician' => 'Ðeviwo ƒe dɔdala',
 
   // --- Ʋudzraɖoƒe (BLD-01) --- . 
-  'ʋu.units.one' => '1 unit',
-  'ʋu.units.other' => '{n} units',
-  'ʋu.dzraɖoƒe' => 'Dzraɖoƒe: {n}',
   'blood.saved' => '{type} wowɔ yeyee ɖe {n}',
 
   // --- Wotsɔe kpe ɖe eŋu na ambulance ƒe axawo: emetsonuwo, mɔzɔzɔ, asiɖeɖe le ame ŋu (Jeff) --- 
@@ -418,21 +415,6 @@ $words = [
   'nav.open_menu' => 'vu menu la',
   'nav.close_menu' => 'menu si wotu',
 
-  'pub.hero.tag' => 'BedLink Ghana',
-  'pub.hero.title_a' => 'Di aba',
-  'pub.hero.title_free' => 'femaxee',
-  'pub.hero.title_b' => 'le kɔdzi si te ɖe ŋuwò',
-  'pub.hero.point_live' => 'Aba ŋuti nyatakaka yeyewo',
-  'pub.hero.point_near' => 'Kɔdzi siwo te ɖe ŋuwò',
-  'pub.hero.point_nhis' => 'Dziɖuɖu & NHIS kɔdziwo',
-  'pub.search.nhis_hint' => 'Dɔyɔyɔ si ƒe asi mesesẽ o gbã',
-  'pub.search.town_ph' => 'Ŋlɔ wò du ƒe ŋkɔ',
-  'pub.results.title' => 'Kɔdzi siwo te ɖe ŋuwò',
-  'pub.results.sub' => 'Di dɔyɔyɔ si li le gbɔwò',
-  'pub.results.live' => 'Nyatakaka le enu fifia',
-  'pub.urgent.title' => 'Èhiã dɔyɔyɔ kaba?',
-  'pub.urgent.text' => 'Xɔ kpekpeɖeŋu nàyi dɔyɔƒe kaba.',
-  'pub.urgent.call' => 'Yɔ 112',
   // Hospital page (Mimi)
   'hosp.title' => 'Kɔdzi',
   'hosp.beds' => 'Aba siwo li fifia',
@@ -443,5 +425,220 @@ $words = [
   'blood.low' => 'Mesɔ gbɔ o',
   'blood.critical' => 'Mesɔ gbɔ kura o',
   'blood.none' => 'Meli o',
+
+   'svc.theatre'         => 'Operation xɔ',   // EN: Theatre
+  'eq.theatre'          => 'Operation xɔ',   // EN: Theatre
+
+  // --- Blood bank (BLD-01): correct keys (ee.php has these under wrong key names) ---
+  'blood.units.one'     => '1 unit',   // EN: 1 unit
+  'blood.units.other'   => '{n} units',   // EN: {n} units
+  'blood.reserve'       => 'Dzraɖoƒe: {n}',   // EN: Reserve: {n}
+
+  // --- Hospital page (Mimi) ---
+  'hosp.blood_none'     => 'Ʋudzraɖoƒe ŋuti nyatakaka aɖeke meli na kɔdzi sia o.',   // EN: No blood bank information for this hospital.
+
+  // --- Sign up (register.php) ---
+  'reg.title'         => 'Wɔ akɔnta',   // EN: Create an account
+  'reg.intro'         => 'Dukɔmeviwo ate ŋu azã BedLink enumake. Dɔwɔ ƒe akɔntawo (ambulance, ward kple vidzidzidzikpɔlawo) la, dɔdzikpɔla nakpɔ wo me gbã.',   // EN: Members of the public can use BedLink straight away. Work accounts ... are checked by an administrator first.
+  'reg.name'          => 'Ŋkɔ blibo',   // EN: Full name
+  'reg.phone'         => 'Telefon xexlẽdzesi',   // EN: Phone number
+  'reg.role'          => 'Mele akɔnta wɔm abe',   // EN: I am signing up as
+  'reg.role_hint'     => 'Tia "Registered user" ne èle dɔnɔ alo ƒomea me ame.',   // EN: Choose "Registered user" if you are a patient or family member.
+  'reg.hospital'      => 'Wò kɔdzi',   // EN: Your hospital
+  'reg.hospital_pick' => 'Tia wò kɔdzi',   // EN: Choose your hospital
+  'reg.password2'     => 'Gbugbɔ ŋlɔ nyagbe ɣaɣla la ake',   // EN: Type the password again
+  'reg.pass_hint'     => 'Dzesi {min} alo wu, eye nyagbɔ ɖeka kple xexlẽdzesi ɖeka nɔ eme.',   // EN: At least {min} characters, with at least one letter and one number.
+  'reg.submit'        => 'Wɔ akɔnta',   // EN: Create account
+  'reg.have_account'  => 'Akɔnta le asiwò xoxo? Ge ɖe eme',   // EN: Already have an account? Log in
+  'reg.go_login'      => 'Yi ge ɖe eme',   // EN: Go to log in
+  'reg.ok.active'     => 'Wò akɔnta ɖo. Àteŋu age ɖe eme fifia.',   // EN: Your account is ready. You can log in now.
+  'reg.ok.pending'    => 'Akpe. Wowɔ wò dɔwɔ ƒe akɔnta, eye wòle lalam be dɔdzikpɔla nada asi ɖe edzi. Àteŋu age ɖe eme ne woda asi ɖe edzi.',   // EN: Thank you. Your work account has been created and is waiting for an administrator to approve it.
+  'reg.err.fix'       => 'Taflatse, ɖɔ nɔnɔme siwo wowɔ dzesi le ete la ɖo.',   // EN: Please fix the boxes marked below.
+  'reg.err.name'      => 'Ŋlɔ wò ŋkɔ blibo (nyagbɔwo ɖeɖeko, 2 alo wu).',   // EN: Enter your full name (letters only, at least 2).
+  'reg.err.email'     => 'Ŋlɔ email si sɔ.',   // EN: Enter a valid email address.
+  'reg.err.phone'     => 'Ŋlɔ Ghana telefon xexlẽdzesi, abe 024 123 4567 ene.',   // EN: Enter a Ghana phone number, e.g. 024 123 4567.
+  'reg.err.role'      => 'Tia akɔnta ƒe ƒomevi si sɔ.',   // EN: Choose a valid account type.
+  'reg.err.hospital'  => 'Tia wò kɔdzi.',   // EN: Choose your hospital.
+  'reg.err.password'  => 'Ele be nyagbe ɣaɣla nanye dzesi {min} alo wu, eye nyagbɔ kple xexlẽdzesi nanɔ eme.',   // EN: The password must be at least {min} characters and include a letter and a number.
+  'reg.err.match'     => 'Nyagbe ɣaɣla eveawo mesɔ o.',   // EN: The two passwords are not the same.
+  'reg.err.taken'     => 'Akɔnta le email alo telefon xexlẽdzesi sia ŋu xoxo. Ge ɖe eme kpɔ.',   // EN: An account with this email or phone number already exists. Try logging in.
+
+  // --- Admin pages (Mimi) ---
+  'nav.approvals'               => 'Asidada ɖe edzi',   // EN: Approvals
+  'nav.users'                   => 'Zãlawo',   // EN: Users
+  'admin.approvals.title'       => 'Asidada ɖe edzi',   // EN: Approvals
+  'admin.approvals.users'       => 'Akɔntawo le lalam',   // EN: Accounts waiting
+  'admin.approvals.hospitals'   => 'Kɔdziwo le lalam',   // EN: Hospitals waiting
+  'admin.approvals.none_users'  => 'Akɔnta aɖeke mele lalam be woada asi ɖe edzi o.',   // EN: No accounts are waiting for approval.
+  'admin.approvals.none_hospitals' => 'Kɔdzi aɖeke mele lalam be woada asi ɖe edzi o.',   // EN: No hospitals are waiting for approval.
+  'admin.col.name'              => 'Ŋkɔ',   // EN: Name
+  'admin.col.email'             => 'Email',   // EN: Email
+  'admin.col.phone'             => 'Telefon',   // EN: Phone
+  'admin.col.role'              => 'Akpa',   // EN: Role
+  'admin.col.workplace'         => 'Kɔdzi / Habɔbɔ',   // EN: Hospital / organisation
+  'admin.col.requested'         => 'Wobia',   // EN: Requested
+  'admin.col.action'            => 'Nuwɔna',   // EN: Action
+  'admin.col.hospital'          => 'Kɔdzi',   // EN: Hospital
+  'admin.col.town'              => 'Du',   // EN: Town
+  'admin.col.region'            => 'Nutome',   // EN: Region
+  'admin.col.level'             => 'Ðoɖo',   // EN: Level
+  'admin.col.ownership'         => 'Tɔnyenye',   // EN: Ownership
+  'admin.btn.approve'           => 'Da asi ɖe edzi',   // EN: Approve
+  'role.registered_user'        => 'Zãla si wode ŋkɔ ɖe eme',   // EN: Registered user
+  'role.ambulance_crew'         => 'Ambulance dɔwɔlawo',   // EN: Ambulance crew
+  'role.dispatcher'             => 'Dɔɖola',   // EN: Dispatcher
+  'role.community_driver'       => 'Nutoa me ʋukula',   // EN: Community driver
+  'role.ward_nurse'             => 'Ward nɔɔs',   // EN: Ward nurse
+  'role.doctor'                 => 'Dɔkta',   // EN: Doctor
+  'role.blood_bank'             => 'Ʋudzraɖoƒe',   // EN: Blood bank
+  'role.midwife'                => 'Vidzidzidzikpɔla',   // EN: Midwife
+  'role.hospital_admin'         => 'Kɔdzidzikpɔla',   // EN: Hospital admin
+  'role.coordinator'            => 'Ðoɖowɔla',   // EN: Coordinator
+  'role.nbs_officer'            => 'NBS ƒe dɔwɔla',   // EN: NBS officer
+  'role.analyst'                => 'Nudzrodzrola',   // EN: Analyst
+  'role.system_admin'           => 'Sistem ƒe dɔdzikpɔla',   // EN: System admin
+  'admin.users.title'           => 'Zãlawo',   // EN: Users
+  'admin.users.list'            => 'Akɔntawo',   // EN: Accounts
+  'admin.users.search'          => 'Di',   // EN: Search
+  'admin.users.search_ph'       => 'Ŋkɔ, email alo telefon',   // EN: Name, email or phone
+  'admin.users.none'            => 'Akɔnta aɖeke mesɔ kple wò didi o.',   // EN: No accounts match your search.
+  'admin.users.you'             => 'Wò',   // EN: You
+  'admin.users.change_role'     => 'Trɔ akpa: {name}',   // EN: Change role: {name}
+  'admin.users.hospital_hint'   => 'na nɔɔs, dɔkta, ʋudzraɖoƒe kple kɔdzidzikpɔla',   // EN: for nurse, doctor, blood bank and hospital admin
+  'admin.users.region_hint'     => 'na ɖoɖowɔla',   // EN: for coordinator
+  'admin.col.status'            => 'Nɔnɔme',   // EN: Status
+  'admin.col.last_login'        => 'Ge ɖe eme mamlɛtɔ',   // EN: Last login
+  'admin.status.active'         => 'Le dɔ wɔm',   // EN: Active
+  'admin.status.pending'        => 'Le lalam be woada asi ɖe edzi',   // EN: Waiting for approval
+  'admin.status.locked'         => 'Wotue',   // EN: Locked
+  'admin.status.disabled'       => 'Wotɔ te',   // EN: Disabled
+  'admin.btn.role'              => 'Trɔ akpa',   // EN: Change role
+  'admin.btn.save'              => 'Dzra ɖo',   // EN: Save
+  'admin.btn.unlock'            => 'Ʋu',   // EN: Unlock
+  'admin.btn.disable'           => 'Tɔ te',   // EN: Disable
+  'admin.btn.enable'            => 'Ma wòawɔ dɔ',   // EN: Enable
+
+  // --- Bed Board, second set (staff/bedboard.php) ---
+  'bb.subtitle_hospital'  => 'Abati gbagbe ƒe nɔnɔme na {name}',   // EN: Live bed status for {name}
+  'bb.controls_label'     => 'Abatidzikpɔmɔ̃wo',   // EN: Bed board controls
+  'bb.divert_hint'        => 'Dzudzɔ dɔnɔdzikpɔʋu yeyewo ƒe aba léle ɣeyiɣi si kɔdzi yɔ fũ',   // EN: Pause new incoming ambulance holds while full
+  'bb.last_synced'        => 'Wowɔ ɖeka mamlɛtɔ: {time}',   // EN: Last synced: {time}
+  'bb.summary_label'      => 'Aba ƒe nɔnɔme ƒe kpukpui',   // EN: Bed status summary
+  'bb.all_wards'          => 'Ward katã ({count})',   // EN: All Wards ({count})
+  'bb.all_wards_name'     => 'Ward katã',   // EN: All Wards
+  'bb.ward_option'        => '{name} ({count})',   // EN: {name} ({count})
+  'bb.beds_heading'       => 'Abatiwo — {ward} ({count})',   // EN: Beds — {ward} ({count})
+  'bb.legend_label'       => 'Nɔnɔme ƒe nyameɖeɖe',   // EN: Status legend
+  'bb.inspector_label'    => 'Aba si wotia ŋuti nyatakakawo',   // EN: Selected bed details
+  'bb.select_bed_hint'    => 'Ðo asi aba sia aba dzi be nàkpɔ alo nàtrɔ eƒe nɔnɔme.',   // EN: Tap any bed to view or update its status.
+  'bb.update_status_main' => 'Tsɔ nɔnɔme yeye',   // EN: Update status
+  'bb.update_status_note' => '(dzra ɖo enumake)',   // EN: (saves instantly)
+  'bb.held_meta'          => 'Wolée na {unit} · ETA: {min} min',   // EN: Held for {unit} · ETA: {min} min
+  'bb.held_locked_hint'   => 'Wotue na dɔnɔdzikpɔʋu si gbɔna ({unit}, ETA {min} min).',   // EN: Locked for incoming ambulance ({unit}, ETA {min} min).
+  'bb.saved_at'           => 'Wodzrae ɖo · {time}',   // EN: Saved · {time}
+  'bb.undone_ok'          => 'Wotrɔ nɔnɔme tɔtrɔ mamlɛtɔ la gbɔe.',   // EN: Last status change undone.
+  'bb.confirm_divert'     => 'Trɔ Divert dzi? Woaɖo dɔnɔdzikpɔʋu yeyewo ɖe teƒe bubu.',   // EN: Turn on Divert? New ambulances will be routed elsewhere.
+  'bb.divert_on_ok'       => 'Kɔdzi sia le Divert dzi fifia.',   // EN: Hospital is now on Divert.
+  'bb.divert_off_ok'      => 'Kɔdzi la gaxɔ dɔnɔdzikpɔʋuwo azɔ.',   // EN: Hospital is accepting ambulances again.
+  'bb.qr_prompt'          => 'Ŋlɔ alo skan aba ƒe QR kɔda alo aba ƒe ŋkɔ',   // EN: Enter or scan bed QR code or bed label
+
+  // --- Incoming Transfers (staff/incoming.php) ---
+  'inc.filters_label'      => 'Tia nuwo si gbɔna',   // EN: Filter incoming transfers
+  'inc.search_placeholder' => 'Di ambulance/dɔnɔ ƒe ŋkɔ',   // EN: Search ambulance/patient names
+  'inc.status_filter_label'=> 'Tia le nɔnɔme nu',   // EN: Filter by transfer status
+  'inc.status_label'       => 'Nɔnɔme',   // EN: Status
+  'inc.status_all'         => 'Nɔnɔme katã',   // EN: All Statuses
+  'inc.all_wards'          => 'Ward katã',   // EN: All Wards
+  'inc.beds_needed_heading'=> 'Aba siwo hiã - {ward} ({count} gbɔna)',   // EN: Beds needed - {ward} ({count} incoming)
+  'inc.no_transfers'       => 'Dɔnɔ aɖeke mesɔ kple wò tiatia o.',   // EN: No incoming transfers match your filters.
+  'inc.col_ambulance'      => 'Ambulance',   // EN: Ambulance
+  'inc.col_patient'        => 'Dɔnɔ',   // EN: Patient
+  'inc.col_condition'      => 'Dɔlélé ƒe nɔnɔme',   // EN: Condition
+  'inc.col_eta'            => 'ETA',   // EN: ETA
+  'inc.col_bed'            => 'Aba si wotsɔ nɛ',   // EN: Assigned Bed
+  'inc.col_action'         => 'Nuwɔna',   // EN: Action
+  'inc.eta_minutes'        => '{min} min',   // EN: {min} min
+  'inc.btn_handover'       => 'Adzɔxexe',   // EN: Handover
+  'inc.btn_accept_divert'  => 'Lɔ̃/Trɔ',   // EN: Accept/Divert
+  'inc.summary_line'       => 'Wo katã gbɔna: {total} | Woxɔe: {accepted} | Le lalam: {pending}',   // EN: Total Incoming: {total} | Accepted: {accepted} | Pending: {pending}
+  'inc.accepted_ok'        => 'Woxɔ dɔnɔ si gbɔna la.',   // EN: Transfer accepted.
+  'inc.handover_ready_ok'  => 'Wotia adzɔxexe la be wòɖo.',   // EN: Handover marked ready.
+
+  // --- Shift & Team Management (staff/shift.php) ---
+  'shf.title'                  => 'Dɔwɔɣi kple Ƒuƒoƒo Dzikpɔkpɔ',   // EN: Shift & Team Management
+  'shf.subtitle'               => 'Dzikpɔ ward ƒe dɔwɔlawo si le afi sia fifia, dɔwɔɣi si gbɔna, kple dɔwɔɣi trɔtrɔ ŋuti biabiawo.',   // EN: Manage active ward coverage, upcoming shifts, and schedule requests
+  'shf.request_time_off'       => 'Bia dzudzɔdɔ ɣeyiɣi',   // EN: Request Time Off
+  'shf.current_shift_heading'  => 'Dɔwɔɣi Fifia ƒe Ƒuƒoƒo ({window})',   // EN: Current Shift Team ({window})
+  'shf.upcoming_shift_heading' => 'Dɔwɔɣi si Gbɔna ({window})',   // EN: Upcoming Shift ({window})
+  'shf.status_online'          => 'Le afi sia',   // EN: Online
+  'shf.status_on_break'        => 'Le dzudzɔdɔ me',   // EN: On Break
+  'shf.calendar_title'         => 'Kalenda',   // EN: Schedule Calendar
+  'shf.calendar_desc'          => 'Ðo asi ŋkekewo dzi be nàkpɔ dɔwɔɣi ŋuti nyatakaka tsitsitsi na ward vovovowo, ŋkekewo kple akpawo.',   // EN: Click on days to view detailed shift assignments for different ward, days and roles.
+  'shf.request_shift_change'   => 'Bia dɔwɔɣi ƒe tɔtrɔ',   // EN: Request Shift Change
+  'shf.swap_colleague'         => 'Trɔ kple dɔwɔhatɔ',   // EN: Swap with Colleague
+  'shf.day_sun'                => 'Kɔs',   // EN: Sun
+  'shf.day_mon'                => 'Dzo',   // EN: Mon
+  'shf.day_tue'                => 'Bla',   // EN: Tue
+  'shf.day_wed'                => 'Kuɖ',   // EN: Wed
+  'shf.day_thu'                => 'Yaw',   // EN: Thu
+  'shf.field_day'              => 'Ŋkeke',   // EN: Day
+  'shf.field_note'             => 'Susu alo nyatakaka',   // EN: Reason or note
+  'shf.submit_request'         => 'Ðo biabia ɖa',   // EN: Submit Request
+  'shf.request_submitted'      => 'Woɖo dɔwɔɣi ƒe biabia ɖa.',   // EN: Shift request submitted.
+
+  // --- Emergency room TV display ---
+  'scr.eyebrow'         => 'Nudzɔdzɔ kpata ƒe Xɔ ƒe Ðeɖefia',   // EN: Emergency Department Display
+  'scr.title'           => 'Dɔnɔdzikpɔʋu siwo Gbɔna',   // EN: Inbound Ambulances
+  'scr.live'            => 'Fifia',   // EN: Live
+  'scr.summary_label'   => 'Siwo gbɔna ƒe xexlẽme',   // EN: Inbound transfer counts
+  'scr.total_inbound'   => 'Wo Katã Gbɔna',   // EN: Total Inbound
+  'scr.inbound_heading' => 'Dɔnɔ siwo le tsɔtsɔm',   // EN: Active Transfers
+  'scr.empty'           => 'Dɔnɔdzikpɔʋu aɖeke megbɔna fifia o.',   // EN: No inbound ambulances at the moment.
+
+  // --- Sign-up & account words ---
+  'auth.signup_title'  => 'Wɔ akɔnta',   // EN: Create Account
+  'auth.full_name'     => 'Ŋkɔ blibo',   // EN: Full Name
+  'auth.email'         => 'Email ƒe ɖoƒe',   // EN: Email Address
+  'auth.phone'         => 'Telefon xexlẽdzesi',   // EN: Phone Number
+  'auth.role'          => 'Akpa',   // EN: Role
+  'auth.hospital'      => 'Kɔdzi',   // EN: Hospital
+  'auth.language'      => 'Gbe si nèdi',   // EN: Preferred Language
+  'auth.password'      => 'Nyagbe ɣaɣla',   // EN: Password
+  'auth.confirm_pass'  => 'Ðo kpe nyagbe ɣaɣla dzi',   // EN: Confirm Password
+  'auth.submit_signup' => 'Wɔ akɔnta',   // EN: Sign Up
+  'auth.have_account'  => 'Akɔnta le asiwò xoxo? Ge ɖe eme',   // EN: Already have an account? Sign in
+
+  // --- Trip: live journey and progress ---
+  'trip.live_journey'       => 'Mɔzɔzɔ si le edzi fifia',   // EN: Live journey
+  'trip.waiting_for_gps'    => 'Le GPS lalam',   // EN: Waiting for GPS
+  'trip.current_location'   => 'Afi si nèle fifia',   // EN: Current location
+  'trip.distance_remaining' => 'Mɔ si susɔ',   // EN: Distance remaining
+  'trip.estimated_arrival'  => 'Ɣeyiɣi si woaɖo',   // EN: Estimated arrival
+  'trip.location_note'      => 'Mɔ ƒe didime kple ɣeyiɣi si woaɖo la nye susudzedze koe.',   // EN: Distance and arrival time are approximate.
+  'trip.gps_active'         => 'GPS le dɔ wɔm',   // EN: GPS active
+  'trip.gps_unavailable'    => 'GPS meli o',   // EN: GPS unavailable
+  'trip.approx_minutes'     => 'Abe miniti {min} ene',   // EN: About {min} minutes
+  'trip.start_trip'         => 'Dze mɔzɔzɔ gɔme',   // EN: Start trip
+  'trip.started'            => 'Mɔzɔzɔ la dze egɔme',   // EN: Trip started
+  'trip.confirm_arrived'    => 'Ðo kpe edzi be ambulance la eɖo?',   // EN: Confirm that the ambulance has arrived?
+  'trip.hospital'           => 'Kɔdzi',   // EN: Hospital
+  'trip.loading'            => 'Le tsɔtsɔm...',   // EN: Loading...
+  'trip.progress'           => 'Mɔzɔzɔ la ƒe ŋgɔyiyi',   // EN: Trip progress
+  'trip.stage_pending'      => 'Wobia aba',   // EN: Bed requested
+  'trip.stage_accepted'     => 'Woxɔ aba la',   // EN: Bed accepted
+  'trip.stage_in_transit'   => 'Le mɔ dzi',   // EN: In transit
+  'trip.stage_arrived'      => 'Eva ɖo',   // EN: Arrived
+  'trip.tick_sent'          => 'Woɖo dɔnɔ ŋuti nyatakaka ɖa',   // EN: Patient details sent
+  'trip.tick_seen'          => 'Kɔdzi la kpɔ biabia la',   // EN: Hospital has seen the request
+  'trip.tick_ready'         => 'Kɔdzi ƒe ƒuƒoƒo la dzra ɖo',   // EN: Hospital team ready
+  'trip.mark_arrived'       => 'Dzesi be eɖo',   // EN: Mark as arrived
+  'trip.go_handover'        => 'Yi adzɔxexe gbɔ',   // EN: Proceed to handover
+  'trip.cancel_trip'        => 'Te fli ɖe mɔzɔzɔa me',   // EN: Cancel trip
+
+  // --- Incoming: accept / reject ---
+  'inc.btn_accept'             => 'Lɔ̃ ɖe edzi',   // EN: Accept
+  'inc.btn_reject'             => 'Gbe',   // EN: Reject
+  'inc.reject_reason_label'    => 'Susu si tae nègbee',   // EN: Reason for rejecting
+  'inc.reject_reason_required' => 'Taflatse, na susu gbã hafi nàgbe.',   // EN: Please give a reason before rejecting.
 ];
 return array_filter($words, fn($w) => $w !== '');   // skip the ones not translated yet
