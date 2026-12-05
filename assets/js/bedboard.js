@@ -1,7 +1,4 @@
-/* BedLink Hospital Staff Bed Board (STF-01)
-   - Only shows "Saved ✓" after api/beds.php confirms ok: true; keeps old status & shows error on failure.
-   - Undo button disappears automatically after 5 seconds.
-   - Uses textContent only (no innerHTML) and t() for all labels. */
+/* BedLink Hospital Staff Bed Board (STF-01) */
 
 (() => {
     'use strict';
@@ -13,42 +10,45 @@
         held: 'bed.held'
     };
 
-    const UNDO_TIMEOUT_MS = 5000;
     const POLL_INTERVAL_MS = 10000;
 
     const state = {
         hospitalName: '',
         staffRole: '',
         wards: [],
-        selectedWardId: 'all',
+        selectedWardId: null,
         beds: [],
+        counts: null,
         selectedBedId: null,
         diverting: false,
         lastSyncedAt: null,
-        feedback: null,   // { bedId, type: 'saved' | 'error', text }
-        undoData: null,   // { bedId, previousStatus, logId }
+        feedback: null, // { bedId, type: 'saved' | 'error', text }
         busy: false
     };
 
-    let undoTimer = null;
     let pollTimer = null;
 
+    function getRoot() {
+        return document.getElementById('bb-page');
+    }
+
     function getEndpoints() {
-        const root = document.getElementById('bb-page');
+        const root = getRoot();
         return {
             bedsApi: root?.dataset.bedsApi || '/bedlink/api/beds.php',
-            divertApi: root?.dataset.divertApi || '/bedlink/api/divert.php',
-            undoApi: root?.dataset.undoApi || '/bedlink/api/audit/undo.php',
-            mockUrl: root?.dataset.mockUrl || '/bedlink/assets/mock/beds.json'
+            divertApi: root?.dataset.divertApi || '/bedlink/api/divert.php'
         };
     }
 
-    function getCsrfToken() {
-        const meta = document.querySelector('meta[name="csrf-token"]');
-        if (meta && meta.content) return meta.content;
-
-        const input = document.querySelector('input[name="csrf_token"], input[name="_csrf"]');
-        return input ? input.value : '';
+    function loadInitialWards() {
+        const root = getRoot();
+        if (!root || !root.dataset.wards) return [];
+        try {
+            const parsed = JSON.parse(root.dataset.wards);
+            return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+            return [];
+        }
     }
 
     function setText(id, value) {
@@ -81,31 +81,16 @@
         }
     }
 
-    function clearUndoTimer() {
-        if (undoTimer) {
-            window.clearTimeout(undoTimer);
-            undoTimer = null;
-        }
-    }
-
-    function scheduleUndoExpiry() {
-        clearUndoTimer();
-        undoTimer = window.setTimeout(() => {
-            state.undoData = null;
-            renderInspector();
-        }, UNDO_TIMEOUT_MS);
-    }
-
-    function getFilteredBeds() {
-        if (state.selectedWardId === 'all') {
-            return state.beds;
-        }
-        return state.beds.filter((b) => String(b.ward_id) === String(state.selectedWardId));
-    }
-
     function getSelectedBed() {
         if (!state.selectedBedId) return null;
         return state.beds.find((b) => String(b.bed_id) === String(state.selectedBedId)) || null;
+    }
+
+    function isAllWardsSelected(wardObj) {
+        if (String(state.selectedWardId ?? '').toLowerCase() === 'all') {
+            return true;
+        }
+        return Boolean(wardObj && wardObj.is_all === true);
     }
 
     function renderHeaderAndSync() {
@@ -131,25 +116,18 @@
         const select = document.getElementById('bb-ward-select');
         if (!select) return;
 
-        const previous = state.selectedWardId;
         select.textContent = '';
 
-        const allOption = document.createElement('option');
-        allOption.value = 'all';
-        allOption.textContent = t('bb.all_wards', { count: state.beds.length });
-        select.appendChild(allOption);
-
         state.wards.forEach((w) => {
-            const count = state.beds.filter((b) => String(b.ward_id) === String(w.ward_id)).length;
             const opt = document.createElement('option');
             opt.value = String(w.ward_id);
-            opt.textContent = t('bb.ward_option', { name: w.name, count });
+            opt.textContent = w.name || '';
             select.appendChild(opt);
         });
 
-        const hasPrev = previous === 'all' || state.wards.some((w) => String(w.ward_id) === String(previous));
-        state.selectedWardId = hasPrev ? previous : (state.wards[0] ? String(state.wards[0].ward_id) : 'all');
-        select.value = state.selectedWardId;
+        if (state.selectedWardId !== null && state.selectedWardId !== undefined) {
+            select.value = String(state.selectedWardId);
+        }
     }
 
     function renderSummaryCounters(beds) {
@@ -158,12 +136,19 @@
         let cleaning = 0;
         let held = 0;
 
-        beds.forEach((b) => {
-            if (b.status === 'free') free += 1;
-            else if (b.status === 'occupied') occupied += 1;
-            else if (b.status === 'cleaning') cleaning += 1;
-            else if (b.status === 'held') held += 1;
-        });
+        if (state.counts && typeof state.counts === 'object') {
+            free = Number(state.counts.free ?? 0);
+            occupied = Number(state.counts.occupied ?? 0);
+            cleaning = Number(state.counts.cleaning ?? 0);
+            held = Number(state.counts.held ?? 0);
+        } else {
+            beds.forEach((b) => {
+                if (b.status === 'free') free += 1;
+                else if (b.status === 'occupied') occupied += 1;
+                else if (b.status === 'cleaning') cleaning += 1;
+                else if (b.status === 'held') held += 1;
+            });
+        }
 
         setText('bb-count-free', free);
         setText('bb-count-occupied', occupied);
@@ -171,32 +156,32 @@
         setText('bb-count-held', held);
     }
 
-    function renderWardHeading(beds) {
-        const wardObj = state.wards.find((w) => String(w.ward_id) === String(state.selectedWardId));
-        const wardName = wardObj ? wardObj.name : t('bb.all_wards_name');
+    function renderWardHeading(wardObj, beds) {
+        const wardName = (wardObj && wardObj.name) || '';
         setText('bb-ward-heading', t('bb.beds_heading', { ward: wardName, count: beds.length }));
     }
 
-    function renderBedGrid() {
+    function renderBedGrid(wardObj) {
         const grid = document.getElementById('bb-bed-grid');
         const tpl = document.getElementById('bb-bed-tile-tpl');
         const emptyMsg = document.getElementById('bb-empty-msg');
 
         if (!grid || !tpl) return;
 
-        const visibleBeds = getFilteredBeds();
-        renderSummaryCounters(visibleBeds);
-        renderWardHeading(visibleBeds);
+        const beds = state.beds;
+        const showWardName = isAllWardsSelected(wardObj);
+        renderSummaryCounters(beds);
+        renderWardHeading(wardObj, beds);
 
         grid.textContent = '';
 
-        if (visibleBeds.length === 0) {
+        if (beds.length === 0) {
             if (emptyMsg) emptyMsg.hidden = false;
             return;
         }
         if (emptyMsg) emptyMsg.hidden = true;
 
-        visibleBeds.forEach((bed) => {
+        beds.forEach((bed) => {
             const frag = tpl.content.cloneNode(true);
             const btn = frag.querySelector('.bb-bed');
             const nameEl = frag.querySelector('.bb-bed-name');
@@ -216,11 +201,19 @@
             }
 
             nameEl.textContent = bed.label || '';
+
+            if (showWardName && bed.ward_name && nameEl && nameEl.parentNode) {
+                const wardEl = document.createElement('span');
+                wardEl.className = 'bb-bed-ward';
+                wardEl.textContent = bed.ward_name;
+                nameEl.insertAdjacentElement('afterend', wardEl);
+            }
+
             pillEl.classList.add(`bb-${status}`);
             pillTextEl.textContent = t(STATUS_KEYS[status] || STATUS_KEYS.free);
 
             if (status === 'held') {
-                if (lockEl) lockEl.hidden = false;
+                if (lockEl) lockEl.removeAttribute('hidden');
                 if (subEl && (bed.held_for || bed.eta_min !== undefined)) {
                     subEl.hidden = false;
                     subEl.textContent = t('bb.held_meta', {
@@ -228,6 +221,8 @@
                         min: bed.eta_min ?? ''
                     });
                 }
+            } else if (lockEl) {
+                lockEl.setAttribute('hidden', '');
             }
 
             grid.appendChild(frag);
@@ -290,8 +285,6 @@
         });
 
         const hasFeedbackForBed = state.feedback && String(state.feedback.bedId) === String(bed.bed_id);
-        const hasUndoForBed = state.undoData && String(state.undoData.bedId) === String(bed.bed_id);
-
         if (savedBox && savedText) {
             if (hasFeedbackForBed) {
                 const isError = state.feedback.type === 'error';
@@ -308,207 +301,81 @@
             }
         }
 
+        // Undo endpoint (api/audit/undo.php) does not exist yet — keep Undo hidden
         if (undoBtn) {
-            undoBtn.hidden = !hasUndoForBed;
-            undoBtn.disabled = state.busy;
+            undoBtn.hidden = true;
         }
     }
 
-    function applyBedsPayload(raw) {
-        if (!raw || typeof raw !== 'object') return;
-        const d = raw.data && typeof raw.data === 'object' ? raw.data : raw;
+    async function loadWardBeds(wardId) {
+        if (!wardId) return;
+        const { bedsApi } = getEndpoints();
+        const url = `${bedsApi}?ward_id=${encodeURIComponent(wardId)}`;
 
-        state.hospitalName = d.hospital_name || state.hospitalName;
-        state.staffRole = d.staff_role || state.staffRole;
-        state.diverting = Boolean(d.is_diverting ?? d.diverting ?? state.diverting);
-
-        if (Array.isArray(d.beds)) {
-            state.beds = d.beds;
+        const res = await api(url);
+        if (!res || !res.ok || !res.data) {
+            throw new Error((res && res.error) || t('bb.save_failed'));
         }
 
-        if (Array.isArray(d.wards) && d.wards.length > 0) {
-            state.wards = d.wards;
-        } else if (state.beds.length > 0) {
-            const map = new Map();
-            state.beds.forEach((b) => {
-                if (b.ward_id && !map.has(String(b.ward_id))) {
-                    map.set(String(b.ward_id), {
-                        ward_id: b.ward_id,
-                        name: b.ward_name || ''
-                    });
-                }
-            });
-            state.wards = Array.from(map.values());
+        const d = res.data;
+        const wardObj = d.ward || state.wards.find((w) => String(w.ward_id) === String(wardId)) || { ward_id: wardId, name: '' };
+
+        if (wardObj.hospital_name) state.hospitalName = wardObj.hospital_name;
+        if (d.hospital_name) state.hospitalName = d.hospital_name;
+        if (d.staff_role) state.staffRole = d.staff_role;
+
+        if (typeof d.divert === 'boolean') {
+            state.diverting = d.divert;
+        } else if (d.divert && typeof d.divert === 'object') {
+            state.diverting = Boolean(d.divert.is_diverting ?? d.divert.on);
         }
 
-        if (!state.selectedBedId && state.beds.length > 0) {
-            state.selectedBedId = state.beds[0].bed_id;
-        }
+        const beds = Array.isArray(d.beds) ? d.beds : [];
+        beds.forEach((b) => {
+            b.ward_id = b.ward_id ?? wardId;
+        });
 
+        state.selectedWardId = String(wardId);
+        state.beds = beds;
+        state.counts = d.counts || null;
         state.lastSyncedAt = new Date();
+
+        if (!state.selectedBedId || !state.beds.some((b) => String(b.bed_id) === String(state.selectedBedId))) {
+            state.selectedBedId = state.beds.length > 0 ? state.beds[0].bed_id : null;
+        }
 
         renderHeaderAndSync();
         renderDivertToggle();
         renderWardDropdown();
-        renderBedGrid();
+        renderBedGrid(wardObj);
         renderInspector();
     }
 
-    async function fetchBedsData() {
-        const { bedsApi, mockUrl } = getEndpoints();
-
-        if (typeof api === 'function') {
-            try {
-                const res = await api(bedsApi);
-                if (res && res.ok) return res;
-            } catch (_) {
-                // Fall back to mock JSON if API is unavailable
-            }
-        } else {
-            try {
-                const r = await fetch(bedsApi, { credentials: 'same-origin' });
-                if (r.ok) {
-                    const json = await r.json();
-                    if (json && json.ok) return json;
-                }
-            } catch (_) {
-                // Fall back to mock JSON
-            }
-        }
-
-        const mock = await fetch(mockUrl, { credentials: 'same-origin' });
-        return mock.json();
-    }
-
-    async function postJson(url, bodyObj) {
-        const csrf = getCsrfToken();
-        const payload = { ...bodyObj };
-        if (csrf) payload.csrf_token = csrf;
-
-        if (typeof api === 'function') {
-            return api(url, {
-                method: 'POST',
-                body: JSON.stringify(payload)
-            });
-        }
-
-        const headers = {
-            'Content-Type': 'application/json',
-            'X-Requested-With': 'XMLHttpRequest'
-        };
-        if (csrf) headers['X-CSRF-Token'] = csrf;
-
-        const resp = await fetch(url, {
-            method: 'POST',
-            credentials: 'same-origin',
-            headers,
-            body: JSON.stringify(payload)
-        });
-
-        const json = await resp.json().catch(() => null);
-        if (!resp.ok) {
-            return { ok: false, error: (json && json.error) || t('bb.save_failed') };
-        }
-        return json || { ok: false, error: t('bb.save_failed') };
-    }
-
-    // 1. Only mark saved after api/beds.php returns ok: true; keep old status & show error on failure.
-    // 2. Keep Undo visible for 5 seconds, then auto-hide.
     async function updateBedStatus(nextStatus) {
         const bed = getSelectedBed();
         if (!bed || state.busy) return;
         if (bed.status === 'held' || bed.status === nextStatus) return;
 
         const { bedsApi } = getEndpoints();
-        const previousStatus = bed.status;
-
         state.busy = true;
         renderInspector();
 
         try {
-            const res = await postJson(bedsApi, {
-                bed_id: Number(bed.bed_id),
-                status: nextStatus
+            const res = await api(bedsApi, {
+                method: 'POST',
+                body: {
+                    bed_id: Number(bed.bed_id),
+                    status: nextStatus
+                }
             });
 
             if (res && res.ok) {
-                bed.status = nextStatus;
-                state.lastSyncedAt = new Date();
                 state.feedback = {
                     bedId: bed.bed_id,
                     type: 'saved',
-                    text: t('bb.saved_at', { time: formatTimeNow(state.lastSyncedAt) })
+                    text: t('bb.saved_at', { time: formatTimeNow(new Date()) })
                 };
-                state.undoData = {
-                    bedId: bed.bed_id,
-                    previousStatus,
-                    logId: res.data?.log_id ?? res.data?.audit_id ?? null
-                };
-                scheduleUndoExpiry();
-                renderHeaderAndSync();
-                renderBedGrid();
-                renderInspector();
-                return;
-            }
-
-            // API returned ok: false — keep old status and show error
-            clearUndoTimer();
-            state.undoData = null;
-            state.feedback = {
-                bedId: bed.bed_id,
-                type: 'error',
-                text: (res && res.error) || t('bb.save_failed')
-            };
-            notifyUser(state.feedback.text);
-        } catch (_) {
-            // Network/server error — keep old status and show error
-            clearUndoTimer();
-            state.undoData = null;
-            state.feedback = {
-                bedId: bed.bed_id,
-                type: 'error',
-                text: t('bb.save_failed')
-            };
-            notifyUser(state.feedback.text);
-        } finally {
-            state.busy = false;
-            renderBedGrid();
-            renderInspector();
-        }
-    }
-
-    async function handleUndo() {
-        const undo = state.undoData;
-        if (!undo || state.busy) return;
-
-        const bed = state.beds.find((b) => String(b.bed_id) === String(undo.bedId));
-        if (!bed) return;
-
-        const { bedsApi, undoApi } = getEndpoints();
-        state.busy = true;
-        renderInspector();
-
-        try {
-            const endpoint = undo.logId ? undoApi : bedsApi;
-            const payload = undo.logId
-                ? { log_id: undo.logId, bed_id: Number(bed.bed_id) }
-                : { bed_id: Number(bed.bed_id), status: undo.previousStatus, is_undo: true };
-
-            const res = await postJson(endpoint, payload);
-
-            if (res && res.ok) {
-                clearUndoTimer();
-                bed.status = undo.previousStatus;
-                state.undoData = null;
-                state.lastSyncedAt = new Date();
-                state.feedback = {
-                    bedId: bed.bed_id,
-                    type: 'saved',
-                    text: t('bb.undone_ok')
-                };
-                renderHeaderAndSync();
-                renderBedGrid();
-                renderInspector();
+                await loadWardBeds(state.selectedWardId);
                 return;
             }
 
@@ -534,28 +401,33 @@
     async function handleDivertToggle() {
         if (state.busy) return;
         const { divertApi } = getEndpoints();
-        const nextDivert = !state.diverting;
+        const nextOn = !state.diverting;
 
-        if (nextDivert && typeof confirmDialog === 'function') {
+        if (nextOn && typeof confirmDialog === 'function') {
             const confirmed = await confirmDialog(t('bb.confirm_divert'));
             if (!confirmed) return;
         }
 
         state.busy = true;
         try {
-            const res = await postJson(divertApi, {
-                is_diverting: nextDivert ? 1 : 0
+            const res = await api(divertApi, {
+                method: 'POST',
+                body: {
+                    on: nextOn,
+                    reason: 'full',
+                    hours: 2
+                }
             });
 
             if (res && res.ok) {
-                state.diverting = nextDivert;
+                state.diverting = nextOn;
                 renderDivertToggle();
-                notifyUser(t(nextDivert ? 'bb.divert_on_ok' : 'bb.divert_off_ok'));
+                notifyUser(t(nextOn ? 'bb.divert_on_ok' : 'bb.divert_off_ok'));
             } else {
-                notifyUser((res && res.error) || t('err.server'));
+                notifyUser((res && res.error) || t('bb.save_failed'));
             }
         } catch (_) {
-            notifyUser(t('err.server'));
+            notifyUser(t('bb.save_failed'));
         } finally {
             state.busy = false;
         }
@@ -573,36 +445,23 @@
 
         if (!match) return false;
 
-        if (match.ward_id && state.selectedWardId !== 'all') {
-            state.selectedWardId = String(match.ward_id);
-            const select = document.getElementById('bb-ward-select');
-            if (select) select.value = state.selectedWardId;
-        }
-
         state.selectedBedId = match.bed_id;
-        renderBedGrid();
+        const wardObj = state.wards.find((w) => String(w.ward_id) === String(state.selectedWardId));
+        renderBedGrid(wardObj);
         renderInspector();
         return true;
     }
 
     function startPolling() {
         if (pollTimer) window.clearInterval(pollTimer);
-
-        const refresh = async () => {
-            if (document.hidden || state.busy) return;
+        pollTimer = window.setInterval(async () => {
+            if (document.hidden || state.busy || !state.selectedWardId) return;
             try {
-                const payload = await fetchBedsData();
-                applyBedsPayload(payload);
+                await loadWardBeds(state.selectedWardId);
             } catch (_) {
-                // Keep existing state on temporary network blip
+                // Keep current display on transient poll error
             }
-        };
-
-        if (typeof poll === 'function') {
-            poll(refresh, POLL_INTERVAL_MS);
-        } else {
-            pollTimer = window.setInterval(refresh, POLL_INTERVAL_MS);
-        }
+        }, POLL_INTERVAL_MS);
     }
 
     document.addEventListener('DOMContentLoaded', async () => {
@@ -614,7 +473,6 @@
         const grid = document.getElementById('bb-bed-grid');
         const inspClose = document.getElementById('bb-insp-close');
         const inspActions = document.getElementById('bb-insp-actions');
-        const undoBtn = document.getElementById('bb-undo-btn');
 
         const scanQrBtn = document.getElementById('bb-scan-qr-btn');
         const qrDialog = document.getElementById('bb-qr-dialog');
@@ -623,14 +481,19 @@
         const qrInput = document.getElementById('bb-qr-input');
         const qrError = document.getElementById('bb-qr-error');
 
-        wardSelect?.addEventListener('change', (e) => {
+        state.wards = loadInitialWards();
+        if (state.wards.length > 0) {
+            state.selectedWardId = String(state.wards[0].ward_id);
+        }
+        renderWardDropdown();
+
+        wardSelect?.addEventListener('change', async (e) => {
             state.selectedWardId = e.target.value;
-            const visible = getFilteredBeds();
-            if (visible.length > 0 && !visible.some((b) => String(b.bed_id) === String(state.selectedBedId))) {
-                state.selectedBedId = visible[0].bed_id;
+            try {
+                await loadWardBeds(state.selectedWardId);
+            } catch (_) {
+                notifyUser(t('bb.save_failed'));
             }
-            renderBedGrid();
-            renderInspector();
         });
 
         divertInfo?.addEventListener('click', () => {
@@ -643,10 +506,12 @@
         divertSwitch?.addEventListener('click', handleDivertToggle);
 
         refreshBtn?.addEventListener('click', async () => {
+            if (!state.selectedWardId) return;
             refreshBtn.disabled = true;
             try {
-                const payload = await fetchBedsData();
-                applyBedsPayload(payload);
+                await loadWardBeds(state.selectedWardId);
+            } catch (_) {
+                notifyUser(t('bb.save_failed'));
             } finally {
                 refreshBtn.disabled = false;
             }
@@ -656,7 +521,8 @@
             const tile = e.target.closest('.bb-bed');
             if (!tile) return;
             state.selectedBedId = tile.dataset.bedId;
-            renderBedGrid();
+            const wardObj = state.wards.find((w) => String(w.ward_id) === String(state.selectedWardId));
+            renderBedGrid(wardObj);
             renderInspector();
         });
 
@@ -668,11 +534,10 @@
 
         inspClose?.addEventListener('click', () => {
             state.selectedBedId = null;
-            renderBedGrid();
+            const wardObj = state.wards.find((w) => String(w.ward_id) === String(state.selectedWardId));
+            renderBedGrid(wardObj);
             renderInspector();
         });
-
-        undoBtn?.addEventListener('click', handleUndo);
 
         scanQrBtn?.addEventListener('click', () => {
             if (qrError) qrError.hidden = true;
@@ -682,9 +547,7 @@
             }
         });
 
-        qrCancel?.addEventListener('click', () => {
-            qrDialog?.close();
-        });
+        qrCancel?.addEventListener('click', () => qrDialog?.close());
 
         qrForm?.addEventListener('submit', (e) => {
             e.preventDefault();
@@ -699,16 +562,14 @@
             }
         });
 
-        const urlQr = new URLSearchParams(window.location.search).get('qr');
-
-        try {
-            const initial = await fetchBedsData();
-            applyBedsPayload(initial);
-            if (urlQr) {
-                selectBedByQrOrLabel(urlQr);
+        if (state.selectedWardId) {
+            try {
+                await loadWardBeds(state.selectedWardId);
+                const urlQr = new URLSearchParams(window.location.search).get('qr');
+                if (urlQr) selectBedByQrOrLabel(urlQr);
+            } catch (_) {
+                notifyUser(t('bb.save_failed'));
             }
-        } catch (_) {
-            notifyUser(t('err.server'));
         }
 
         startPolling();

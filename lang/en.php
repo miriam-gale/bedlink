@@ -577,6 +577,70 @@ return [
   'shf.submit_request'        => 'Submit Request',
   'shf.request_submitted'     => 'Shift request submitted.',
 
+  // Emergency room TV display (v2.0)
+'scr.eyebrow'        => 'Emergency Department Display',
+'scr.title'          => 'Inbound Ambulances',
+'scr.live'           => 'Live',
+'scr.summary_label'  => 'Inbound transfer counts',
+'scr.total_inbound'  => 'Total Inbound',
+'scr.inbound_heading'=> 'Active Transfers',
+'scr.empty'          => 'No inbound ambulances at the moment.',
+
+// Sign-up & account words (English baseline)
+'auth.signup_title'  => 'Create Account',
+'auth.full_name'     => 'Full Name',
+'auth.email'         => 'Email Address',
+'auth.phone'         => 'Phone Number',
+'auth.role'          => 'Role',
+'auth.hospital'      => 'Hospital',
+'auth.language'      => 'Preferred Language',
+'auth.password'      => 'Password',
+'auth.confirm_pass'  => 'Confirm Password',
+'auth.submit_signup' => 'Sign Up',
+'auth.have_account'  => 'Already have an account? Sign in',
+
+'trip.live_journey' => 'Live journey',
+'trip.waiting_for_gps' => 'Waiting for GPS',
+'trip.current_location' => 'Current location',
+'trip.distance_remaining' => 'Distance remaining',
+'trip.estimated_arrival' => 'Estimated arrival',
+'trip.location_note' => 'Distance and arrival time are approximate.',
+'trip.gps_active' => 'GPS active',
+'trip.gps_unavailable' => 'GPS unavailable',
+'trip.approx_minutes' => 'About {min} minutes',
+'trip.start_trip' => 'Start trip',
+'trip.started' => 'Trip started',
+'trip.confirm_arrived' => 'Confirm that the ambulance has arrived?',
+
+
+'trip.hospital' => 'Hospital',
+'trip.loading' => 'Loading...',
+
+'trip.progress' => 'Trip progress',
+'trip.stage_pending' => 'Bed requested',
+'trip.stage_accepted' => 'Bed accepted',
+'trip.stage_in_transit' => 'In transit',
+'trip.stage_arrived' => 'Arrived',
+
+'trip.tick_sent' => 'Patient details sent',
+'trip.tick_seen' => 'Hospital has seen the request',
+'trip.tick_ready' => 'Hospital team ready',
+
+
+'trip.mark_arrived' => 'Mark as arrived',
+'trip.go_handover' => 'Proceed to handover',
+'trip.cancel_trip' => 'Cancel trip',
+
+'inc.btn_accept'             => 'Accept',
+'inc.btn_reject'             => 'Reject',
+'inc.reject_reason_label'    => 'Reason for rejecting',
+'inc.reject_reason_required' => 'Please give a reason before rejecting.',
+
+
+
+
+
+
 
   // === P4: Yaw — matching, trips, emergency ===
 

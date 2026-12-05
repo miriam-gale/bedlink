@@ -1,7 +1,13 @@
 <?php
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/i18n.php';
-requireRole(['ward_nurse', 'doctor', 'midwife', 'hospital_admin']);
+require_once __DIR__ . '/../config/db.php';
+
+requireRole(['ward_nurse', 'doctor']);
+
+$w = $pdo->prepare("SELECT ward_id, name FROM wards WHERE hospital_id = ? ORDER BY name");
+$w->execute([$_SESSION['hospital_id']]);
+$wards = $w->fetchAll();
 
 $pageTitle = t('bb.title');
 $bodyClass = 'page-bedboard';
@@ -14,8 +20,7 @@ require __DIR__ . '/../includes/header.php';
     id="bb-page"
     data-beds-api="/bedlink/api/beds.php"
     data-divert-api="/bedlink/api/divert.php"
-    data-undo-api="/bedlink/api/audit/undo.php"
-    data-mock-url="/bedlink/assets/mock/beds.json"
+    data-wards="<?= e(json_encode($wards)) ?>"
 >
 
     <!-- Page Header -->
@@ -230,7 +235,7 @@ require __DIR__ . '/../includes/header.php';
                     </button>
                 </div>
 
-                <!-- Saved / Error Feedback Bar + 5-Second Undo -->
+                <!-- Saved / Error Feedback Bar (Undo hidden until api/audit/undo.php exists) -->
                 <div class="bb-saved" id="bb-saved-box" role="status" aria-live="polite" hidden>
                     <span class="bb-saved-msg">
                         <span class="bb-saved-badge" id="bb-saved-badge" aria-hidden="true">✓</span>

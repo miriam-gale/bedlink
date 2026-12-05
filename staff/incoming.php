@@ -1,7 +1,8 @@
 <?php
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/i18n.php';
-requireRole(['ward_nurse', 'doctor', 'midwife', 'hospital_admin']);
+
+requireRole(['ward_nurse', 'doctor']);
 
 $pageTitle = t('inc.title');
 $bodyClass = 'page-incoming';
@@ -12,13 +13,10 @@ require __DIR__ . '/../includes/header.php';
 <main
     class="inc-page"
     id="inc-page"
-    data-transfers-api="/bedlink/api/transfers.php"
-    data-action-api="/bedlink/api/transfer/action.php"
-    data-handover-api="/bedlink/api/handover.php"
-    data-mock-url="/bedlink/assets/mock/incoming.json"
+    data-transfers-api="/bedlink/api/incoming.php"
+    data-action-api="/bedlink/api/transfer.php"
 >
 
-    <!-- Page Header -->
     <header class="inc-head">
         <span class="inc-head-icon" aria-hidden="true">
             <svg class="inc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -33,7 +31,6 @@ require __DIR__ . '/../includes/header.php';
         </div>
     </header>
 
-    <!-- Search & Filter Bar -->
     <section class="inc-filters" aria-label="<?= e(t('inc.filters_label')) ?>">
         <div class="inc-search-wrap">
             <label for="inc-search" class="sr-only"><?= e(t('inc.search_placeholder')) ?></label>
@@ -48,7 +45,9 @@ require __DIR__ . '/../includes/header.php';
 
         <div class="inc-filter-group">
             <label for="inc-ward-select" class="inc-filter-label"><?= e(t('bed.ward')) ?></label>
-            <select id="inc-ward-select" class="inc-select"></select>
+            <select id="inc-ward-select" class="inc-select">
+                <option value="all"><?= e(t('inc.all_wards')) ?></option>
+            </select>
         </div>
 
         <div class="inc-status-pills" role="group" aria-label="<?= e(t('inc.status_filter_label')) ?>">
@@ -59,7 +58,13 @@ require __DIR__ . '/../includes/header.php';
         </div>
     </section>
 
-    <!-- Transfers Table Card -->
+    <section class="inc-reject-bar" id="inc-reject-box" hidden>
+        <label for="inc-reject-reason" class="inc-filter-label"><?= e(t('inc.reject_reason_label')) ?></label>
+        <input type="text" id="inc-reject-reason" class="inc-search" autocomplete="off">
+        <button type="button" id="inc-reject-confirm" class="inc-action-btn is-reject"><?= e(t('inc.btn_reject')) ?></button>
+        <button type="button" id="inc-reject-cancel" class="inc-pill-btn"><?= e(t('ui.close')) ?></button>
+    </section>
+
     <section class="inc-card" aria-labelledby="inc-table-heading">
         <div class="inc-card-head">
             <h2 class="inc-card-title" id="inc-table-heading"></h2>
@@ -87,7 +92,6 @@ require __DIR__ . '/../includes/header.php';
         <footer class="inc-card-foot" id="inc-summary"></footer>
     </section>
 
-    <!-- Row Template -->
     <template id="inc-row-tpl">
         <tr class="inc-row">
             <td class="inc-cell-amb"></td>
@@ -99,7 +103,8 @@ require __DIR__ . '/../includes/header.php';
                 <span class="inc-badge"></span>
             </td>
             <td class="inc-cell-ops">
-                <button type="button" class="inc-action-btn"></button>
+                <button type="button" class="inc-action-btn inc-accept-btn"></button>
+                <button type="button" class="inc-action-btn inc-reject-btn is-reject"></button>
             </td>
         </tr>
     </template>

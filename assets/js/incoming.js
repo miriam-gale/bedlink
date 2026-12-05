@@ -1,6 +1,4 @@
-/* BedLink Incoming Transfers Queue (STF-02)
-   - Filters transfers by search query, ward, and status.
-   - Uses textContent only (no innerHTML) and t() for all labels. */
+/* BedLink Incoming Transfers Queue (STF-02) */
 
 (() => {
     'use strict';
@@ -8,83 +6,56 @@
     const POLL_INTERVAL_MS = 10000;
 
     const state = {
-        wards: [],
-        selectedWardId: 'all',
         statusFilter: 'all',
         searchQuery: '',
-        transfers: [],
+        incoming: [],
+        rejectingTransferId: null,
         busyId: null
     };
 
     let pollTimer = null;
+    let countdownTimer = null;
 
     function getEndpoints() {
         const root = document.getElementById('inc-page');
         return {
-            transfersApi: root?.dataset.transfersApi || '/bedlink/api/transfers.php',
-            actionApi: root?.dataset.actionApi || '/bedlink/api/transfer/action.php',
-            handoverApi: root?.dataset.handoverApi || '/bedlink/api/handover.php',
-            mockUrl: root?.dataset.mockUrl || '/bedlink/assets/mock/incoming.json'
+            transfersApi: root?.dataset.transfersApi || '/bedlink/api/incoming.php',
+            actionApi: root?.dataset.actionApi || '/bedlink/api/transfer.php'
         };
-    }
-
-    function getCsrfToken() {
-        const meta = document.querySelector('meta[name="csrf-token"]');
-        if (meta && meta.content) return meta.content;
-        const input = document.querySelector('input[name="csrf_token"], input[name="_csrf"]');
-        return input ? input.value : '';
     }
 
     function notify(msg) {
         if (typeof toast === 'function') toast(msg);
     }
 
-    function getFilteredTransfers() {
+    function closeRejectBox() {
+        state.rejectingTransferId = null;
+        const rejectBox = document.getElementById('inc-reject-box');
+        const rejectInput = document.getElementById('inc-reject-reason');
+        if (rejectBox) rejectBox.hidden = true;
+        if (rejectInput) rejectInput.value = '';
+    }
+
+    function getFilteredIncoming() {
         const q = state.searchQuery.trim().toLowerCase();
 
-        return state.transfers.filter((item) => {
-            if (state.selectedWardId !== 'all' && String(item.ward_id) !== String(state.selectedWardId)) {
-                return false;
-            }
-            if (state.statusFilter !== 'all' && item.status !== state.statusFilter) {
+        return state.incoming.filter((item) => {
+            if (state.statusFilter !== 'all' && item.stage !== state.statusFilter) {
                 return false;
             }
             if (q) {
                 const hay = [
-                    item.ambulance_code || '',
-                    item.ambulance_source || '',
-                    item.patient_name || '',
-                    item.condition || '',
-                    item.assigned_bed || ''
+                    item.unit || '',
+                    item.triage || '',
+                    item.treatment || '',
+                    item.details || '',
+                    item.bed_label || '',
+                    item.claimed_by_name || ''
                 ].join(' ').toLowerCase();
                 if (!hay.includes(q)) return false;
             }
             return true;
         });
-    }
-
-    function renderWardSelect() {
-        const select = document.getElementById('inc-ward-select');
-        if (!select) return;
-
-        const prev = state.selectedWardId;
-        select.textContent = '';
-
-        const allOpt = document.createElement('option');
-        allOpt.value = 'all';
-        allOpt.textContent = t('inc.all_wards');
-        select.appendChild(allOpt);
-
-        state.wards.forEach((w) => {
-            const opt = document.createElement('option');
-            opt.value = String(w.ward_id);
-            opt.textContent = w.name;
-            select.appendChild(opt);
-        });
-
-        const exists = prev === 'all' || state.wards.some((w) => String(w.ward_id) === String(prev));
-        state.selectedWardId = exists ? prev : (state.wards[0] ? String(state.wards[0].ward_id) : 'all');
-        select.value = state.selectedWardId;
     }
 
     function renderTable() {
@@ -97,13 +68,20 @@
 
         if (!tbody || !tpl) return;
 
-        const filtered = getFilteredTransfers();
-        const wardObj = state.wards.find((w) => String(w.ward_id) === String(state.selectedWardId));
-        const wardLabel = wardObj ? wardObj.name : t('inc.all_wards');
+        if (state.rejectingTransferId !== null) {
+            const activeTarget = state.incoming.find(
+                (it) => String(it.transfer_id) === String(state.rejectingTransferId)
+            );
+            if (!activeTarget || activeTarget.stage !== 'pending') {
+                closeRejectBox();
+            }
+        }
+
+        const filtered = getFilteredIncoming();
 
         if (heading) {
             heading.textContent = t('inc.beds_needed_heading', {
-                ward: wardLabel,
+                ward: t('inc.all_wards'),
                 count: filtered.length
             });
         }
@@ -119,47 +97,62 @@
 
             filtered.forEach((item) => {
                 const frag = tpl.content.cloneNode(true);
+                const row = frag.querySelector('.inc-row');
                 const ambCell = frag.querySelector('.inc-cell-amb');
                 const patCell = frag.querySelector('.inc-cell-patient');
                 const condCell = frag.querySelector('.inc-cell-condition');
                 const etaCell = frag.querySelector('.inc-cell-eta');
                 const bedCell = frag.querySelector('.inc-cell-bed');
                 const badge = frag.querySelector('.inc-badge');
-                const actionBtn = frag.querySelector('.inc-action-btn');
+                const acceptBtn = frag.querySelector('.inc-accept-btn');
+                const rejectBtn = frag.querySelector('.inc-reject-btn');
 
-                const ambParts = [item.ambulance_code, item.ambulance_source].filter(Boolean);
-                ambCell.textContent = ambParts.join(' | ');
-                patCell.textContent = item.patient_name || '';
-                condCell.textContent = item.condition || '';
+                if (row) {
+                    row.dataset.transferId = String(item.transfer_id);
+                }
+
+                const distPart = item.distance_km !== undefined && item.distance_km !== null
+                    ? `${item.distance_km} km`
+                    : '';
+                const alarmPrefix = item.alarm ? '⚠ ' : '';
+                ambCell.textContent = alarmPrefix + [item.unit || '', distPart].filter(Boolean).join(' · ');
+                patCell.textContent = item.details || item.triage || '';
+                condCell.textContent = item.triage || item.treatment || '';
                 etaCell.textContent = item.eta_min !== undefined && item.eta_min !== null
                     ? t('inc.eta_minutes', { min: item.eta_min })
                     : '—';
 
-                if (item.assigned_bed) {
+                if (item.bed_label) {
                     const bedLink = document.createElement('a');
-                    bedLink.href = `/bedlink/staff/bedboard.php?bed=${encodeURIComponent(item.assigned_bed)}`;
+                    bedLink.href = `/bedlink/staff/bedboard.php?bed=${encodeURIComponent(item.bed_label)}`;
                     bedLink.className = 'inc-bed-link';
-                    bedLink.textContent = item.assigned_bed;
+                    bedLink.textContent = item.bed_label;
                     bedCell.appendChild(bedLink);
                 } else {
                     bedCell.textContent = '—';
                 }
 
-                const isAccepted = item.status === 'accepted';
+                const isAccepted = item.stage === 'accepted' || item.stage === 'in_transit';
+                badge.classList.remove('is-accepted', 'is-pending');
                 badge.classList.add(isAccepted ? 'is-accepted' : 'is-pending');
                 badge.textContent = isAccepted ? t('stage.accepted') : t('stage.pending');
 
-                actionBtn.dataset.transferId = String(item.transfer_id);
-                actionBtn.disabled = String(state.busyId) === String(item.transfer_id);
+                const isBusy = String(state.busyId) === String(item.transfer_id);
 
-                if (isAccepted) {
-                    actionBtn.dataset.mode = 'handover';
-                    actionBtn.classList.add('is-handover');
-                    actionBtn.textContent = t('inc.btn_handover');
+                acceptBtn.dataset.transferId = String(item.transfer_id);
+                acceptBtn.disabled = isBusy || isAccepted;
+                acceptBtn.classList.add('is-handover');
+                acceptBtn.textContent = isAccepted ? t('stage.accepted') : t('inc.btn_accept');
+
+                const secLeft = Math.max(0, Number(item.seconds_to_reject ?? 0));
+                rejectBtn.dataset.transferId = String(item.transfer_id);
+                if (secLeft > 0 && item.stage === 'pending') {
+                    rejectBtn.hidden = false;
+                    rejectBtn.disabled = isBusy;
+                    rejectBtn.textContent = `${t('inc.btn_reject')} (${secLeft}s)`;
                 } else {
-                    actionBtn.dataset.mode = 'review';
-                    actionBtn.classList.add('is-review');
-                    actionBtn.textContent = t('inc.btn_accept_divert');
+                    rejectBtn.hidden = true;
+                    rejectBtn.disabled = true;
                 }
 
                 tbody.appendChild(frag);
@@ -169,7 +162,7 @@
         let acceptedCount = 0;
         let pendingCount = 0;
         filtered.forEach((row) => {
-            if (row.status === 'accepted') acceptedCount += 1;
+            if (row.stage === 'accepted' || row.stage === 'in_transit') acceptedCount += 1;
             else pendingCount += 1;
         });
 
@@ -182,53 +175,64 @@
         }
     }
 
-    async function handleRowAction(transferId, mode) {
-        if (state.busyId) return;
-        const item = state.transfers.find((tRow) => String(tRow.transfer_id) === String(transferId));
-        if (!item) return;
+    function tickRejectCountdownsInPlace() {
+        let shouldCloseReject = false;
 
-        const { actionApi, handoverApi } = getEndpoints();
-        const csrf = getCsrfToken();
+        state.incoming.forEach((item) => {
+            if (item.stage !== 'pending') return;
+            const sec = Math.max(0, Number(item.seconds_to_reject ?? 0));
+            const nextSec = sec > 0 ? sec - 1 : 0;
+            item.seconds_to_reject = nextSec;
+
+            const btn = document.querySelector(`.inc-reject-btn[data-transfer-id="${item.transfer_id}"]`);
+            if (!btn) return;
+
+            if (nextSec > 0) {
+                btn.hidden = false;
+                btn.textContent = `${t('inc.btn_reject')} (${nextSec}s)`;
+            } else {
+                btn.hidden = true;
+                btn.disabled = true;
+                if (String(state.rejectingTransferId) === String(item.transfer_id)) {
+                    shouldCloseReject = true;
+                }
+            }
+        });
+
+        if (shouldCloseReject) {
+            closeRejectBox();
+        }
+    }
+
+    async function sendTransferAction(transferId, action, reason = '') {
+        if (state.busyId) return;
+        const { actionApi } = getEndpoints();
         state.busyId = transferId;
         renderTable();
 
         try {
-            const url = mode === 'handover' ? handoverApi : actionApi;
-            const body = mode === 'handover'
-                ? { transfer_id: Number(transferId), status: 'ready' }
-                : { transfer_id: Number(transferId), action: 'accept' };
-            if (csrf) body.csrf_token = csrf;
+            const payload = {
+                transfer_id: Number(transferId),
+                action
+            };
+            if (action === 'reject') {
+                payload.reason = reason;
+            }
 
-            const resp = await fetch(url, {
+            const res = await api(actionApi, {
                 method: 'POST',
-                credentials: 'same-origin',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(body)
+                body: payload
             });
 
-            if (resp.ok) {
-                const json = await resp.json().catch(() => null);
-                if (json && json.ok !== false) {
-                    if (mode === 'review') {
-                        item.status = 'accepted';
-                    }
-                    notify(t(mode === 'handover' ? 'inc.handover_ready_ok' : 'inc.accepted_ok'));
-                    renderTable();
-                    return;
-                }
-            }
-
-            if (mode === 'review') {
-                item.status = 'accepted';
-                notify(t('inc.accepted_ok'));
+            if (res && res.ok) {
+                closeRejectBox();
+                notify(t(action === 'accept' ? 'inc.accepted_ok' : 'inc.rejected_ok'));
+                await loadIncoming();
             } else {
-                notify(t('inc.handover_ready_ok'));
+                notify((res && res.error) || t('bb.save_failed'));
             }
         } catch (_) {
-            if (mode === 'review') {
-                item.status = 'accepted';
-                notify(t('inc.accepted_ok'));
-            }
+            notify(t('bb.save_failed'));
         } finally {
             state.busyId = null;
             renderTable();
@@ -236,52 +240,27 @@
     }
 
     async function loadIncoming() {
-        const { transfersApi, mockUrl } = getEndpoints();
-        let data = null;
-
-        try {
-            const r = await fetch(transfersApi, { credentials: 'same-origin' });
-            if (r.ok) {
-                const json = await r.json();
-                if (json && (Array.isArray(json.transfers) || json.data?.transfers)) {
-                    data = json.data || json;
-                }
-            }
-        } catch (_) {
-            // Fall back to mock JSON
+        const { transfersApi } = getEndpoints();
+        const res = await api(transfersApi);
+        if (!res || !res.ok || !res.data) {
+            throw new Error((res && res.error) || t('bb.save_failed'));
         }
 
-        if (!data) {
-            try {
-                const m = await fetch(mockUrl, { credentials: 'same-origin' });
-                if (m.ok) data = await m.json();
-            } catch (_) {
-                data = null;
-            }
-        }
-
-        if (data) {
-            if (Array.isArray(data.wards)) state.wards = data.wards;
-            if (Array.isArray(data.transfers)) state.transfers = data.transfers;
-        }
-
-        renderWardSelect();
+        state.incoming = Array.isArray(res.data.incoming) ? res.data.incoming : [];
         renderTable();
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
         const searchInput = document.getElementById('inc-search');
-        const wardSelect = document.getElementById('inc-ward-select');
         const statusBtns = document.querySelectorAll('.inc-status-pills .inc-pill-btn');
         const tbody = document.getElementById('inc-tbody');
+        const rejectBox = document.getElementById('inc-reject-box');
+        const rejectInput = document.getElementById('inc-reject-reason');
+        const rejectConfirm = document.getElementById('inc-reject-confirm');
+        const rejectCancel = document.getElementById('inc-reject-cancel');
 
         searchInput?.addEventListener('input', (e) => {
             state.searchQuery = e.target.value;
-            renderTable();
-        });
-
-        wardSelect?.addEventListener('change', (e) => {
-            state.selectedWardId = e.target.value;
             renderTable();
         });
 
@@ -298,16 +277,47 @@
         });
 
         tbody?.addEventListener('click', (e) => {
-            const btn = e.target.closest('.inc-action-btn');
-            if (!btn || btn.disabled) return;
-            handleRowAction(btn.dataset.transferId, btn.dataset.mode);
+            const acceptBtn = e.target.closest('.inc-accept-btn');
+            if (acceptBtn && !acceptBtn.disabled) {
+                sendTransferAction(acceptBtn.dataset.transferId, 'accept');
+                return;
+            }
+
+            const rejectBtn = e.target.closest('.inc-reject-btn');
+            if (rejectBtn && !rejectBtn.disabled) {
+                state.rejectingTransferId = rejectBtn.dataset.transferId;
+                if (rejectBox) rejectBox.hidden = false;
+                if (rejectInput) {
+                    rejectInput.value = '';
+                    rejectInput.focus();
+                }
+            }
         });
 
-        loadIncoming();
+        rejectConfirm?.addEventListener('click', () => {
+            if (!state.rejectingTransferId) return;
+            const reason = (rejectInput?.value || '').trim();
+            if (!reason) {
+                notify(t('inc.reject_reason_required'));
+                rejectInput?.focus();
+                return;
+            }
+            sendTransferAction(state.rejectingTransferId, 'reject', reason);
+        });
+
+        rejectCancel?.addEventListener('click', closeRejectBox);
+
+        try {
+            await loadIncoming();
+        } catch (_) {
+            notify(t('bb.save_failed'));
+        }
+
+        countdownTimer = window.setInterval(tickRejectCountdownsInPlace, 1000);
 
         pollTimer = window.setInterval(() => {
-            if (!document.hidden && !state.busyId) {
-                loadIncoming();
+            if (!document.hidden && !state.busyId && !state.rejectingTransferId) {
+                loadIncoming().catch(() => {});
             }
         }, POLL_INTERVAL_MS);
     });
