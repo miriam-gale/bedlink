@@ -599,6 +599,43 @@ return [
 'auth.submit_signup' => 'Sign Up',
 'auth.have_account'  => 'Already have an account? Sign in',
 
+'trip.live_journey' => 'Live journey',
+'trip.waiting_for_gps' => 'Waiting for GPS',
+'trip.current_location' => 'Current location',
+'trip.distance_remaining' => 'Distance remaining',
+'trip.estimated_arrival' => 'Estimated arrival',
+'trip.location_note' => 'Distance and arrival time are approximate.',
+'trip.gps_active' => 'GPS active',
+'trip.gps_unavailable' => 'GPS unavailable',
+'trip.approx_minutes' => 'About {min} minutes',
+'trip.start_trip' => 'Start trip',
+'trip.started' => 'Trip started',
+'trip.confirm_arrived' => 'Confirm that the ambulance has arrived?',
+
+
+'trip.hospital' => 'Hospital',
+'trip.loading' => 'Loading...',
+
+'trip.progress' => 'Trip progress',
+'trip.stage_pending' => 'Bed requested',
+'trip.stage_accepted' => 'Bed accepted',
+'trip.stage_in_transit' => 'In transit',
+'trip.stage_arrived' => 'Arrived',
+
+'trip.tick_sent' => 'Patient details sent',
+'trip.tick_seen' => 'Hospital has seen the request',
+'trip.tick_ready' => 'Hospital team ready',
+
+
+'trip.mark_arrived' => 'Mark as arrived',
+'trip.go_handover' => 'Proceed to handover',
+'trip.cancel_trip' => 'Cancel trip',
+
+
+
+
+
+
 
   // === P4: Yaw — matching, trips, emergency ===
 
