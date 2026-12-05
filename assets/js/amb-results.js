@@ -4,11 +4,7 @@ const MATCH_API = '/bedlink/api/match.php';
 const HOLD_API = '/bedlink/api/hold.php';
 const THEME_STORAGE_KEY = 'bedlink-theme';
 
-const DEFAULT_HOSPITAL_IMAGES = [
-    '/bedlink/assets/img/hospital-ridge.png',
-    '/bedlink/assets/img/hospital-korle-bu.png',
-    '/bedlink/assets/img/hospital-military.png'
-];
+const PLACEHOLDER_HOSPITAL_IMAGE = '/bedlink/assets/img/hospitals/hospital-placeholder.jpg';
 
 (() => {
     'use strict';
@@ -265,10 +261,16 @@ const DEFAULT_HOSPITAL_IMAGES = [
                 hospitalMap.set(String(h.hospital_id), h);
 
                 const imageEl = card.querySelector('.amb-card__image');
-                const fallbackImg = DEFAULT_HOSPITAL_IMAGES[index % DEFAULT_HOSPITAL_IMAGES.length];
                 if (imageEl) {
-                   imageEl.src = h.image || getHospitalImage(h.name);
+                    // Same picture as the rest of the site: app.js matches the hospital name to its photo.
+                    imageEl.src = h.image || (typeof getHospitalImage === 'function'
+                        ? getHospitalImage(h.name)
+                        : PLACEHOLDER_HOSPITAL_IMAGE);
                     imageEl.alt = h.name || '';
+                    imageEl.onerror = () => {               // a missing file never leaves a broken picture
+                        imageEl.onerror = null;
+                        imageEl.src = PLACEHOLDER_HOSPITAL_IMAGE;
+                    };
                 }
 
                 const updatedMin = h.updated_min ?? h.updated_min_ago ?? 0;

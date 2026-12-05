@@ -183,7 +183,7 @@ require __DIR__ . '/../includes/header.php';
             </span>
             <div>
                 <span class="amb-ho-strip__label"><?= e(t('ho.handover_time')) ?></span>
-                <strong id="ho-handover-time" class="amb-ho-strip__value"><?= e(t('ho.eta_live')) ?></strong>
+                <strong id="ho-handover-time" class="amb-ho-strip__value"><?= e(t('tick.none')) ?></strong>
                 <span id="ho-trip-eta" class="amb-ho-strip__sub"></span>
             </div>
         </div>
@@ -209,7 +209,7 @@ require __DIR__ . '/../includes/header.php';
             </span>
             <div>
                 <span class="amb-ho-strip__label"><?= e(t('ho.coordinator_alert')) ?></span>
-                <strong id="ho-coordinator-alert" class="amb-ho-strip__value"><?= e(t('tick.sent')) ?></strong>
+                <strong id="ho-coordinator-alert" class="amb-ho-strip__value"><?= e(t('tick.none')) ?></strong>
             </div>
         </div>
     </section>
