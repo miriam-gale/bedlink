@@ -5,7 +5,26 @@ require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../includes/state.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-    requireRole(['ward_nurse', 'doctor']);
+    requireRole(['ward_nurse', 'doctor', 'hospital_admin']);
+    if(!isset($_GET['ward_id'])){
+        //Bed board: all my wards + beds in one reply
+        $hid = $_SESSION['hospital_id'];
+        $w = $pdo->prepare("SELECT ward_id, name 
+                            FROM wards WHERE hospital_id = ? AND is_active = 1 ORDER BY name");
+        $w->execute([$hid]);
+        $b = $pdo->prepare("SELECT b.bed_id, b.ward_id, w.name AS ward_name, b.label, b.qr_code, b.status, b.is_surge, b.expected_discharge_at, b.updated_at 
+                            FROM beds b JOIN wards w ON w.ward_id = b.ward_id WHERE w.hospital_id = ? AND w.is_active = 1 AND b.is_active = 1 ORDER BY b.ward_id, b.bed_id");
+        $b->execute([$hid]);
+        $h = $pdo->prepare("SELECT name, is_diverting FROM hospitals WHERE hospital_id = ?");
+        $h->execute([$hid]);
+        $hosp = $h->fetch();
+        respond(200, [
+            'hospital_name' => $hosp['name'],
+            'is_diverting'  => (bool)$hosp['is_diverting'],
+            'wards'         => $w->fetchAll(),
+            'beds'          => $b->fetchAll(),
+        ]);
+    }
     // The ward must belong to MY hospital (golden rule 2). Someone else's ward answers 404.
     $w = $pdo->prepare("SELECT ward_id, name FROM wards WHERE ward_id = ? AND hospital_id = ?");
     $w->execute([(int)($_GET['ward_id'] ?? 0), $_SESSION['hospital_id']]);
