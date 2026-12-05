@@ -267,7 +267,7 @@ const DEFAULT_HOSPITAL_IMAGES = [
                 const imageEl = card.querySelector('.amb-card__image');
                 const fallbackImg = DEFAULT_HOSPITAL_IMAGES[index % DEFAULT_HOSPITAL_IMAGES.length];
                 if (imageEl) {
-                    imageEl.src = h.image || fallbackImg;
+                   imageEl.src = h.image || getHospitalImage(h.name);
                     imageEl.alt = h.name || '';
                 }
 
