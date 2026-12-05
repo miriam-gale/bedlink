@@ -539,6 +539,18 @@ return [
   'shf.submit_request'        => 'Submit Request',
   'shf.request_submitted'     => 'Shift request submitted.',
 
+  'tick.handover_sent'    => 'Handover sent',
+  'trip.bed_assigned'       => 'Bed: {bed}',
+  'trip.hold_expired_short' => 'Hold timer reached 00:00',
+  'trip.hold_expired'       => 'Bed hold time has expired (00:00). Checking latest transfer status.',
+  'trip.alert_diverting'    => 'This hospital is now diverting.',
+  'trip.alert_rejected'     => 'This transfer request was declined by the hospital.',
+  'trip.hold_instead_eta'   => 'Hold {name} (ETA {eta} min)',
+  'trip.hold_instead_name'  => 'Hold {name}',
+  'trip.arrived_ok'         => 'Arrival recorded.',
+  'trip.cancelled_ok'       => 'Trip cancelled.',
+  'trip.hold_switched_ok'   => 'New bed hold requested.',
+
 
   // === P4: Yaw — matching, trips, emergency ===
 

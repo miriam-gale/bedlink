@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/i18n.php';
-requireRole(['ambulance_crew', 'doctor', 'midwife', 'coordinator']);   // same roles as api/trip.php and api/transfer.php
+requireRole(['ambulance_crew', 'doctor', 'midwife', 'coordinator']);
 
 $pageTitle = t('trip.title');
 $bodyClass = 'dark';
@@ -43,6 +43,7 @@ require __DIR__ . '/../includes/header.php';
         </div>
 
         <img
+            id="trip-hospital-img"
             src="/bedlink/assets/img/hospital-korle-bu.png"
             alt=""
             aria-hidden="true"
@@ -62,7 +63,8 @@ require __DIR__ . '/../includes/header.php';
             </span>
             <div>
                 <span class="amb-trip__timer-caption" id="trip-timer-caption"></span>
-                <strong class="amb-trip__countdown" id="trip-countdown"></strong>
+                <strong class="amb-trip__countdown" id="trip-countdown">00:00</strong>
+                <p class="amb-trip__expired-note" id="trip-expired-note" role="status" aria-live="polite" hidden></p>
             </div>
         </div>
 
@@ -105,7 +107,7 @@ require __DIR__ . '/../includes/header.php';
         <ul class="amb-trip__ticks" id="trip-handover-ticks">
             <li class="amb-trip__tick" data-tick="sent">
                 <span class="amb-trip__tick-mark" aria-hidden="true">✓</span>
-                <span class="amb-trip__tick-label"><?= e(t('tick.sent')) ?></span>
+                <span class="amb-trip__tick-label"><?= e(t('tick.handover_sent')) ?></span>
             </li>
             <li class="amb-trip__tick" data-tick="seen">
                 <span class="amb-trip__tick-mark" aria-hidden="true">✓</span>
@@ -130,7 +132,7 @@ require __DIR__ . '/../includes/header.php';
         </button>
     </section>
 
-    <!-- Action Buttons: Desktop & Mobile 3-Row Layout -->
+    <!-- Action Buttons -->
     <section class="amb-trip__actions" aria-label="<?= e(t('trip.actions_label')) ?>">
         <div class="amb-trip__actions-row amb-trip__actions-row--top">
             <a href="#" id="trip-navigate-link" class="amb-trip__btn amb-trip__btn--nav" target="_blank" rel="noopener">
@@ -150,11 +152,6 @@ require __DIR__ . '/../includes/header.php';
         </div>
 
         <div class="amb-trip__actions-row amb-trip__actions-row--cancel">
-            <a href="#" id="trip-handover-link" class="amb-trip__btn amb-trip__btn--call">
-                <span class="amb-trip__btn-icon" aria-hidden="true">✚</span>
-                <span><?= e(t('trip.send_handover')) ?></span>
-            </a>
-
             <button type="button" id="trip-cancel-btn" class="amb-trip__btn amb-trip__btn--cancel">
                 <span class="amb-trip__btn-icon" aria-hidden="true">✕</span>
                 <span id="trip-cancel-label"><?= e(t('trip.cancel')) ?></span>
@@ -163,6 +160,7 @@ require __DIR__ . '/../includes/header.php';
     </section>
 
     <img
+        id="trip-ambulance-img"
         src="/bedlink/assets/img/ambulance-road.png"
         alt=""
         aria-hidden="true"

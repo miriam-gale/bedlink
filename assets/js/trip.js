@@ -1,337 +1,366 @@
-/* BedLink active trip screen: countdown, stage & handover ticks, divert / reject reroute, arrival, cancel, live GPS.
-   Wired to the real APIs: trip.php (read), transfer.php (arrived / cancel), hold.php (reroute), location.php (GPS). */
+/* BedLink Active Ambulance Trip Controller
+   - Polls api/trip.php every 5s and ticks countdown every 1s.
+   - Handles alert text, 00:00 hold expiry, and confirmDialog() before cancelling. */
 
 (() => {
     'use strict';
 
-    const TRIP_API = '/bedlink/api/trip.php';
-    const TRANSFER_API = '/bedlink/api/transfer.php';
-    const HOLD_API = '/bedlink/api/hold.php';
-    const LOCATION_API = '/bedlink/api/location.php';
-    const POLL_INTERVAL_MS = 5000;
-    const GPS_INTERVAL_MS = 15000;          // location.php keeps at most one point per 10 s
-    const LOW_TIME_SECONDS = 5 * 60;
-
+    const POLL_MS = 5000;
     const STAGE_ORDER = ['pending', 'accepted', 'in_transit', 'arrived'];
-    const ENDED_STAGES = ['expired', 'cancelled', 'turned_away'];
-    const TICK_ORDER = ['sent', 'seen', 'ready'];
 
     const state = {
-        tripId: null,
-        hospitalId: null,
-        hospitalName: '',
-        wardType: '',
-        bedCode: '',
-        bloodType: null,
-        bloodUnits: 0,
-        phone: '',
-        lat: null,            // hospital position (for Navigate)
-        lng: null,
-        pos: null,            // this ambulance's last GPS fix
+        transferId: null,
         stage: 'pending',
-        handoverTicks: { sent: false, seen: false, ready: false },
-        expiresAtMs: null,
-        remainingSeconds: 0,
-        diverting: false,
-        divertReason: '',
-        replacementHospital: null,
+        secondsLeft: 0,
+        hospital: null,
+        bedLabel: '',
+        ticks: { sent: false, seen: false, team_ready: false },
+        alert: null,
         busy: false
     };
 
-    const params = new URLSearchParams(window.location.search);
-    state.tripId = Number(params.get('transfer_id') || params.get('trip_id')) || null;
-
-    let countdownTimer = null;
     let pollTimer = null;
-    let gpsTimer = null;
+    let tickTimer = null;
+    let expiredSyncTriggered = false;
 
-    function setText(id, text) {
-        const el = document.getElementById(id);
-        if (el && text !== undefined && text !== null) {
-            el.textContent = String(text);
-        }
+    function getTransferId() {
+        const params = new URLSearchParams(window.location.search);
+        const fromQuery = Number(params.get('transfer_id') || 0);
+        if (fromQuery > 0) return fromQuery;
+
+        const root = document.getElementById('trip-page');
+        const fromData = Number(root?.dataset.transferId || 0);
+        return fromData > 0 ? fromData : null;
     }
 
-    function say(message, type) {
-        if (typeof toast === 'function') toast(message, type);
+    function getEndpoints() {
+        const root = document.getElementById('trip-page');
+        return {
+            tripApi: root?.dataset.tripApi || '/bedlink/api/trip.php',
+            transferApi: root?.dataset.transferApi || '/bedlink/api/transfer.php',
+            holdApi: root?.dataset.holdApi || '/bedlink/api/hold.php'
+        };
+    }
+
+    function getCsrfToken() {
+        const meta = document.querySelector('meta[name="csrf-token"]');
+        if (meta && meta.content) return meta.content;
+        const input = document.querySelector('input[name="csrf_token"], input[name="_csrf"]');
+        return input ? input.value : '';
+    }
+
+    function notify(msg) {
+        if (typeof toast === 'function') toast(msg);
+    }
+
+    async function askConfirm(message) {
+        if (typeof confirmDialog === 'function') {
+            return Boolean(await confirmDialog(message));
+        }
+        return window.confirm(message);
     }
 
     function formatCountdown(totalSec) {
-        const safe = Math.max(0, Math.floor(totalSec));
+        const safe = Math.max(0, Math.floor(Number(totalSec) || 0));
         const mins = Math.floor(safe / 60);
         const secs = safe % 60;
-        return (mins < 10 ? '0' + mins : String(mins)) + ':' + (secs < 10 ? '0' + secs : String(secs));
+        return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
     }
 
-    function updateCountdownDisplay() {
-        setText('trip-countdown', formatCountdown(state.remainingSeconds));
-        setText('trip-timer-caption', t('trip.held_for'));
+    function setHospitalImage(hospital) {
+        const img = document.getElementById('trip-hospital-img');
+        if (!img || !hospital) return;
+        const mapById = {
+            1: '/bedlink/assets/img/hospital-korle-bu.png',
+            2: '/bedlink/assets/img/hospital-ridge.png',
+            3: '/bedlink/assets/img/hospital-military.png'
+        };
+        img.src = hospital.image || mapById[Number(hospital.hospital_id)] || '/bedlink/assets/img/hospital-korle-bu.png';
+    }
 
+    function renderCountdown() {
+        const countdownEl = document.getElementById('trip-countdown');
+        const captionEl = document.getElementById('trip-timer-caption');
         const timerBox = document.getElementById('trip-timer-box');
-        if (!timerBox) return;
-        const isLow = state.remainingSeconds > 0 && state.remainingSeconds < LOW_TIME_SECONDS;
-        timerBox.classList.toggle('is-urgent', isLow || state.remainingSeconds <= 0);
+        const expiredNote = document.getElementById('trip-expired-note');
+
+        const isExpired = state.secondsLeft <= 0;
+        if (countdownEl) {
+            countdownEl.textContent = formatCountdown(state.secondsLeft);
+        }
+        if (captionEl) {
+            captionEl.textContent = isExpired ? t('trip.hold_expired_short') : t('trip.hold_timer_label');
+        }
+        if (timerBox) {
+            timerBox.classList.toggle('is-urgent', isExpired || state.secondsLeft <= 120);
+        }
+        if (expiredNote) {
+            expiredNote.hidden = !isExpired;
+            expiredNote.textContent = isExpired ? t('trip.hold_expired') : '';
+        }
     }
 
     function renderStages() {
-        const activeIndex = STAGE_ORDER.indexOf(state.stage);
-        document.querySelectorAll('#trip-stages .amb-trip__stage').forEach((li, idx) => {
-            li.classList.remove('is-done', 'is-current', 'is-upcoming');
-            if (activeIndex === -1) li.classList.add('is-upcoming');
-            else if (idx < activeIndex) li.classList.add('is-done');
-            else if (idx === activeIndex) li.classList.add('is-current');
-            else li.classList.add('is-upcoming');
+        const items = document.querySelectorAll('#trip-stages .amb-trip__stage');
+        const currentIdx = STAGE_ORDER.indexOf(state.stage);
+
+        items.forEach((li) => {
+            const stg = li.dataset.stage;
+            const idx = STAGE_ORDER.indexOf(stg);
+            const isDone = currentIdx > idx || (state.stage === 'arrived' && idx === currentIdx);
+            const isCurrent = currentIdx === idx && state.stage !== 'arrived';
+
+            li.classList.toggle('is-done', isDone);
+            li.classList.toggle('is-current', isCurrent);
         });
     }
 
-    function renderHandoverTicks() {
+    function renderTicks() {
+        const mapping = {
+            sent: Boolean(state.ticks?.sent),
+            seen: Boolean(state.ticks?.seen),
+            ready: Boolean(state.ticks?.team_ready)
+        };
+
         document.querySelectorAll('#trip-handover-ticks .amb-trip__tick').forEach((li) => {
-            const active = Boolean(state.handoverTicks[li.dataset.tick]);
-            li.classList.toggle('is-done', active);
-            li.classList.toggle('is-pending', !active);
+            const key = li.dataset.tick;
+            const done = Boolean(mapping[key]);
+            li.classList.toggle('is-done', done);
             const mark = li.querySelector('.amb-trip__tick-mark');
-            if (mark) mark.textContent = active ? '✓' : '';
+            if (mark) mark.textContent = done ? '✓' : '';
         });
     }
 
-    function renderAlertBanner() {
-        const box = document.getElementById('trip-alert-box');
-        const textEl = document.getElementById('trip-alert-text');
+    function renderAlert() {
+        const alertBox = document.getElementById('trip-alert-box');
+        const alertText = document.getElementById('trip-alert-text');
         const holdBtn = document.getElementById('trip-hold-instead-btn');
         const holdLabel = document.getElementById('trip-hold-instead-label');
-        if (!box || !textEl) return;
 
-        if (state.diverting || state.divertReason) {
-            box.hidden = false;
-            box.classList.toggle('is-diverting', state.diverting);
-            textEl.textContent = state.diverting
-                ? t('trip.diverting')
-                : t('trip.rejected', { reason: state.divertReason });
+        if (!alertBox || !alertText) return;
 
-            const alt = state.replacementHospital;
-            if (holdBtn && holdLabel && alt && alt.name) {
-                holdLabel.textContent = t('trip.hold_instead', { name: alt.name, min: alt.eta_min ?? '' });
+        if (!state.alert) {
+            alertBox.hidden = true;
+            alertText.textContent = '';
+            if (holdBtn) holdBtn.hidden = true;
+            return;
+        }
+
+        alertBox.hidden = false;
+        const customMsg = typeof state.alert.message === 'string' ? state.alert.message.trim() : '';
+        if (customMsg) {
+            alertText.textContent = customMsg;
+        } else if (state.alert.type === 'rejected') {
+            alertText.textContent = t('trip.alert_rejected');
+        } else {
+            alertText.textContent = t('trip.alert_diverting');
+        }
+
+        const nextBest = state.alert.next_best;
+        if (holdBtn && holdLabel) {
+            if (nextBest && nextBest.name) {
                 holdBtn.hidden = false;
-            } else if (holdBtn) {
+                holdBtn.dataset.hospitalId = String(nextBest.hospital_id || '');
+                holdLabel.textContent = nextBest.eta_min !== undefined
+                    ? t('trip.hold_instead_eta', { name: nextBest.name, eta: nextBest.eta_min })
+                    : t('trip.hold_instead_name', { name: nextBest.name });
+            } else {
                 holdBtn.hidden = true;
+            }
+        }
+    }
+
+    function renderAll() {
+        const hospName = document.getElementById('trip-hospital-name');
+        const bedLabel = document.getElementById('trip-bed-label');
+        const navLink = document.getElementById('trip-navigate-link');
+        const callLink = document.getElementById('trip-call-link');
+        const arrivedBtn = document.getElementById('trip-arrived-btn');
+        const cancelBtn = document.getElementById('trip-cancel-btn');
+
+        if (hospName) hospName.textContent = state.hospital?.name || '';
+        if (bedLabel) {
+            bedLabel.textContent = state.bedLabel
+                ? t('trip.bed_assigned', { bed: state.bedLabel })
+                : '';
+        }
+
+        setHospitalImage(state.hospital);
+
+        if (navLink && state.hospital?.lat && state.hospital?.lng) {
+            navLink.href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${state.hospital.lat},${state.hospital.lng}`)}`;
+        }
+        if (callLink && state.hospital?.phone) {
+            callLink.href = `tel:${state.hospital.phone.replace(/[^+\d]/g, '')}`;
+        }
+
+        const terminal = ['arrived', 'cancelled', 'rejected', 'expired'].includes(state.stage);
+        if (arrivedBtn) arrivedBtn.disabled = state.busy || terminal || state.stage === 'arrived';
+        if (cancelBtn) cancelBtn.disabled = state.busy || terminal;
+
+        renderCountdown();
+        renderStages();
+        renderTicks();
+        renderAlert();
+    }
+
+    function applyTripPayload(raw) {
+        if (!raw || typeof raw !== 'object') return;
+        const d = raw.data && typeof raw.data === 'object' ? raw.data : raw;
+
+        const prevSeconds = state.secondsLeft;
+        state.transferId = d.transfer_id ?? state.transferId;
+        state.stage = d.stage || state.stage;
+        state.secondsLeft = Math.max(0, Number(d.seconds_left ?? state.secondsLeft ?? 0));
+        state.hospital = d.hospital || state.hospital;
+        state.bedLabel = d.bed_label ?? state.bedLabel;
+        state.ticks = d.ticks || state.ticks;
+        state.alert = d.alert || null;
+
+        if (state.secondsLeft > 0) {
+            expiredSyncTriggered = false;
+        } else if (prevSeconds > 0 && state.secondsLeft === 0) {
+            expiredSyncTriggered = true;
+        }
+
+        renderAll();
+    }
+
+    async function fetchTrip() {
+        if (!state.transferId) return;
+        const { tripApi } = getEndpoints();
+        const url = `${tripApi}?transfer_id=${encodeURIComponent(state.transferId)}`;
+
+        if (typeof api === 'function') {
+            const res = await api(url);
+            if (res && (res.ok || res.transfer_id)) {
+                applyTripPayload(res);
             }
             return;
         }
 
-        box.hidden = true;
-        if (holdBtn) holdBtn.hidden = true;
+        const r = await fetch(url, { credentials: 'same-origin' });
+        if (!r.ok) return;
+        const json = await r.json();
+        applyTripPayload(json);
     }
 
-    function updateLinksAndButtons() {
-        const navLink = document.getElementById('trip-navigate-link');
-        if (navLink) {
-            const dest = (state.lat !== null && state.lng !== null) ? `${state.lat},${state.lng}` : state.hospitalName;
-            navLink.href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(dest);
-        }
-        const handoverLink = document.getElementById('trip-handover-link');
-        if (handoverLink) handoverLink.href = '/bedlink/ambulance/handover.php?transfer_id=' + encodeURIComponent(state.tripId);
-        const callLink = document.getElementById('trip-call-link');
-        if (callLink) callLink.href = state.phone ? `tel:${state.phone}` : 'tel:112';
-    }
+    async function postAction(url, bodyObj) {
+        const csrf = getCsrfToken();
+        const payload = { ...bodyObj };
+        if (csrf) payload.csrf_token = csrf;
 
-    /* ---------- read the trip (api/trip.php) ---------- */
-    function applyTripData(d) {
-        state.tripId = d.transfer_id;
-        state.hospitalId = d.hospital.hospital_id;
-        state.hospitalName = d.hospital.name;
-        state.phone = d.hospital.phone || '';
-        state.lat = d.hospital.lat;
-        state.lng = d.hospital.lng;
-        state.bedCode = d.bed_label;
-        state.wardType = d.ward_type;
-        state.bloodType = d.blood_type || null;
-        state.bloodUnits = d.blood_units || 0;
-
-        if (STAGE_ORDER.includes(d.stage)) state.stage = d.stage;
-
-        // api/trip.php says { sent, seen, team_ready }; the page's ticks are sent / seen / ready
-        state.handoverTicks = { sent: !!d.ticks.sent, seen: !!d.ticks.seen, ready: !!d.ticks.team_ready };
-
-        state.remainingSeconds = Math.max(0, d.seconds_left || 0);
-        state.expiresAtMs = Date.now() + state.remainingSeconds * 1000;
-
-        // alert = null, or { type: 'rejected' | 'diverting', message, next_best }
-        const alert = d.alert || null;
-        state.diverting = !!alert && alert.type === 'diverting';
-        state.divertReason = alert && alert.type === 'rejected' ? (alert.message || t('trip.no_reason')) : '';
-        state.replacementHospital = alert ? alert.next_best : null;
-
-        setText('trip-hospital-name', state.hospitalName);
-        setText('trip-bed-label', t('trip.bed_code', { code: state.bedCode }));
-
-        renderStages();
-        renderHandoverTicks();
-        renderAlertBanner();
-        updateCountdownDisplay();
-        updateLinksAndButtons();
-    }
-
-    async function loadTrip() {
-        if (!state.tripId) { window.location.replace('/bedlink/ambulance/index.php'); return; }
-
-        const res = await api(`${TRIP_API}?transfer_id=${encodeURIComponent(state.tripId)}`);
-        if (!res.ok) {
-            // not this crew's trip, or it no longer exists
-            if (res.status === 404) window.location.replace('/bedlink/ambulance/index.php');
-            return;                                     // network blip: keep what is on screen
+        if (typeof api === 'function') {
+            return api(url, {
+                method: 'POST',
+                body: JSON.stringify(payload)
+            });
         }
 
-        const d = res.data;
-        if (ENDED_STAGES.includes(d.stage)) {           // hold ran out or the trip was closed elsewhere
-            say(t('trip.ended'), 'error');
-            window.setTimeout(() => window.location.replace('/bedlink/ambulance/index.php'), 1500);
-            return;
-        }
-        applyTripData(d);
-    }
-
-    function setMutatingButtonsDisabled(disabled) {
-        state.busy = disabled;
-        ['trip-arrived-btn', 'trip-cancel-btn', 'trip-hold-instead-btn'].forEach((id) => {
-            const btn = document.getElementById(id);
-            if (btn) btn.disabled = disabled;
+        const r = await fetch(url, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
         });
-    }
-
-    function failMessage(res) {
-        return (res && res.error) || t('err.server');
-    }
-
-    /* ---------- actions (api/transfer.php, api/hold.php) ---------- */
-    function moveTrip(action, reason) {
-        return api(TRANSFER_API, { method: 'POST', body: { transfer_id: state.tripId, action, reason } });
+        return r.json().catch(() => ({ ok: r.ok }));
     }
 
     async function handleArrived() {
-        if (state.busy) return;
-        setMutatingButtonsDisabled(true);
+        if (state.busy || !state.transferId) return;
+        const { transferApi } = getEndpoints();
+        state.busy = true;
+        renderAll();
 
-        // The state machine has no pending -> arrived: a crew that taps Arrived early goes in_transit first.
-        if (state.stage === 'pending') {
-            const first = await moveTrip('in_transit');
-            if (!first.ok && first.code !== 'ILLEGAL_STAGE') {
-                say(failMessage(first), 'error');
-                setMutatingButtonsDisabled(false);
+        try {
+            const res = await postAction(transferApi, {
+                transfer_id: Number(state.transferId),
+                stage: 'arrived'
+            });
+            if (res && res.ok !== false) {
+                state.stage = 'arrived';
+                notify(t('trip.arrived_ok'));
+            }
+        } finally {
+            state.busy = false;
+            renderAll();
+        }
+    }
+
+    async function handleCancel() {
+        if (state.busy || !state.transferId) return;
+
+        const confirmed = await askConfirm(t('trip.confirm_cancel'));
+        if (!confirmed) return;
+
+        const { transferApi } = getEndpoints();
+        state.busy = true;
+        renderAll();
+
+        try {
+            const res = await postAction(transferApi, {
+                transfer_id: Number(state.transferId),
+                stage: 'cancelled'
+            });
+            if (res && res.ok !== false) {
+                state.stage = 'cancelled';
+                notify(t('trip.cancelled_ok'));
+            }
+        } finally {
+            state.busy = false;
+            renderAll();
+        }
+    }
+
+    async function handleHoldInstead(hospitalId) {
+        if (state.busy || !hospitalId) return;
+        const { holdApi } = getEndpoints();
+        state.busy = true;
+        renderAll();
+
+        try {
+            const res = await postAction(holdApi, {
+                hospital_id: Number(hospitalId),
+                from_transfer_id: Number(state.transferId || 0)
+            });
+            if (res && res.ok && res.data?.transfer_id) {
+                window.location.href = `/bedlink/ambulance/trip.php?transfer_id=${encodeURIComponent(res.data.transfer_id)}`;
                 return;
             }
+            notify(t('trip.hold_switched_ok'));
+        } finally {
+            state.busy = false;
+            renderAll();
         }
-
-        const res = await moveTrip('arrived');
-        if (res.ok) {
-            state.stage = 'arrived';
-            state.remainingSeconds = 0;
-            renderStages();
-            updateCountdownDisplay();
-            say(t('trip.arrived'));
-            window.location.assign('/bedlink/ambulance/handover.php?transfer_id=' + encodeURIComponent(state.tripId));
-            return;
-        }
-        say(failMessage(res), 'error');
-        setMutatingButtonsDisabled(false);
-    }
-
-    async function handleCancelTrip() {
-        if (state.busy) return;
-        const ok = typeof confirmDialog === 'function'
-            ? await confirmDialog(t('trip.confirm_cancel'))
-            : window.confirm(t('trip.confirm_cancel'));
-        if (!ok) return;
-
-        setMutatingButtonsDisabled(true);
-        const res = await moveTrip('cancel', t('trip.cancel_reason'));   // transfer.php wants a reason; it frees the bed
-
-        if (res.ok) {
-            say(t('trip.cancel'));
-            window.location.assign('/bedlink/ambulance/index.php');
-            return;
-        }
-        say(failMessage(res), 'error');
-        setMutatingButtonsDisabled(false);
-    }
-
-    // Divert or reject: hold a bed at the next best hospital. hold.php frees the old bed itself (replaces_transfer_id).
-    async function handleHoldInstead() {
-        const alt = state.replacementHospital;
-        if (state.busy || !alt) return;
-        setMutatingButtonsDisabled(true);
-
-        const from = state.pos || { lat: alt.lat, lng: alt.lng };
-        const res = await api(HOLD_API, {
-            method: 'POST',
-            body: {
-                hospital_id: alt.hospital_id,
-                ward_type: alt.ward_type || state.wardType,
-                blood_type: state.bloodUnits > 0 ? state.bloodType : null,
-                blood_units: state.bloodUnits,
-                lat: from.lat,
-                lng: from.lng,
-                replaces_transfer_id: state.tripId
-            }
-        });
-
-        if (res.ok && res.data && res.data.transfer_id) {
-            window.location.assign('/bedlink/ambulance/trip.php?transfer_id=' + encodeURIComponent(res.data.transfer_id));
-            return;
-        }
-        say(failMessage(res), 'error');
-        setMutatingButtonsDisabled(false);
-    }
-
-    /* ---------- live GPS (api/location.php) ---------- */
-    function startGps() {
-        if (!('geolocation' in navigator)) return;
-        navigator.geolocation.watchPosition(
-            (p) => { state.pos = { lat: p.coords.latitude, lng: p.coords.longitude, accuracy: p.coords.accuracy }; },
-            () => { /* no GPS: the trip still works, the hold just does not auto-extend */ },
-            { enableHighAccuracy: true, maximumAge: 10000, timeout: 15000 }
-        );
-
-        const send = () => {
-            if (!state.pos || document.hidden || state.stage === 'arrived') return;
-            // Only crews may post positions: for other roles this answers 403 and is ignored.
-            api(LOCATION_API, {
-                method: 'POST',
-                body: { lat: state.pos.lat, lng: state.pos.lng, accuracy: Math.round(state.pos.accuracy || 0) }
-            }).then((res) => {
-                if (res.ok && res.data && res.data.hold_until) loadTrip();   // moving closer extended the hold
-            });
-        };
-        gpsTimer = window.setInterval(send, GPS_INTERVAL_MS);
-    }
-
-    /* ---------- loops ---------- */
-    function startCountdownLoop() {
-        if (countdownTimer) window.clearInterval(countdownTimer);
-        countdownTimer = window.setInterval(() => {
-            if (state.stage === 'arrived') return;
-            if (state.expiresAtMs) {
-                state.remainingSeconds = Math.max(0, Math.floor((state.expiresAtMs - Date.now()) / 1000));
-            }
-            updateCountdownDisplay();
-        }, 1000);
-    }
-
-    function startPollingLoop() {
-        if (pollTimer) window.clearInterval(pollTimer);
-        pollTimer = window.setInterval(() => {
-            if (document.hidden || state.busy) return;
-            loadTrip();
-        }, POLL_INTERVAL_MS);
     }
 
     document.addEventListener('DOMContentLoaded', async () => {
-        document.getElementById('trip-arrived-btn')?.addEventListener('click', handleArrived);
-        document.getElementById('trip-cancel-btn')?.addEventListener('click', handleCancelTrip);
-        document.getElementById('trip-hold-instead-btn')?.addEventListener('click', handleHoldInstead);
+        state.transferId = getTransferId();
 
-        await loadTrip();
-        startCountdownLoop();
-        startPollingLoop();
-        startGps();
+        document.getElementById('trip-arrived-btn')?.addEventListener('click', handleArrived);
+        document.getElementById('trip-cancel-btn')?.addEventListener('click', handleCancel);
+        document.getElementById('trip-hold-instead-btn')?.addEventListener('click', (e) => {
+            const hid = e.currentTarget.dataset.hospitalId;
+            handleHoldInstead(hid);
+        });
+
+        await fetchTrip();
+
+        tickTimer = window.setInterval(() => {
+            if (state.secondsLeft > 0) {
+                state.secondsLeft -= 1;
+                renderCountdown();
+                if (state.secondsLeft === 0 && !expiredSyncTriggered) {
+                    expiredSyncTriggered = true;
+                    fetchTrip().catch(() => {});
+                }
+            }
+        }, 1000);
+
+        pollTimer = window.setInterval(() => {
+            if (!document.hidden && !state.busy) {
+                fetchTrip().catch(() => {});
+            }
+        }, POLL_MS);
     });
 })();

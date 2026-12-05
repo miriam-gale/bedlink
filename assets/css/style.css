@@ -8506,3 +8506,26 @@ body.dark .bb-pill,[data-theme="dark"] .bb-pill{background:rgba(255,255,255,.14)
         flex-direction: column;
     }
 }
+
+/* ===== Active Trip contrast & alert/timer polish (append to bottom of style.css) ===== */
+.amb-trip .amb-trip__alert[hidden],
+.amb-trip .amb-trip__expired-note[hidden],
+.amb-trip .amb-trip__hold-instead[hidden] {
+    display: none;
+}
+
+.amb-trip .amb-trip__stage-text {
+    color: #cbd5e1;
+}
+
+.amb-trip .amb-trip__stage.is-current .amb-trip__stage-text,
+.amb-trip .amb-trip__stage.is-done .amb-trip__stage-text {
+    color: #f8fafc;
+}
+
+.amb-trip .amb-trip__expired-note {
+    margin: 6px 0 0;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fca5a5;
+}
