@@ -188,12 +188,13 @@
         }
     }
 
-    async function sendChange(payload) {
-        if (!canEdit || typeof api !== 'function' || state.busyType || state.submitting) return;
+        async function sendChange(payload) {
+        if (!canEdit || typeof api !== 'function' || state.busyType) return;
         state.busyType = payload.blood_type;
         renderBoard();
 
         try {
+   
             const res = await api(apiUrl, {
                 method: 'POST',
                 body: payload
