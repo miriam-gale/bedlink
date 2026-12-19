@@ -25,6 +25,7 @@ return [
   'nav.bedboard'        => 'Bed board',
   'nav.incoming'        => 'Incoming',
   'nav.theme'           => 'Switch light or dark mode',
+  'nav.bloodbank'       => 'Blood bank',
 
   'conf.live'           => 'Live',
   'conf.recent'         => 'Recent',
