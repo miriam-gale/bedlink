@@ -641,5 +641,28 @@ $words = [
   'inc.btn_reject'             => 'Gbe',   // EN: Reject
   'inc.reject_reason_label'    => 'Susu si tae nègbee',   // EN: Reason for rejecting
   'inc.reject_reason_required' => 'Taflatse, na susu gbã hafi nàgbe.',   // EN: Please give a reason before rejecting.
+
+    // --- Blood bank page (BLD-01), added Dec 2026 ---
+  'blood.title'            => 'Ʋu si li le Ʋudzraɖoƒe',   // EN: Blood Bank Stock  (DRAFT: speaker to check)
+  'blood.eyebrow'          => 'Kɔdzi ƒe ʋu si li',   // EN: Facility Blood Stock  (DRAFT: speaker to check)
+  'blood.hospital_id'      => 'Kɔdzi ƒe ID',   // EN: Hospital ID  (DRAFT: speaker to check)
+  'blood.hospital_id_ph'   => 'abe 1 ene',   // EN: e.g. 1  (DRAFT: speaker to check)
+  'blood.refresh'          => 'Gbugbɔ yeye',   // EN: Refresh  (DRAFT: speaker to check)
+  'blood.updated_at'       => 'Wowɔ asitɔtrɔ {time}',   // EN: Updated {time}  (DRAFT: speaker to check)
+  'blood.summary_label'    => 'Ʋu si li ƒe kpukpui',   // EN: Blood stock summary  (DRAFT: speaker to check)
+  'blood.total_units'      => 'Akpawo katã',   // EN: Total Units  (DRAFT: speaker to check)
+  'blood.alert_groups'     => 'Mesɔ gbɔ kura o / Mesɔ gbɔ o / Meli o',   // EN: Very low / Low / None  (DRAFT: speaker to check)
+  'blood.o_units'          => 'O- kple O+ ƒe akpawo',   // EN: O- & O+ Units  (DRAFT: speaker to check)
+  'blood.unit_label.one'   => 'akpa',   // EN: unit  (DRAFT: speaker to check)
+  'blood.unit_label.other' => 'akpawo',   // EN: units  (DRAFT: speaker to check)
+  'blood.status_only'      => 'Nɔnɔme ɖeɖeko',   // EN: Status only  (DRAFT: speaker to check)
+  'blood.decrease'         => 'Ðe {type} dzi kpɔtɔ ɖeka',   // EN: Decrease {type} by 1  (DRAFT: speaker to check)
+  'blood.increase'         => 'Dzi {type} ɖe edzi ɖeka',   // EN: Increase {type} by 1  (DRAFT: speaker to check)
+  'blood.set_title'        => 'Ðo ʋu ƒe xexlẽme ŋutɔŋutɔ',   // EN: Set Exact Stock Count  (DRAFT: speaker to check)
+  'blood.type'             => 'Ʋu ƒe ƒomevi',   // EN: Blood Type  (DRAFT: speaker to check)
+  'blood.units_range'      => 'Akpawo (0–999)',   // EN: Units (0–999)  (DRAFT: speaker to check)
+  'blood.update'           => 'Trɔ xexlẽmea',   // EN: Update Count  (DRAFT: speaker to check)
+  'blood.update_failed'    => 'Mete ŋu trɔ ʋu ƒe xexlẽme o.',   // EN: Failed to update blood stock  (DRAFT: speaker to check)
+  'blood.units_invalid'    => 'Ele be akpawo nanye xexlẽdzesi blibo si le 0 kple 999 dome.',   // EN: Units must be a whole number between 0 and 999  (DRAFT: speaker to check)
 ];
 return array_filter($words, fn($w) => $w !== '');   // skip the ones not translated yet

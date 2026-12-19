@@ -636,4 +636,29 @@ return [
   'inc.reject_reason_label'    => 'Nteaseɛ a worepow',
   'inc.reject_reason_required' => 'Yɛsrɛ wo, ma ntease ansa na woapow.',
 
+
+    // --- Blood bank page (BLD-01), added Dec 2026 ---
+  // DRAFT: every line below must be checked by a native Twi speaker.
+  'blood.title'            => 'Mogya a ɛwɔ Mogya Bank mu',   // EN: Blood Bank Stock
+  'blood.eyebrow'          => 'Ayaresabea mogya a ɛwɔ hɔ',   // EN: Facility Blood Stock
+  'blood.hospital_id'      => 'Ayaresabea ID',   // EN: Hospital ID
+  'blood.hospital_id_ph'   => 'te sɛ 1',   // EN: e.g. 1
+  'blood.refresh'          => 'Nyɛ foforo',   // EN: Refresh
+  'blood.updated_at'       => 'Wɔayɛ no foforo {time}',   // EN: Updated {time}
+  'blood.summary_label'    => 'Mogya a ɛwɔ hɔ ho nsɛm tiawa',   // EN: Blood stock summary
+  'blood.total_units'      => 'Units nyinaa',   // EN: Total Units
+  'blood.alert_groups'     => 'Ɛsua koraa / Ɛsua / Ɛnni hɔ',   // EN: Very low / Low / None
+  'blood.o_units'          => 'O- ne O+ units',   // EN: O- & O+ Units
+  'blood.unit_label.one'   => 'unit',   // EN: unit
+  'blood.unit_label.other' => 'units',   // EN: units
+  'blood.status_only'      => 'Tebea nko ara',   // EN: Status only
+  'blood.decrease'         => 'Twe {type} so baako',   // EN: Decrease {type} by 1
+  'blood.increase'         => 'Ma {type} nkɔ soro baako',   // EN: Increase {type} by 1
+  'blood.set_title'        => 'Hyɛ mogya dodow pɔtee',   // EN: Set Exact Stock Count
+  'blood.type'             => 'Mogya su',   // EN: Blood Type
+  'blood.units_range'      => 'Units (0–999)',   // EN: Units (0–999)
+  'blood.update'           => 'Sesa dodow no',   // EN: Update Count
+  'blood.update_failed'    => 'Yɛantumi ansesa mogya dodow no.',   // EN: Failed to update blood stock
+  'blood.units_invalid'    => 'Ɛsɛ sɛ units no yɛ nɔma a ɛwɔ 0 ne 999 ntam.',   // EN: Units must be a whole number between 0 and 999
+
 ];
