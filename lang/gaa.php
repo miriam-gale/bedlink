@@ -656,6 +656,31 @@ $words = [
   'inc.btn_reject'             => 'Kpa nɔ',   // EN: Reject
   'inc.reject_reason_label'    => 'Yiŋtoo ni kɛkpaa nɔ',   // EN: Reason for rejecting
   'inc.reject_reason_required' => 'Ofainɛ, tsɔɔ yiŋtoo klɛŋklɛŋ ni okpa nɔ.',   // EN: Please give a reason before rejecting.
+
+    // --- Blood bank page (BLD-01), added Dec 2026 ---
+  'blood.title'            => 'La ni yɔɔ La shikatoohe',   // EN: Blood Bank Stock  (DRAFT: speaker to check)
+  'blood.eyebrow'          => 'Tsamɔhe la ni yɔɔ',   // EN: Facility Blood Stock  (DRAFT: speaker to check)
+  'blood.hospital_id'      => 'Tsamɔhe ID',   // EN: Hospital ID  (DRAFT: speaker to check)
+  'blood.hospital_id_ph'   => 'tamɔ 1',   // EN: e.g. 1  (DRAFT: speaker to check)
+  'blood.refresh'          => 'Hã ehee',   // EN: Refresh  (DRAFT: speaker to check)
+  'blood.updated_at'       => 'Atsake {time}',   // EN: Updated {time}  (DRAFT: speaker to check)
+  'blood.summary_label'    => 'La ni yɔɔ shihilɛ kuku',   // EN: Blood stock summary  (DRAFT: speaker to check)
+  'blood.total_units'      => 'Yuniti fɛɛ',   // EN: Total Units  (DRAFT: speaker to check)
+  'blood.alert_groups'     => 'Efa waa / Efa / Eyɔɔɔ',   // EN: Very low / Low / None  (DRAFT: speaker to check)
+  'blood.o_units'          => 'O- kɛ O+ yuniti',   // EN: O- & O+ Units  (DRAFT: speaker to check)
+  'blood.unit_label.one'   => 'yuniti',   // EN: unit  (DRAFT: speaker to check)
+  'blood.unit_label.other' => 'yuniti',   // EN: units  (DRAFT: speaker to check)
+  'blood.status_only'      => 'Shihilɛ pɛ',   // EN: Status only  (DRAFT: speaker to check)
+  'blood.decrease'         => 'Hã {type} efa yuniti 1',   // EN: Decrease {type} by 1  (DRAFT: speaker to check)
+  'blood.increase'         => 'Hã {type} eyɛ pii yuniti 1',   // EN: Increase {type} by 1  (DRAFT: speaker to check)
+  'blood.set_title'        => 'Ŋmaa la yuniti diɛŋtsɛ ni yɔɔ',   // EN: Set Exact Stock Count  (DRAFT: speaker to check)
+  'blood.type'             => 'La gbɛ',   // EN: Blood Type  (DRAFT: speaker to check)
+  'blood.units_range'      => 'Yuniti (0–999)',   // EN: Units (0–999)  (DRAFT: speaker to check)
+  'blood.update'           => 'Tsakemɔ yuniti',   // EN: Update Count  (DRAFT: speaker to check)
+  'blood.update_failed'    => 'Anyɛɛɛ la yuniti lɛ tsake.',   // EN: Failed to update blood stock  (DRAFT: speaker to check)
+  'blood.units_invalid'    => 'Esa akɛ yuniti lɛ yɛ 0 kɛyashi 999.',   // EN: Units must be a whole number between 0 and 999  (DRAFT: speaker to check)
+
+   
 ];
 
 return array_filter($words, fn($w) => $w !== '');   // skip the ones not translated yet
