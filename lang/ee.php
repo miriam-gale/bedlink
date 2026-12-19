@@ -26,6 +26,7 @@ $words = [
   'nav.bedboard' => 'Abati ƒe ʋuƒo',
   'nav.incoming' => 'Ele vavam',
   'nav.theme' => 'Trɔ kekeli alo viviti ƒe nɔnɔme',
+    'nav.bloodbank' => 'Ʋudzraɖoƒe',   // EN: Blood bank
 
   'conf.live' => 'Agbe',
   'conf.recent' => 'Nyitsɔ laa',

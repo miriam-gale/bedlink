@@ -27,6 +27,8 @@ $words = [
   'nav.bedboard'          => 'Saatso nɔ tsɔne',   // EN: Bed board
   'nav.incoming'          => 'Nɔ ni baa',   // EN: Incoming
   'nav.theme'             => 'Tsakemɔ kane loo duŋ gbɛ',   // EN: Switch light or dark mode
+ 
+  'nav.bloodbank'         => 'La shikatoohe',   // EN: Blood bank
 
   // --- How fresh the information is ---
   'conf.live'             => 'Wala',   // EN: Live
