@@ -322,4 +322,108 @@ body.page-bloodbank .bb-note {
 
 body.page-bloodbank .bb-note--inline {
     margin-top: 0;
+
+/* ---------- Phones (640px and narrower) ---------- */
+@media (max-width: 640px) {
+    body.page-bloodbank .bb-page {
+        margin: 1rem auto;
+        padding: 0 1rem 2rem;               /* 16px side gutter */
+    }
+
+    body.page-bloodbank .bb-head {
+        align-items: flex-start;
+        margin-bottom: 1rem;
+    }
+
+    body.page-bloodbank .bb-title {
+        font-size: 1.5rem;
+    }
+
+    body.page-bloodbank .bb-btn {
+        min-height: 44px;                   /* big enough to tap */
+    }
+
+    /* 3 small summary boxes in one row instead of 3 tall ones */
+    body.page-bloodbank .bb-summary {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+    }
+
+    body.page-bloodbank .bb-stat {
+        padding: 0.7rem 0.75rem;
+    }
+
+    body.page-bloodbank .bb-stat__value {
+        font-size: 1.35rem;
+    }
+
+    body.page-bloodbank .bb-stat__label {
+        font-size: 0.72rem;
+        line-height: 1.3;
+    }
+
+    /* 2 blood type cards per row instead of 1 */
+    body.page-bloodbank .bb-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.6rem;
+        margin-bottom: 1.25rem;
+    }
+
+    body.page-bloodbank .bb-card {
+        padding: 0.85rem;
+        gap: 0.55rem;
+    }
+
+    body.page-bloodbank .bb-card__top {
+        flex-wrap: wrap;                    /* long Ewe/Ga badges move under the type */
+    }
+
+    body.page-bloodbank .bb-group {
+        font-size: 1.2rem;
+    }
+
+    body.page-bloodbank .bb-units {
+        font-size: 1.35rem;
+    }
+
+    body.page-bloodbank .bb-badge {
+        font-size: 0.65rem;
+        padding: 0.15rem 0.45rem;
+        border-radius: 6px;                 /* still looks neat if a long word wraps */
+    }
+
+    /* + and - fill the card and are easy to tap */
+    body.page-bloodbank .bb-step-btn {
+        flex: 1;
+        height: 44px;
+        font-size: 1.1rem;
+    }
+
+    /* the form stacks, everything full width */
+    body.page-bloodbank .bb-set-panel {
+        padding: 1rem;
+    }
+
+    body.page-bloodbank .bb-set-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    body.page-bloodbank .bb-field,
+    body.page-bloodbank .bb-field--compact {
+        min-width: 0;
+        width: 100%;
+    }
+
+    body.page-bloodbank .bb-input,
+    body.page-bloodbank .bb-select {
+        min-height: 44px;
+        font-size: 1rem;                    /* 16px stops iPhones zooming in */
+    }
+
+    body.page-bloodbank .bb-set-form .bb-btn {
+        width: 100%;
+    }
+}
 }
