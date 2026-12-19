@@ -25,6 +25,7 @@ return [
 'nav.bedboard' => 'Mpa so kyerɛwpon',  
 'nav.incoming' => 'Ɛreba', 
 'nav.theme' => 'Sesa hann anaa esum tebea', 
+'nav.bloodbank' => 'Mogya Bank',   // EN: Blood bank
 
 'conf.live' => 'Ntena ase', 
 'conf.recent' => 'Nnansa yi ara',  

@@ -1,0 +1,325 @@
+/* =========================================================
+   assets/css/bloodbank.css: Blood Bank Stock page only
+   Loaded only by bloodbank/index.php. Every rule starts with
+   body.page-bloodbank so it can never change the Bed Board,
+   which uses some of the same .bb- class names.
+   Colours come from the theme variables in style.css
+   (--card, --border, --text, --muted, --blue), so light and
+   dark mode both work.
+   ========================================================= */
+
+/* ---------- Status colours: light mode ---------- */
+body.page-bloodbank {
+    --bld-good-text: #15803d;
+    --bld-good-bg: #dcfce7;
+
+    --bld-low-text: #a16207;
+    --bld-low-bg: #fef3c7;
+    --bld-low-card: #fffbeb;
+    --bld-low-border: #f59e0b;
+
+    --bld-crit-text: #b91c1c;
+    --bld-crit-bg: #fee2e2;
+    --bld-crit-card: #fef2f2;
+    --bld-crit-border: #ef4444;
+
+    --bld-input-bg: var(--card);
+    --bld-hover: rgba(75, 22, 140, 0.08);
+}
+
+/* ---------- Status colours: dark mode ---------- */
+body.page-bloodbank.dark {
+    --bld-good-text: #86efac;
+    --bld-good-bg: rgba(34, 197, 94, 0.16);
+
+    --bld-low-text: #fcd34d;
+    --bld-low-bg: rgba(251, 191, 36, 0.2);
+    --bld-low-card: rgba(245, 158, 11, 0.08);
+    --bld-low-border: rgba(251, 191, 36, 0.55);
+
+    --bld-crit-text: #fca5a5;
+    --bld-crit-bg: rgba(248, 113, 113, 0.2);
+    --bld-crit-card: rgba(239, 68, 68, 0.1);
+    --bld-crit-border: rgba(248, 113, 113, 0.65);
+
+    --bld-input-bg: rgba(15, 23, 42, 0.75);
+    --bld-hover: rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- Page layout ---------- */
+body.page-bloodbank .bb-page {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1.25rem 3rem;
+    color: var(--text);
+}
+
+body.page-bloodbank .bb-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+body.page-bloodbank .bb-eyebrow {
+    margin: 0 0 0.25rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+body.page-bloodbank .bb-title {
+    margin: 0;
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    line-height: 1.15;
+}
+
+body.page-bloodbank .bb-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* ---------- Buttons ---------- */
+body.page-bloodbank .bb-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 0.5rem 0.9rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+body.page-bloodbank .bb-btn:hover:not(:disabled) {
+    background: var(--bld-hover);
+}
+
+body.page-bloodbank .bb-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+body.page-bloodbank .bb-btn--primary {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: #fff;
+}
+
+body.page-bloodbank .bb-btn--primary:hover:not(:disabled) {
+    filter: brightness(1.1);
+    background: var(--blue);
+}
+
+/* ---------- Summary numbers ---------- */
+body.page-bloodbank .bb-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+body.page-bloodbank .bb-stat {
+    display: block;
+    padding: 1rem 1.2rem;
+    border-radius: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+}
+
+body.page-bloodbank .bb-stat__value {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+body.page-bloodbank .bb-stat__label {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+
+/* ---------- Blood type cards ---------- */
+body.page-bloodbank .bb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+body.page-bloodbank .bb-card {
+    padding: 1.1rem 1.2rem;
+    border-radius: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+body.page-bloodbank .bb-card.is-none,
+body.page-bloodbank .bb-card.is-critical {
+    border-color: var(--bld-crit-border);
+    background: var(--bld-crit-card);
+}
+
+body.page-bloodbank .bb-card.is-low {
+    border-color: var(--bld-low-border);
+    background: var(--bld-low-card);
+}
+
+body.page-bloodbank .bb-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+body.page-bloodbank .bb-group {
+    font-size: 1.45rem;
+    font-weight: 700;
+}
+
+body.page-bloodbank .bb-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: var(--bld-good-bg);
+    color: var(--bld-good-text);
+}
+
+body.page-bloodbank .bb-card.is-none .bb-badge,
+body.page-bloodbank .bb-card.is-critical .bb-badge {
+    background: var(--bld-crit-bg);
+    color: var(--bld-crit-text);
+}
+
+body.page-bloodbank .bb-card.is-low .bb-badge {
+    background: var(--bld-low-bg);
+    color: var(--bld-low-text);
+}
+
+body.page-bloodbank .bb-units {
+    font-size: 1.65rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+body.page-bloodbank .bb-units span {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--muted);
+}
+
+body.page-bloodbank .bb-submeta {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+/* ---------- + and - buttons ---------- */
+body.page-bloodbank .bb-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+body.page-bloodbank .bb-step-btn {
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+body.page-bloodbank .bb-step-btn:hover:not(:disabled) {
+    background: var(--bld-hover);
+}
+
+body.page-bloodbank .bb-step-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ---------- Set Exact Stock Count form ---------- */
+body.page-bloodbank .bb-set-panel {
+    padding: 1.25rem;
+    border-radius: 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+}
+
+body.page-bloodbank .bb-set-panel__title {
+    margin: 0 0 0.9rem;
+    font-size: 1.15rem;
+}
+
+body.page-bloodbank .bb-set-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: flex-end;
+}
+
+body.page-bloodbank .bb-field {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.3rem;
+    min-width: 140px;
+}
+
+body.page-bloodbank .bb-field--compact {
+    min-width: 160px;
+}
+
+body.page-bloodbank .bb-field label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+body.page-bloodbank .bb-input,
+body.page-bloodbank .bb-select {
+    min-width: 0;
+    padding: 0.5rem 0.7rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bld-input-bg);
+    color: var(--text);
+    font-size: 0.92rem;
+}
+
+body.page-bloodbank .bb-input:focus-visible,
+body.page-bloodbank .bb-select:focus-visible,
+body.page-bloodbank .bb-btn:focus-visible,
+body.page-bloodbank .bb-step-btn:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+}
+
+/* ---------- Status messages ---------- */
+body.page-bloodbank .bb-note {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+body.page-bloodbank .bb-note--inline {
+    margin-top: 0;
+}

@@ -43,11 +43,14 @@ $menus = [
         'nav.ambulance' => '/bedlink/ambulance/',
     ],
 
-    'community_driver' => [
+        'community_driver' => [
         'nav.ambulance' => '/bedlink/ambulance/',
     ],
 
-    
+    'blood_bank' => [
+        'nav.bloodbank' => '/bedlink/bloodbank/',
+    ],
+
     'system_admin' => [
         'nav.approvals' => '/bedlink/admin/approvals.php',
         'nav.users'     => '/bedlink/admin/users.php',

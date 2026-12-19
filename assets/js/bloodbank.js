@@ -42,10 +42,10 @@
         const map = new Map();
         if (Array.isArray(list)) {
             list.forEach((r) => {
-                const t = String(r.blood_type || '').trim();
-                if (!t) return;
-                map.set(t, {
-                    blood_type: t,
+                const type = String(r.blood_type || '').trim();
+                if (!type) return;
+                map.set(type, {
+                    blood_type: type,
                     units: r.units !== undefined && r.units !== null ? Number(r.units) : null,
                     reserve: r.reserve !== undefined && r.reserve !== null ? Number(r.reserve) : null,
                     level: String(r.level || 'good'),
@@ -53,8 +53,8 @@
                 });
             });
         }
-        return BLOOD_TYPES.map((t) => map.get(t) || {
-            blood_type: t,
+        return BLOOD_TYPES.map((type) => map.get(type) || {
+            blood_type: type,
             units: null,
             reserve: null,
             level: 'good',
@@ -93,7 +93,8 @@
         if (alertEl) alertEl.textContent = String(alertGroups);
         if (oUnitsEl) oUnitsEl.textContent = hasAnyUnits ? String(oUnits) : '—';
         if (updatedEl) {
-            updatedEl.textContent = 'Updated ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            updatedEl.textContent = t('blood.updated_at', { time });
         }
 
         grid.textContent = '';
@@ -112,7 +113,7 @@
 
             const badge = document.createElement('span');
             badge.className = 'bb-badge';
-            badge.textContent = item.level;
+            badge.textContent = t('blood.' + item.level);
 
             top.appendChild(group);
             top.appendChild(badge);
@@ -122,18 +123,18 @@
             if (typeof item.units === 'number' && Number.isFinite(item.units)) {
                 units.textContent = String(item.units) + ' ';
                 const lbl = document.createElement('span');
-                lbl.textContent = item.units === 1 ? 'unit' : 'units';
+                lbl.textContent = item.units === 1 ? t('blood.unit_label.one') : t('blood.unit_label.other');
                 units.appendChild(lbl);
             } else {
-                units.textContent = item.level.toUpperCase();
+                units.textContent = t('blood.' + item.level);
             }
 
             const sub = document.createElement('div');
             sub.className = 'bb-submeta';
             if (typeof item.reserve === 'number' && Number.isFinite(item.reserve)) {
-                sub.textContent = `Reserve: ${item.reserve}`;
+                sub.textContent = t('blood.reserve', { n: item.reserve });
             } else {
-                sub.textContent = 'Status only';
+                sub.textContent = t('blood.status_only');
             }
 
             card.appendChild(top);
@@ -148,7 +149,7 @@
                 decBtn.type = 'button';
                 decBtn.className = 'bb-step-btn';
                 decBtn.textContent = '−';
-                decBtn.setAttribute('aria-label', `Decrease ${item.blood_type} by 1`);
+                decBtn.setAttribute('aria-label', t('blood.decrease', { type: item.blood_type }));
                 decBtn.disabled = isBusy || state.submitting || (typeof item.units === 'number' && item.units <= 0);
                 decBtn.addEventListener('click', () => sendChange({ blood_type: item.blood_type, change: '-1' }));
 
@@ -156,7 +157,7 @@
                 incBtn.type = 'button';
                 incBtn.className = 'bb-step-btn';
                 incBtn.textContent = '+';
-                incBtn.setAttribute('aria-label', `Increase ${item.blood_type} by 1`);
+                incBtn.setAttribute('aria-label', t('blood.increase', { type: item.blood_type }));
                 incBtn.disabled = isBusy || state.submitting || (typeof item.units === 'number' && item.units >= 999);
                 incBtn.addEventListener('click', () => sendChange({ blood_type: item.blood_type, change: '+1' }));
 
@@ -189,7 +190,7 @@
     }
 
     async function sendChange(payload) {
-        if (!canEdit || typeof api !== 'function' || state.busyType || state.submitting) return;
+        if (!canEdit || typeof api !== 'function' || state.busyType) return;
         state.busyType = payload.blood_type;
         renderBoard();
 
@@ -201,13 +202,13 @@
 
             if (res && res.ok) {
                 const updatedUnits = res.data?.units;
-                notify(`${payload.blood_type} updated` + (updatedUnits !== undefined ? ` (${updatedUnits} units)` : ''), 'success');
+                notify(t('blood.saved', { type: payload.blood_type, n: updatedUnits ?? '' }), 'success');
                 await loadStock();
             } else {
-                notify((res && res.error) || 'Failed to update blood stock', 'error');
+                notify((res && res.error) || t('blood.update_failed'), 'error');
             }
         } catch (_) {
-            notify('Failed to update blood stock', 'error');
+            notify(t('blood.update_failed'), 'error');
         } finally {
             state.busyType = null;
             renderBoard();
@@ -229,7 +230,7 @@
             const units = Number(document.getElementById('bb-set-units')?.value);
 
             if (!Number.isInteger(units) || units < 0 || units > 999) {
-                notify('Units must be an integer between 0 and 999', 'error');
+                notify(t('blood.units_invalid'), 'error');
                 return;
             }
 
