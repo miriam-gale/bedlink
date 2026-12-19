@@ -296,6 +296,9 @@ return [
   'blood.units.other'   => '{n} units',
   'blood.reserve'       => 'Reserve: {n}',
   'blood.saved'         => '{type} updated to {n}',
+  'blood.title'         => 'Blood Bank Stock',
+
+   
 
   // --- Added for the ambulance pages: results, trip, handover (Jeff) ---
   'trip.title'          => 'Active trip',

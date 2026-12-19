@@ -8,9 +8,11 @@ $role =$_SESSION['role'] ?? '';
 $canEdit = ($role === 'blood_bank');
 $sessionHospitalId = (int)($_SESSION['hospital_id'] ?? 0);
 
-$pageTitle = function_exists('t') ? t('bb.title') : 'Blood Bank Stock';
-if ($pageTitle === 'bb.title') {$pageTitle = 'Blood Bank Stock';
+$pageTitle = function_exists('t') ? t('blood.title') : 'Blood Bank Stock';
+if ($pageTitle === 'blood.title') {
+    $pageTitle = 'Blood Bank Stock';
 }
+
 $bodyClass = 'page-bloodbank';
 
 require __DIR__ . '/../includes/header.php';
