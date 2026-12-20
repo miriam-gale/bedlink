@@ -137,9 +137,9 @@ return [
 'ho.need_triage' => 'Di kan paw triage kɔla.', 
 'ho.need_treatment' => 'Paw ayaresa, anaa "Biribiara nni hɔ".', 
 
-'triage.red' => 'Kɔkɔbɔ', 
-'triage.yellow' => 'Kɔkɔɔ', 
-'triage.green' => 'Ahoɔden a ɛyɛ ahabammono',  
+'triage.red' => 'Red',       // kept in English for clinical safety
+'triage.yellow' => 'Yellow', // kept in English for clinical safety
+'triage.green' => 'Green',   // kept in English for clinical safety
 'triage.none' => 'Wɔnnyɛ triage', 
 
 'vital.pulse' => 'Apɔw-mu-teɛteɛ',  

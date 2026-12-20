@@ -154,9 +154,9 @@ $words = [
   'ho.need_triage' => 'Tia vovototodedeameme ƒe amadede gbã.',
   'ho.need_treatment' => 'Tia atikewɔwɔ, alo "Aɖeke meli o".',
 
-  'triage.red' => 'Dzĩ',
-  'triage.yellow' => 'Dzĩ',
-  'triage.green' => 'Amadede dzẽ',
+   'triage.red' => 'Red',       // kept in English for clinical safety
+  'triage.yellow' => 'Yellow', // kept in English for clinical safety
+  'triage.green' => 'Green',   // kept in English for clinical safety
   'triage.none' => 'Womewɔ triage o',
 
   'vital.pulse' => 'Pulse',
