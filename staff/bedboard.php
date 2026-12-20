@@ -5,7 +5,7 @@ require_once __DIR__ . '/../config/db.php';
 
 requireRole(['ward_nurse', 'doctor']);
 
-$w = $pdo->prepare("SELECT ward_id, name FROM wards WHERE hospital_id = ? ORDER BY name");
+$w = $pdo->prepare("SELECT ward_id, name FROM wards WHERE hospital_id = ? AND is_active = 1 ORDER BY name");
 $w->execute([$_SESSION['hospital_id']]);
 $wards = $w->fetchAll();
 

@@ -486,6 +486,11 @@
         if (state.wards.length > 0) {
             state.selectedWardId = String(state.wards[0].ward_id);
         }
+                // A bed's QR sticker opens bedboard.php?ward=…&qr=…: start on that ward
+        const urlWard = new URLSearchParams(window.location.search).get('ward');
+        if (urlWard && state.wards.some((w) => String(w.ward_id) === urlWard)) {
+            state.selectedWardId = urlWard;
+        }
         renderWardDropdown();
 
         wardSelect?.addEventListener('change', async (e) => {

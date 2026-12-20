@@ -35,9 +35,11 @@ $menus = [
     ],
 
     'hospital_admin' => [
-        'nav.bedboard' => '/bedlink/staff/bedboard.php',
-        'nav.incoming' => '/bedlink/staff/incoming.php',
+        'nav.manage_details' => '/bedlink/manage/',
+        'nav.manage_wards'   => '/bedlink/manage/wards.php',
     ],
+
+ 
 
     'ambulance_crew' => [
         'nav.ambulance' => '/bedlink/ambulance/',
