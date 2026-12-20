@@ -1,0 +1,495 @@
+/* =========================================================
+   assets/css/manage.css: the hospital admin's "Manage hospital" pages (manage/*.php)
+   Every rule starts with body.page-manage, so no other page changes.
+   Inputs, .card, .btn and .banner already come from style.css.
+   ========================================================= */
+
+body.page-manage {
+    --mng-free: #15803d;  --mng-free-bg: #e9f7ef;
+    --mng-occ:  #c62828;  --mng-occ-bg:  #fdeeee;
+    --mng-cln:  #b45309;  --mng-cln-bg:  #fef4e2;
+    --mng-held: #1d4ed8;  --mng-held-bg: #e8effd;
+    --mng-soft: color-mix(in srgb, var(--blue) 7%, var(--card));
+}
+
+body.page-manage.dark {
+    --mng-free: #4ade80;  --mng-free-bg: rgba(74, 222, 128, 0.12);
+    --mng-occ:  #f87171;  --mng-occ-bg:  rgba(248, 113, 113, 0.12);
+    --mng-cln:  #fbbf24;  --mng-cln-bg:  rgba(251, 191, 36, 0.12);
+    --mng-held: #60a5fa;  --mng-held-bg: rgba(96, 165, 250, 0.14);
+}
+
+body.page-manage .mng-page {
+    width: 100%;                         /* fill the space even when the content is short */
+    max-width: 900px;
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+}
+
+/* ---------- Heading + tabs ---------- */
+body.page-manage .mng-head h1 {
+    margin: 0 0 0.75rem;
+    font-family: var(--display);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+body.page-manage .mng-eyebrow {
+    margin: 0 0 0.2rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+body.page-manage .mng-tabs {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+}
+
+body.page-manage .mng-tab {
+    padding: 0.6rem 1rem;
+    border-bottom: 3px solid transparent;
+    color: var(--muted);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+body.page-manage .mng-tab[aria-current="page"] {
+    border-bottom-color: var(--blue);
+    color: var(--text);
+}
+
+body.page-manage .mng-back {
+    margin: 0 0 0.75rem;
+}
+
+body.page-manage .mng-back a {
+    color: var(--blue);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* ---------- Cards and forms ---------- */
+body.page-manage .mng-card {
+    margin-bottom: 1.25rem;
+    padding: 1.25rem;
+    scroll-margin-top: 1rem;
+}
+
+body.page-manage .mng-card h2,
+body.page-manage .mng-section-title {
+    margin: 0 0 0.35rem;
+    font-family: var(--display);
+    font-size: 1.2rem;
+}
+
+body.page-manage .mng-section-title {
+    margin-bottom: 0.75rem;
+}
+
+body.page-manage .mng-subtitle {
+    margin-top: 1.25rem !important;
+}
+
+body.page-manage .mng-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+body.page-manage .mng-form label {
+    font-weight: 600;
+    margin-top: 0.6rem;
+}
+
+body.page-manage .mng-form > .btn {
+    align-self: flex-start;
+    margin-top: 1rem;
+}
+
+body.page-manage .mng-hint {
+    margin: 0.15rem 0 0.4rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+body.page-manage .mng-error {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--red);
+}
+
+body.page-manage .mng-error:empty {
+    display: none;
+}
+
+body.page-manage [aria-invalid="true"] {
+    border: 2px solid var(--red);
+}
+
+/* Locked facts (town, level, ownership) */
+body.page-manage .mng-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.75rem;
+    margin: 0.5rem 0 0;
+}
+
+body.page-manage .mng-facts div {
+    padding: 0.6rem 0.8rem;
+    border-radius: 10px;
+    background: var(--mng-soft);
+}
+
+body.page-manage .mng-facts dt {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+body.page-manage .mng-facts dd {
+    margin: 0;
+    font-weight: 600;
+}
+
+/* Tick boxes: NHIS, languages, services */
+body.page-manage .mng-check {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: 12px;
+    background: var(--mng-soft);
+    cursor: pointer;
+}
+
+body.page-manage .mng-group {
+    margin: 1rem 0 0;
+    padding: 0;
+    border: 0;
+}
+
+body.page-manage .mng-group legend {
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+body.page-manage .mng-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+body.page-manage .mng-chip {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 !important;
+    padding: 0.5rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+body.page-manage .mng-chip:has(input:checked) {
+    border-color: var(--blue);
+    background: var(--mng-soft);
+}
+
+body.page-manage .mng-check input,
+body.page-manage .mng-chip input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--blue);
+}
+
+/* ---------- Ward list ---------- */
+body.page-manage .mng-ward-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+body.page-manage .mng-ward {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+body.page-manage .mng-ward.is-off {
+    opacity: 0.7;
+}
+
+body.page-manage .mng-ward__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+body.page-manage .mng-ward h3 {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+body.page-manage .mng-ward__link {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+body.page-manage .mng-badge {
+    padding: 0.15rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+body.page-manage .mng-badge--off {
+    background: var(--mng-soft);
+    color: var(--muted);
+    border: 1px solid var(--border);
+}
+
+/* Bed counts (free / occupied / cleaning / held) */
+body.page-manage .bb-free     { --st: var(--mng-free); --st-bg: var(--mng-free-bg); }
+body.page-manage .bb-occupied { --st: var(--mng-occ);  --st-bg: var(--mng-occ-bg); }
+body.page-manage .bb-cleaning { --st: var(--mng-cln);  --st-bg: var(--mng-cln-bg); }
+body.page-manage .bb-held     { --st: var(--mng-held); --st-bg: var(--mng-held-bg); }
+
+body.page-manage .mng-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.88rem;
+    color: var(--muted);
+}
+
+body.page-manage .mng-counts li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+body.page-manage .mng-counts strong {
+    color: var(--text);
+}
+
+body.page-manage .mng-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--st);
+}
+
+/* ---------- One ward: add beds, bed list ---------- */
+body.page-manage .mng-switch {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+}
+
+body.page-manage .mng-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+body.page-manage .mng-inline label {
+    font-weight: 600;
+}
+
+body.page-manage .mng-inline input[type="number"] {
+    width: 6rem;
+}
+
+body.page-manage .mng-beds {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 0.6rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+body.page-manage .mng-bed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+body.page-manage .mng-bed__rename {
+    display: flex;
+    gap: 0.4rem;
+    flex: 1 1 160px;
+    min-width: 0;
+}
+
+body.page-manage .mng-bed__rename input {
+    min-width: 0;
+}
+
+body.page-manage .mng-bed__err {
+    flex-basis: 100%;
+}
+
+body.page-manage .mng-bed__name {
+    flex: 1;
+    font-weight: 600;
+}
+
+body.page-manage .mng-btn-small {
+    min-height: 40px;
+    padding: 0 0.75rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+body.page-manage .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+body.page-manage .mng-pill {
+    padding: 0.15rem 0.55rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--st);
+    background: var(--st-bg);
+    white-space: nowrap;
+}
+
+body.page-manage .mng-removed {
+    margin-top: 1rem;
+}
+
+body.page-manage .mng-removed summary {
+    font-weight: 600;
+    cursor: pointer;
+}
+
+body.page-manage .mng-bed.is-removed {
+    background: var(--mng-soft);
+}
+
+/* ---------- QR sticker sheet (manage/qr.php) ---------- */
+body.page-qr .qr-toolbar h1 {
+    margin: 0 0 0.25rem;
+    font-family: var(--display);
+    font-size: 1.5rem;
+}
+
+body.page-qr .qr-sheet {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 0.75rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+body.page-qr .qr-sticker {
+    padding: 0.8rem;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    background: #fff;                     /* QR codes scan best black on white, even in dark mode */
+    color: #111;
+    text-align: center;
+    break-inside: avoid;
+}
+
+body.page-qr .qr-code {
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 0.4rem;
+}
+
+body.page-qr .qr-code svg {
+    width: 100%;
+    height: 100%;
+}
+
+body.page-qr .qr-bed {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+body.page-qr .qr-where,
+body.page-qr .qr-code-text {
+    margin: 0.1rem 0 0;
+    font-size: 0.72rem;
+    color: #444;
+}
+
+/* Printing: only the stickers */
+@media print {
+    body.page-qr .site-header,
+    body.page-qr .site-footer,
+    body.page-qr .qr-toolbar {
+        display: none !important;
+    }
+
+    body.page-qr,
+    body.page-qr.dark {
+        background: #fff !important;
+    }
+
+    body.page-qr .mng-page {
+        max-width: none;
+        padding: 0;
+    }
+
+    body.page-qr .qr-sheet {
+        grid-template-columns: repeat(4, 1fr);
+        margin: 0;
+    }
+}
+
+/* ---------- Dark mode ---------- */
+body.page-manage.dark .mng-error {
+    color: #FCA5A5;
+}
+
+body.page-manage.dark [aria-invalid="true"] {
+    border-color: #F87171;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 560px) {
+    body.page-manage .mng-card {
+        padding: 1rem;
+    }
+
+    body.page-manage .mng-form > .btn,
+    body.page-manage .mng-ward__link {
+        align-self: stretch;
+        justify-content: center;
+    }
+
+    body.page-manage .mng-beds {
+        grid-template-columns: 1fr;
+    }
+
+    body.page-qr .qr-sheet {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

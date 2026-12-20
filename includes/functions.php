@@ -88,7 +88,8 @@ function withRetry(PDO $pdo, callable $work) {
 // Folders come from the tree in Section 1.2. Run the folder check from the chat to confirm they exist.
 function homeFor(string $role): string {
     return match ($role) {
-        'ward_nurse', 'doctor', 'hospital_admin' => '/bedlink/staff/',
+                'ward_nurse', 'doctor'                   => '/bedlink/staff/',
+        'hospital_admin'                         => '/bedlink/manage/',
         'ambulance_crew'                         => '/bedlink/ambulance/',
         'community_driver'                       => '/bedlink/driver/',
         'dispatcher'                             => '/bedlink/dispatch/',
