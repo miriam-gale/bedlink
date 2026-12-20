@@ -14,6 +14,7 @@ $bodyClass = 'page-bedboard';
 
 require __DIR__ . '/../includes/header.php';
 ?>
+<link rel="stylesheet" href="/bedlink/assets/css/bedboard.css">
 
 <main
     class="bb-page"
