@@ -142,20 +142,21 @@ return [
 'triage.green' => 'Green',   // kept in English for clinical safety
 'triage.none' => 'Wɔnnyɛ triage', 
 
-'vital.pulse' => 'Apɔw-mu-teɛteɛ',  
-'vital.bp_sys' => 'BP soro', 
-'vital.bp_dia' => 'BP ase',  
+// Vitals and treatments stay in English on purpose (clinical safety), same as Ga.
+'vital.pulse' => 'Pulse',
+'vital.bp_sys' => 'BP top',
+'vital.bp_dia' => 'BP bottom',
 'vital.spo2' => 'SpO₂ %',
-'vital.resp' => 'Ahome/simma',  
+'vital.resp' => 'Breaths/min',
 'vital.gcs' => 'GCS',
 
-'treat.oxygen' => 'Ɔkyiden',  
-'treat.iv_fluids' => 'IV nsuo',  
-'treat.splint' => 'Nkyekyɛmu',  
-'treat.bleeding_control' => 'Mogya a ɛretu',  
-'treat.cpr' => 'CPR', 
-'treat.medicine' => 'Aduruyɛ',  
-'treat.none' => 'Obiara nni hɔ',  
+'treat.oxygen' => 'Oxygen',
+'treat.iv_fluids' => 'IV fluids',
+'treat.splint' => 'Splint',
+'treat.bleeding_control' => 'Bleeding control',
+'treat.cpr' => 'CPR',
+'treat.medicine' => 'Medicine',
+'treat.none' => 'None',
 
 // --- Akwantuo (AMB-04) --- . 
 'trip.held_for' => 'Mpa a wɔde ahyɛ mu ma', 
