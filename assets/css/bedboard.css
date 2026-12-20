@@ -1,0 +1,314 @@
+/* =====================================================================
+   assets/css/bedboard.css: calm restyle of the Bed Board (staff/bedboard.php)
+   Loaded AFTER style.css, and every rule starts with body.page-bedboard,
+   so it only changes this page and wins over the old .bb- rules.
+   Uses the site colours (--bg, --card, --text, --muted, --border, --blue)
+   so it matches the Blood Bank page and the rest of BedLink.
+   ===================================================================== */
+
+/* ---------- Colours ---------- */
+body.page-bedboard .bb-page {
+    --bb-ink: var(--text);
+    --bb-muted: var(--muted);
+    --bb-purple: var(--blue);
+    --bb-line: var(--border);
+    --bb-card: var(--card);
+    --bb-bg-soft: color-mix(in srgb, var(--blue) 7%, var(--card));
+
+    --bb-free: #15803d;  --bb-free-bg: #e9f7ef;  --bb-free-bd: #86d4a5;
+    --bb-occ:  #c62828;  --bb-occ-bg:  #fdeeee;  --bb-occ-bd:  #f0a8a8;
+    --bb-cln:  #b45309;  --bb-cln-bg:  #fef4e2;  --bb-cln-bd:  #efc27a;
+    --bb-held: #1d4ed8;  --bb-held-bg: #e8effd;  --bb-held-bd: #9db8f2;
+
+    max-width: 1200px;
+}
+
+body.page-bedboard.dark .bb-page {
+    --bb-free: #4ade80;  --bb-free-bg: rgba(74, 222, 128, 0.10);  --bb-free-bd: rgba(74, 222, 128, 0.45);
+    --bb-occ:  #f87171;  --bb-occ-bg:  rgba(248, 113, 113, 0.10); --bb-occ-bd:  rgba(248, 113, 113, 0.45);
+    --bb-cln:  #fbbf24;  --bb-cln-bg:  rgba(251, 191, 36, 0.10);  --bb-cln-bd:  rgba(251, 191, 36, 0.45);
+    --bb-held: #60a5fa;  --bb-held-bg: rgba(96, 165, 250, 0.12);  --bb-held-bd: rgba(96, 165, 250, 0.50);
+}
+
+/* One set of colours per status, used by tiles, stats, pills, dots and buttons */
+body.page-bedboard .bb-free     { --st: var(--bb-free); --st-bg: var(--bb-free-bg); --st-bd: var(--bb-free-bd); }
+body.page-bedboard .bb-occupied { --st: var(--bb-occ);  --st-bg: var(--bb-occ-bg);  --st-bd: var(--bb-occ-bd); }
+body.page-bedboard .bb-cleaning { --st: var(--bb-cln);  --st-bg: var(--bb-cln-bg);  --st-bd: var(--bb-cln-bd); }
+body.page-bedboard .bb-held     { --st: var(--bb-held); --st-bg: var(--bb-held-bg); --st-bd: var(--bb-held-bd); }
+
+/* ---------- Page header ---------- */
+body.page-bedboard .bb-head-icon {
+    width: 56px;
+    height: 56px;
+    place-items: center;
+    border-radius: 14px;
+    background: var(--bb-bg-soft);
+}
+
+body.page-bedboard .bb-head-icon .bb-ico {
+    width: 30px;
+    height: 30px;
+}
+
+body.page-bedboard .bb-title {
+    font-family: var(--display);
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    font-weight: 700;
+}
+
+body.page-bedboard .bb-role {
+    border: 1px solid var(--bb-line);
+    background: var(--bb-card);
+    font-size: 0.82rem;
+    padding: 4px 12px;
+}
+
+/* ---------- Toolbar ---------- */
+body.page-bedboard .bb-toolbar {
+    background: var(--bb-card);
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(23, 19, 41, 0.04);
+}
+
+body.page-bedboard .bb-sync {
+    color: var(--bb-muted);
+}
+
+/* ---------- 4 summary boxes: plain cards, colour only in the icon square ---------- */
+body.page-bedboard .bb-stat {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 6px 12px;
+    padding: 16px 18px;
+    background: var(--bb-card);
+    border: 1px solid var(--bb-line);
+    color: var(--bb-ink);
+    box-shadow: 0 1px 2px rgba(23, 19, 41, 0.04);
+}
+
+body.page-bedboard .bb-stat > div {
+    order: 1;
+}
+
+body.page-bedboard .bb-stat-ico {
+    order: 2;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--st-bg);
+    color: var(--st);
+}
+
+body.page-bedboard .bb-stat-ico .bb-ico {
+    width: 22px;
+    height: 22px;
+}
+
+body.page-bedboard .bb-stat .bb-stat-name {
+    color: var(--bb-muted);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+body.page-bedboard .bb-stat-num {
+    font-family: var(--display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--bb-ink);
+    margin-top: 4px;
+}
+
+/* ---------- Board + side panel ---------- */
+body.page-bedboard .bb-board,
+body.page-bedboard .bb-panel {
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(23, 19, 41, 0.04);
+}
+
+body.page-bedboard .bb-board-title {
+    font-family: var(--display);
+    font-size: 1.2rem;
+}
+
+body.page-bedboard .bb-legend {
+    color: var(--bb-muted);
+    font-size: 0.85rem;
+}
+
+body.page-bedboard .bb-dot {
+    width: 10px;
+    height: 10px;
+    min-width: 10px;
+    min-height: 10px;
+    background: var(--st);
+}
+
+/* ---------- Bed tiles: small, light tint, thin coloured border ---------- */
+body.page-bedboard .bb-grid {
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 10px;
+}
+
+body.page-bedboard .bb-bed {
+    position: relative;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 0;
+    padding: 10px 12px;
+    border: 1.5px solid var(--st-bd);
+    border-radius: 12px;
+    background: var(--st-bg);
+    color: var(--st);
+    transition: box-shadow 0.15s, transform 0.15s;
+}
+
+body.page-bedboard .bb-bed:hover {
+    filter: none;
+    box-shadow: 0 4px 12px rgba(23, 19, 41, 0.08);
+    transform: translateY(-1px);
+}
+
+body.page-bedboard .bb-bed .bb-ico {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    opacity: 0.85;
+}
+
+body.page-bedboard .bb-bed > .bb-ico {
+    top: 10px;
+    right: 10px;
+}
+
+body.page-bedboard .bb-bed-body {
+    gap: 6px;
+    width: 100%;
+}
+
+body.page-bedboard .bb-bed-name {
+    font-family: var(--display);
+    font-size: 1.05rem;
+    padding-right: 22px;                       /* room for the small icon */
+}
+
+body.page-bedboard .bb-bed-sub {
+    color: var(--bb-muted);
+    font-size: 0.7rem;
+    line-height: 1.3;
+}
+
+body.page-bedboard .bb-bed.is-selected {
+    outline: 2.5px solid var(--bb-purple);
+    outline-offset: 2px;
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--bb-purple) 25%, transparent);
+}
+
+/* ---------- Status pills ---------- */
+body.page-bedboard .bb-pill,
+body.page-bedboard.dark .bb-pill {
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    max-width: 100%;
+    background: var(--bb-card);
+    color: var(--st);
+    border: 1px solid var(--st-bd);
+}
+
+body.page-bedboard .bb-lock {
+    width: 11px;
+    height: 11px;
+}
+
+/* ---------- Side panel ---------- */
+body.page-bedboard .bb-panel-head h2 {
+    font-family: var(--display);
+    font-size: 1.35rem;
+}
+
+body.page-bedboard .bb-current {
+    color: var(--bb-muted);
+}
+
+body.page-bedboard .bb-update-title {
+    font-size: 0.95rem;
+}
+
+body.page-bedboard .bb-choices {
+    gap: 8px;
+}
+
+body.page-bedboard .bb-choice {
+    gap: 6px;
+    padding: 12px 6px;
+    background: var(--bb-card);
+    border: 1.5px solid var(--bb-line);
+    color: var(--st);
+    border-radius: 12px;
+}
+
+body.page-bedboard .bb-choice .bb-ico {
+    width: 22px;
+    height: 22px;
+}
+
+body.page-bedboard .bb-choice span {
+    font-size: 0.85rem;
+    text-align: center;
+    line-height: 1.25;
+}
+
+body.page-bedboard .bb-choice:hover:not(:disabled) {
+    border-color: var(--st-bd);
+}
+
+body.page-bedboard .bb-choice.is-active {
+    background: var(--st-bg);
+    border-color: var(--st);
+    outline: none;
+}
+
+body.page-bedboard .bb-choice:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 960px) {
+    body.page-bedboard .bb-grid {
+        grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    body.page-bedboard .bb-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    body.page-bedboard .bb-stat {
+        padding: 12px 14px;
+    }
+
+    body.page-bedboard .bb-stat-num {
+        font-size: 1.6rem;
+    }
+
+    body.page-bedboard .bb-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    body.page-bedboard .bb-bed {
+        padding: 8px;
+    }
+
+    body.page-bedboard .bb-pill {
+        padding: 2px 5px;
+        font-size: 0.66rem;
+    }
+}

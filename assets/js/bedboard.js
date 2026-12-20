@@ -334,6 +334,7 @@
         beds.forEach((b) => {
             b.ward_id = b.ward_id ?? wardId;
         });
+        beds.sort((a, b) => String(a.label || '').localeCompare(String(b.label || ''), undefined, { numeric: true }));
 
         state.selectedWardId = String(wardId);
         state.beds = beds;
