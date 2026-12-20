@@ -1,0 +1,170 @@
+/* =========================================================
+   assets/css/account.css: "My account" page only (account/index.php)
+   Every rule starts with body.page-account, so no other page changes.
+   Inputs, .card, .btn and .banner already come from style.css.
+   ========================================================= */
+
+body.page-account .acc-page {
+    max-width: 760px;
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+}
+
+body.page-account .acc-head {
+    margin-bottom: 1rem;
+}
+
+body.page-account .acc-head h1 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+
+body.page-account .acc-sub {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+}
+
+/* ---------- Cards ---------- */
+body.page-account .acc-card {
+    margin-bottom: 1.25rem;
+    padding: 1.25rem;
+    scroll-margin-top: 1rem;             /* the "#contacts" jump after saving doesn't hide the title */
+}
+
+body.page-account .acc-card h2 {
+    margin: 0 0 0.35rem;
+    font-family: var(--display);
+    font-size: 1.2rem;
+}
+
+/* ---------- Forms ---------- */
+body.page-account .acc-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+body.page-account .acc-form label {
+    font-weight: 600;
+    margin-top: 0.6rem;
+}
+
+body.page-account .acc-form .btn {
+    align-self: flex-start;
+    margin-top: 1rem;
+}
+
+body.page-account .acc-hint {
+    margin: 0.2rem 0 0.4rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+body.page-account .acc-error {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--red);
+}
+
+body.page-account .acc-error:empty {
+    display: none;                       /* no gap when the box is fine */
+}
+
+body.page-account [aria-invalid="true"] {
+    border: 2px solid var(--red);
+}
+
+/* "Saved" message sits inside the card that was saved */
+body.page-account .acc-saved {
+    margin: 0.5rem 0 0.25rem;
+}
+
+/* Save + Delete side by side (health card) */
+body.page-account .acc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+
+body.page-account .acc-actions .btn {
+    margin-top: 0;
+}
+
+/* ---------- Emergency contacts: name + phone side by side ---------- */
+body.page-account .acc-contact {
+    margin: 0.75rem 0 0;
+    padding: 0.5rem 0.9rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+body.page-account .acc-contact legend {
+    padding: 0 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+body.page-account .acc-contact__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 0.75rem;
+}
+
+body.page-account .acc-contact__row > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 0;
+}
+
+/* ---------- Health: consent tick box ---------- */
+body.page-account .acc-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--blue) 7%, var(--card));
+    font-weight: 600;
+    cursor: pointer;
+}
+
+body.page-account .acc-check input {
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    flex-shrink: 0;
+    accent-color: var(--blue);
+}
+
+/* ---------- Dark mode: the normal red is too dark to read ---------- */
+body.page-account.dark .acc-error {
+    color: #FCA5A5;
+}
+
+body.page-account.dark [aria-invalid="true"] {
+    border-color: #F87171;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 560px) {
+    body.page-account .acc-card {
+        padding: 1rem;
+    }
+
+    body.page-account .acc-contact__row {
+        grid-template-columns: 1fr;      /* name above phone */
+    }
+
+    body.page-account .acc-form .btn {
+        align-self: stretch;             /* full-width button, easy to tap */
+    }
+
+    body.page-account .acc-actions {
+        flex-direction: column;
+    }
+}

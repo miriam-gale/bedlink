@@ -8924,3 +8924,16 @@ body.dark .banner--ok { background: rgba(16, 185, 129, .15); color: #6EE7B7; }
 
 
 .bb-lock[hidden] { display: none; }
+
+
+/* Header: your name is a link to "My account" (account/index.php) */
+a.nav-user {
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 10px;
+}
+
+a.nav-user:hover,
+a.nav-user[aria-current="page"] {
+    background: color-mix(in srgb, var(--blue) 12%, transparent);
+}

@@ -159,9 +159,11 @@ $isActive = function (string $url) use ($currentPath): bool {
     <?php if ($loggedIn): ?>
 
         <!-- Display the user's name -->
-        <span class="nav-user">
+               <!-- Your name opens "My account" -->
+        <a href="/bedlink/account/" class="nav-user" title="<?= e(t('nav.account')) ?>"
+           <?= $isActive('/bedlink/account/') ? 'aria-current="page"' : '' ?>>
             <?= e($userName) ?>
-        </span>
+        </a>
 
 
         <!-- Logout form uses POST for security -->
