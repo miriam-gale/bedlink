@@ -322,6 +322,7 @@ body.page-bloodbank .bb-note {
 
 body.page-bloodbank .bb-note--inline {
     margin-top: 0;
+}
 
 /* ---------- Phones (640px and narrower) ---------- */
 @media (max-width: 640px) {
@@ -425,5 +426,4 @@ body.page-bloodbank .bb-note--inline {
     body.page-bloodbank .bb-set-form .bb-btn {
         width: 100%;
     }
-}
 }
