@@ -262,6 +262,33 @@ return [
   'mng.err.bed_occupied'=> 'A patient is in this bed, so it cannot be removed.',
   'mng.err.bed_held'    => 'An ambulance is holding this bed, so it cannot be removed.',
 
+
+  
+  // --- Community driver (driver/index.php) ---
+  'nav.driver'          => 'Bring a patient',
+  'drv.title'           => 'Bring a patient to hospital',
+  'drv.subtitle'        => 'Find the nearest hospital with a free bed, hold it, and the hospital gets ready for you.',
+  'drv.112_title'       => 'Call 112 first if the person:',
+  'drv.112_text'        => 'is not breathing, will not wake up, is bleeding a lot that will not stop, or may have hurt their head, neck or back. An ambulance team can help on the way.',
+    'drv.where'           => 'Where are you?','drv.ward'            => 'What kind of care?',
+  'drv.seen'            => 'What can you see? (optional)',
+  'drv.seen_hint'       => 'Tick what you can see. The hospital gets this before you arrive. You do not need to know medical words.',
+  'drv.find'            => 'Find a hospital',
+  'drv.active_trip'     => 'You are already taking a patient to hospital.',
+  'drv.back_to_trip'    => 'Back to your trip',
+  'drv.arrived_ok'      => 'Thank you. The hospital knows you have arrived.',
+  'drv.unit'            => 'Community driver: {name} ({phone})',
+  'drv.nothing_ticked'  => 'Driver did not tick anything',
+  'drv.no_handover'     => 'No medical handover (not an ambulance)',
+  'seen.bleeding'       => 'Bleeding',
+  'seen.labour'         => 'In labour',
+  'seen.breathing'      => 'Hard to breathe',
+  'seen.accident'       => 'Road accident',
+  'seen.child'          => 'A child',
+  'seen.fever'          => 'Very hot (fever)',
+  'seen.pain'           => 'In a lot of pain',
+  'seen.very_weak'      => 'Very weak',
+
   // === P2: Jeff — ambulance and staff ===
   // --- Ambulance home (AMB-01) ---
   'amb.ward'            => 'Ward needed',

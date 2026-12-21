@@ -17,7 +17,7 @@ function recentlyNotified(PDO $pdo): bool {
     return $q->fetchColumn() > 0;
 }
 
-requireRole(['ambulance_crew', 'doctor', 'midwife', 'coordinator']);
+requireRole(['ambulance_crew', 'doctor', 'midwife', 'coordinator', 'community_driver']);
 
 $lat = filter_input(INPUT_GET, 'lat', FILTER_VALIDATE_FLOAT);
 $lng = filter_input(INPUT_GET, 'lng', FILTER_VALIDATE_FLOAT);

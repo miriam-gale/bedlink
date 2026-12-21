@@ -161,7 +161,9 @@ const PLACEHOLDER_HOSPITAL_IMAGE = '/bedlink/assets/img/hospitals/hospital-place
             blood_type: bloodType,
             blood_units: bloodUnits,
             lat: Number.isFinite(latVal) ? latVal : 0,
-            lng: Number.isFinite(lngVal) ? lngVal : 0
+            lng: Number.isFinite(lngVal) ? lngVal : 0,
+            // Community drivers: what they ticked on driver/index.php (the server ignores it for crews)
+            seen: (new URLSearchParams(window.location.search).get('seen') || '').split(',').filter(Boolean)
         };
 
         if (csrf) {

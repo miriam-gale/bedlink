@@ -67,7 +67,7 @@ townIn.addEventListener('change', () => {
     lngEl.value = position[1];
 
     // Replace {town} with the selected town name.
-    gpsLine.textContent = `Using ${townIn.value}`;
+    gpsLine.textContent = t('amb.gps_town', { town: townIn.value });
 });
 
 form.addEventListener('submit', (event) => {
@@ -88,9 +88,11 @@ form.addEventListener('submit', (event) => {
         services: formData.getAll('svc').join(','),
         blood,
         units: blood ? formData.get('units') : 0,
+        seen: formData.getAll('seen').join(','),   // community drivers only (driver/index.php)
     });
 
-    window.location.href = 'results.php?' + query;
+    // Full path, because driver/index.php uses this script too
+    window.location.href = '/bedlink/ambulance/results.php?' + query;
 });
 
 const units = document.getElementById('units-input');

@@ -6,8 +6,13 @@ requireRole([
     'ambulance_crew',
     'doctor',
     'midwife',
-    'coordinator'
+    'coordinator',
+    'community_driver'
 ]);
+
+// Community drivers use the same trip page, without the medical handover (they are not trained for it)
+$isDriver = ($_SESSION['role'] ?? '') === 'community_driver';
+$homeUrl  = $isDriver ? '/bedlink/driver/' : '/bedlink/ambulance/index.php';
 
 $pageTitle = t('trip.title');
 $bodyClass = 'dark';
@@ -19,7 +24,7 @@ $transferId = filter_input(
 );
 
 if (!$transferId || $transferId < 1) {
-    header('Location: /bedlink/ambulance/index.php');
+    header('Location: ' . $homeUrl);
     exit;
 }
 
@@ -43,6 +48,8 @@ require_once __DIR__ . '/../includes/header.php';
     data-transfer-api="/bedlink/api/transfer.php"
     data-hold-api="/bedlink/api/hold.php"
     data-location-api="/bedlink/api/location.php"
+    data-home="<?= tripEscape($homeUrl) ?>"
+    data-driver="<?= $isDriver ? '1' : '0' ?>"
 >
     <header class="amb-trip__header">
         <div>
@@ -188,6 +195,7 @@ require_once __DIR__ . '/../includes/header.php';
         </button>
     </section>
 
+    <?php if (!$isDriver): ?>
     <section class="amb-trip__handover">
         <h2>
             <?= t('trip.handover_status') ?>
@@ -219,6 +227,7 @@ require_once __DIR__ . '/../includes/header.php';
             </li>
         </ul>
     </section>
+    <?php endif; ?>
 
     <section class="amb-trip__controls">
         <button
@@ -238,6 +247,7 @@ require_once __DIR__ . '/../includes/header.php';
             <?= t('trip.mark_arrived') ?>
         </button>
 
+<?php if (!$isDriver): ?>
         <a
             class="amb-trip__button"
             id="trip-handover-link"
@@ -246,6 +256,7 @@ require_once __DIR__ . '/../includes/header.php';
         >
             <?= t('trip.go_handover') ?>
         </a>
+        <?php endif; ?>
 
         <button
             type="button"

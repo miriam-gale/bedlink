@@ -60,6 +60,9 @@ function logAction(PDO $pdo, string $action, string $table, int $recordId,
 const BLOOD_TYPES = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 const WARD_TYPES  = ['emergency', 'maternity', 'icu', 'general', 'children', 'nicu', 'labour'];
 
+// What a community driver can tick about the patient, in plain words (no medical training needed)
+const SEEN_CODES  = ['bleeding', 'labour', 'breathing', 'accident', 'child', 'fever', 'pain', 'very_weak'];
+
 // One alert row. $to = 'user' or 'hospital' (= whoever is on shift there). Never sends anything itself.
 function notify(PDO $pdo, string $to, int $id, string $type, ?int $transferId = null, ?array $payload = null): void {
     $pdo->prepare("INSERT INTO notifications (recipient_user_id, recipient_hospital_id, channel, type, payload, transfer_id)

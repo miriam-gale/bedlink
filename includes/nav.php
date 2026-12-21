@@ -45,8 +45,8 @@ $menus = [
         'nav.ambulance' => '/bedlink/ambulance/',
     ],
 
-        'community_driver' => [
-        'nav.ambulance' => '/bedlink/ambulance/',
+          'community_driver' => [
+        'nav.driver' => '/bedlink/driver/',
     ],
 
     'blood_bank' => [

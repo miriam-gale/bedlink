@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/i18n.php';
-requireRole(['ambulance_crew', 'doctor', 'midwife', 'coordinator']);   // same roles as api/match.php and api/hold.php
+requireRole(['ambulance_crew', 'doctor', 'midwife', 'coordinator', 'community_driver']);   // same roles as api/match.php and api/hold.php
 
 $radius = (int)($_GET['radius'] ?? 10);
 if (!in_array($radius, [10, 25, 50], true)) $radius = 10;

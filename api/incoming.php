@@ -4,12 +4,14 @@ require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../includes/geo.php';
 require_once __DIR__ . '/../includes/expiry.php';
+require_once __DIR__ . '/../includes/i18n.php';     // community-driver lines are written in the nurse's language
 
 requireRole(['ward_nurse', 'doctor']);
 runExpiry($pdo);
 
 $st = $pdo->prepare("
     SELECT t.transfer_id, t.stage, t.created_at, u.unit_name AS unit, b.label AS bed_label,
+           t.type, t.observations, u.full_name AS from_name, u.phone AS from_phone,
            TIMESTAMPDIFF(SECOND, t.created_at, NOW()) AS age_s,
            h.latitude AS hlat, h.longitude AS hlng,
            ho.handover_id, ho.triage, ho.vitals, ho.treatment_given AS treatment, ho.details,
@@ -29,10 +31,19 @@ $st->execute([$_SESSION['hospital_id']]);
 
 $out = [];
 foreach ($st->fetchAll() as $r) {
+    // A community driver (taxi, okada) instead of an ambulance: say so, and show what they saw, in plain words
+    $isRide = $r['type'] === 'community_ride';
+    if ($isRide) {
+        $seen = json_decode($r['observations'] ?? '[]', true) ?: [];
+        $r['unit']      = t('drv.unit', ['name' => $r['from_name'], 'phone' => $r['from_phone']]);
+        $r['details']   = $seen ? implode(', ', array_map(fn($c) => t('seen.' . $c), $seen)) : t('drv.nothing_ticked');
+        $r['treatment'] = t('drv.no_handover');
+    }
     $km = $r['lat'] !== null ? distanceKm((float)$r['lat'], (float)$r['lng'], (float)$r['hlat'], (float)$r['hlng']) : null;
     $eta = $km !== null ? etaMinutes($km) : null;
     $out[] = [
         'transfer_id' => (int)$r['transfer_id'],
+        'is_community_ride' => $isRide,
         'stage' => $r['stage'],
         'unit' => $r['unit'],
         'bed_label' => $r['bed_label'],
