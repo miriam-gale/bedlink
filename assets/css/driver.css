@@ -1,0 +1,80 @@
+/* =========================================================
+   assets/css/driver.css: the community driver's page (driver/index.php) only.
+   The form itself reuses the ambulance page styles (.amb, .chips, .gps) from style.css.
+   ========================================================= */
+
+body.page-driver .drv-page {
+    width: 100%;
+    max-width: 820px;
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+}
+
+body.page-driver .drv-head h1 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+
+body.page-driver .drv-head p {
+    margin: 0.3rem 0 1rem;
+    color: var(--muted);
+}
+
+/* "Back to your trip" */
+body.page-driver .drv-active {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+/* Call 112 first */
+body.page-driver .drv-112 {
+    margin: 0 0 1.25rem;
+    padding: 1rem 1.1rem;
+    border: 2px solid #ef4444;
+    border-radius: 14px;
+    background: rgba(239, 68, 68, 0.10);
+}
+
+body.page-driver .drv-112 h2 {
+    margin: 0 0 0.3rem;
+    font-size: 1.05rem;
+    color: #fca5a5;
+}
+
+body.page-driver .drv-112 p {
+    margin: 0 0 0.75rem;
+}
+
+body.page-driver .drv-112__call {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* What you can see: 8 small chips */
+body.page-driver .drv-hint {
+    width: 100%;
+    margin: 0 0 0.5rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+body.page-driver .drv-seen-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* Light mode (the page starts dark, like the ambulance page, but the 🌙 button can switch it) */
+body.page-driver:not(.dark) .drv-112 h2 {
+    color: #b91c1c;
+}

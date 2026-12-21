@@ -16,7 +16,7 @@ $to = ['accept' => 'accepted', 'reject' => 'rejected', 'in_transit' => 'in_trans
 if (!$to) fail(422, 'Unknown action');
 
 $isHospital = in_array($action, ['accept', 'reject'], true);
-requireRole($isHospital ? ['ward_nurse', 'doctor'] : ['ambulance_crew', 'doctor', 'midwife', 'coordinator']);
+requireRole($isHospital ? ['ward_nurse', 'doctor'] : ['ambulance_crew', 'doctor', 'midwife', 'coordinator', 'community_driver']);
 if (in_array($action, ['reject', 'cancel'], true) && $reason === '') fail(422, 'Please give a reason');
 
 $result = withRetry($pdo, function () use ($pdo, $id, $action, $to, $reason, $isHospital) {

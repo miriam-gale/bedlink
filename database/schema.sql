@@ -200,6 +200,7 @@ CREATE TABLE transfers (
   bed_id           INT UNSIGNED NULL,
   blood_type       ENUM('A+','A-','B+','B-','AB+','AB-','O+','O-') NULL,
   blood_units      TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  observations     JSON NULL,                   -- community rides: what the driver saw, e.g. ["bleeding","child"]
   incident_id      INT UNSIGNED NULL,
   stage            ENUM('pending','accepted','in_transit','arrived',
                         'rejected','expired','cancelled','turned_away') NOT NULL DEFAULT 'pending',

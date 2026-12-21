@@ -9,6 +9,9 @@
     const TRANSFER_API = page.dataset.transferApi;
     const HOLD_API = page.dataset.holdApi;
     const LOCATION_API = page.dataset.locationApi;
+    // Where to go when the trip ends: crews go back to the ambulance page, community drivers to theirs
+    const HOME = page.dataset.home || '/bedlink/ambulance/index.php';
+    const IS_DRIVER = page.dataset.driver === '1';
 
     const POLL_MS = 5000;
     const GPS_MS = 15000;
@@ -365,9 +368,7 @@
 
             if (!res.ok) {
                 if (res.status === 404) {
-                    window.location.replace(
-                        '/bedlink/ambulance/index.php'
-                    );
+                    window.location.replace(HOME);
                 }
 
                 return;
@@ -384,9 +385,7 @@
                 );
 
                 window.setTimeout(() => {
-                    window.location.replace(
-                        '/bedlink/ambulance/index.php'
-                    );
+                    window.location.replace(HOME);
                 }, 1500);
 
                 return;
@@ -483,6 +482,12 @@
             stopGps();
             renderAll();
 
+            // Drivers have no medical handover: back to their page with a "well done" message
+            if (IS_DRIVER) {
+                window.location.assign(HOME + '?arrived=1');
+                return;
+            }
+
             window.location.assign(
                 '/bedlink/ambulance/handover.php?transfer_id=' +
                 encodeURIComponent(state.transferId)
@@ -521,9 +526,7 @@
 
             stopLoops();
 
-            window.location.assign(
-                '/bedlink/ambulance/index.php'
-            );
+            window.location.assign(HOME);
         } catch (error) {
             notify(translate('err.server'), 'error');
         } finally {

@@ -5,7 +5,7 @@ require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../includes/expiry.php';
 require_once __DIR__ . '/../classes/Matcher.php';
 
-requireRole(['ambulance_crew', 'doctor', 'midwife', 'coordinator']);
+requireRole(['ambulance_crew', 'doctor', 'midwife', 'coordinator', 'community_driver']);
 runExpiry($pdo);
 
 $st = $pdo->prepare("

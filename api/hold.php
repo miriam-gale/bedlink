@@ -7,7 +7,7 @@ require_once __DIR__ . '/../includes/geo.php';
 require_once __DIR__ . '/../classes/Matcher.php';
 require_once __DIR__ . '/../classes/Transfer.php';
 
-requireRole(['ambulance_crew', 'doctor', 'midwife', 'coordinator']);
+requireRole(['ambulance_crew', 'doctor', 'midwife', 'coordinator', 'community_driver']);
 checkCsrf();
 runExpiry($pdo);                                 // a hold that just ran out frees its bed first
 
@@ -27,6 +27,16 @@ if ($bloodUnits < 0 || $bloodUnits > 10) fail(422, 'Blood units must be 0 to 10'
 if ($bloodUnits > 0 && !in_array($bloodType, BLOOD_TYPES, true)) fail(422, 'Choose a blood type');
 if ($bloodUnits === 0) $bloodType = null;
 
+// Community drivers (taxi, okada): no blood (they can't carry it) and no medical handover.
+// They tick what they can see in plain words instead (SEEN_CODES in functions.php).
+$isDriver = ($_SESSION['role'] ?? '') === 'community_driver';
+$seen     = [];
+if ($isDriver) {
+    $bloodUnits = 0;
+    $bloodType  = null;
+    $seen = array_values(array_intersect(SEEN_CODES, (array)($in['seen'] ?? [])));
+}
+
 $nextBest = function () use ($pdo, $lat, $lng, $wardType, $hospitalId): ?array {
     if (!inGhana($lat, $lng)) return null;
     return Matcher::best($pdo, ['lat' => $lat, 'lng' => $lng, 'ward' => $wardType,
@@ -34,7 +44,7 @@ $nextBest = function () use ($pdo, $lat, $lng, $wardType, $hospitalId): ?array {
 };
 
 // ---- 3. The transaction ----
-$result = withRetry($pdo, function () use ($pdo, $hospitalId, $wardType, $bloodType, $bloodUnits, $userId, $replaces, $nextBest) {
+$result = withRetry($pdo, function () use ($pdo, $hospitalId, $wardType, $bloodType, $bloodUnits, $userId, $replaces, $nextBest, $isDriver, $seen) {
     $pdo->beginTransaction();
 
     // 3-pre. One active hold per crew. Lock this crew's user row first, so their own double-tap
@@ -83,9 +93,11 @@ $result = withRetry($pdo, function () use ($pdo, $hospitalId, $wardType, $bloodT
     $pdo->prepare("UPDATE beds SET status = 'held', updated_by = ? WHERE bed_id = ?")->execute([$userId, $row['bed_id']]);
     $pdo->prepare("INSERT INTO bed_updates (bed_id, old_status, new_status, source, updated_by) VALUES (?, 'free', 'held', 'hold', ?)")
         ->execute([$row['bed_id'], $userId]);
-    $pdo->prepare("INSERT INTO transfers (type, from_user_id, to_hospital_id, bed_id, blood_type, blood_units, stage, hold_until)
-                   VALUES ('ambulance', ?, ?, ?, ?, ?, 'pending', NOW() + INTERVAL 30 MINUTE)")
-        ->execute([$userId, $hospitalId, $row['bed_id'], $bloodType, $bloodUnits]);
+    $pdo->prepare("INSERT INTO transfers (type, from_user_id, driver_user_id, to_hospital_id, bed_id, blood_type, blood_units,
+                                          observations, stage, hold_until)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', NOW() + INTERVAL 30 MINUTE)")
+        ->execute([$isDriver ? 'community_ride' : 'ambulance', $userId, $isDriver ? $userId : null, $hospitalId,
+                   $row['bed_id'], $bloodType, $bloodUnits, $seen ? json_encode($seen) : null]);
     $transferId = (int)$pdo->lastInsertId();
 
     // 3d. Reroute (Should): give back the old hold in the SAME transaction.
