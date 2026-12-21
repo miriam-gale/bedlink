@@ -1,80 +1,413 @@
 /* =========================================================
    assets/css/driver.css: the community driver's page (driver/index.php) only.
-   The form itself reuses the ambulance page styles (.amb, .chips, .gps) from style.css.
+   Numbered steps: 1 where are you, 2 what kind of care, 3 what can you see.
+   Every rule starts with body.page-driver, so no other page changes.
    ========================================================= */
+
+body.page-driver {
+    --drv-purple: #7c3aed;
+    --drv-purple-soft: rgba(124, 58, 237, 0.18);
+    --drv-green: #10b981;
+    --drv-red: #dc2626;
+    --drv-card: var(--card);
+    --drv-line: var(--border);
+}
 
 body.page-driver .drv-page {
     width: 100%;
-    max-width: 820px;
-    padding-top: 1.5rem;
-    padding-bottom: 3rem;
+    max-width: 880px;
+    padding-top: 1.25rem;
+    padding-bottom: 2rem;
 }
 
+body.page-driver .drv-page svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ---------- Heading ---------- */
 body.page-driver .drv-head h1 {
     margin: 0;
     font-family: var(--display);
-    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-size: clamp(1.6rem, 4vw, 2.3rem);
+    line-height: 1.15;
 }
 
 body.page-driver .drv-head p {
-    margin: 0.3rem 0 1rem;
+    margin: 0.35rem 0 1rem;
     color: var(--muted);
 }
 
-/* "Back to your trip" */
+/* "You are already on a trip" */
 body.page-driver .drv-active {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
+    margin-bottom: 1rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--drv-purple);
+    border-radius: 14px;
+    background: var(--drv-purple-soft);
+    font-weight: 600;
 }
 
-/* Call 112 first */
+/* ---------- Call 112 first (compact: icon, text, button on the right) ---------- */
 body.page-driver .drv-112 {
-    margin: 0 0 1.25rem;
-    padding: 1rem 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin: 0 0 1.4rem;
+    padding: 0.85rem 1rem;
     border: 2px solid #ef4444;
     border-radius: 14px;
-    background: rgba(239, 68, 68, 0.10);
+    background: rgba(220, 38, 38, 0.14);
 }
 
-body.page-driver .drv-112 h2 {
-    margin: 0 0 0.3rem;
-    font-size: 1.05rem;
+body.page-driver .drv-112__icon {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
     color: #fca5a5;
 }
 
-body.page-driver .drv-112 p {
-    margin: 0 0 0.75rem;
+body.page-driver .drv-112__text {
+    flex: 1;
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.4;
+}
+
+body.page-driver .drv-112__text strong {
+    color: #fecaca;
 }
 
 body.page-driver .drv-112__call {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
-    background: #dc2626;
-    border-color: #dc2626;
+    gap: 0.45rem;
+    min-height: 48px;
+    padding: 0 1.1rem;
+    border-radius: 12px;
+    background: var(--drv-red);
     color: #fff;
     font-weight: 700;
     text-decoration: none;
+    white-space: nowrap;
 }
 
-/* What you can see: 8 small chips */
+body.page-driver .drv-112__call svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* ---------- Steps ---------- */
+body.page-driver .drv-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+}
+
+body.page-driver .drv-step {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+body.page-driver .drv-step__title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 0.7rem;
+    padding: 0;
+    font-family: var(--display);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+body.page-driver .drv-num {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--drv-purple);
+    color: #fff;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+
 body.page-driver .drv-hint {
-    width: 100%;
-    margin: 0 0 0.5rem;
+    margin: -0.3rem 0 0.7rem;
     font-size: 0.9rem;
     color: var(--muted);
 }
 
-body.page-driver .drv-seen-chips {
+/* 1. Location card with a green tick once found */
+body.page-driver .drv-loc {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+    align-items: center;
+    gap: 0.8rem;
+    min-height: 60px;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--drv-line);
+    border-radius: 14px;
+    background: var(--drv-card);
 }
 
-/* Light mode (the page starts dark, like the ambulance page, but the 🌙 button can switch it) */
-body.page-driver:not(.dark) .drv-112 h2 {
+body.page-driver .drv-loc__pin {
+    width: 26px;
+    height: 26px;
+    color: #a78bfa;
+    flex-shrink: 0;
+}
+
+body.page-driver .drv-loc__text {
+    flex: 1;
+    margin: 0;
+    font-weight: 600;
+}
+
+body.page-driver .drv-loc__ok {
+    width: 28px;
+    height: 28px;
+    color: var(--drv-green);
+    stroke-width: 2.2;
+    visibility: hidden;
+}
+
+body.page-driver .drv-loc.is-found {
+    border-color: rgba(16, 185, 129, 0.55);
+}
+
+body.page-driver .drv-loc.is-found .drv-loc__ok {
+    visibility: visible;
+}
+
+body.page-driver .drv-town {
+    margin-top: 0.75rem;
+}
+
+body.page-driver .drv-town[hidden] {
+    display: none;
+}
+
+body.page-driver .drv-town label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+}
+
+/* 2. Care: 3 big cards, a ✓ badge on the chosen one */
+body.page-driver .drv-care {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+body.page-driver .drv-care label {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 104px;
+    padding: 0.9rem 0.5rem;
+    border: 1.5px solid var(--drv-line);
+    border-radius: 14px;
+    background: var(--drv-card);
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+}
+
+body.page-driver .drv-care svg {
+    width: 34px;
+    height: 34px;
+}
+
+/* 3. What you can see: rows with a tick box on the right */
+body.page-driver .drv-seen {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.6rem;
+}
+
+body.page-driver .drv-seen label {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 54px;
+    padding: 0.45rem 0.7rem;
+    border: 1.5px solid var(--drv-line);
+    border-radius: 12px;
+    background: var(--drv-card);
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+body.page-driver .drv-seen svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+body.page-driver .drv-seen span {
+    flex: 1;
+    min-width: 0;
+}
+
+body.page-driver .drv-box {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    border: 2px solid #64748b;
+    border-radius: 5px;
+}
+
+/* The real radio / tick box is hidden but still works with the keyboard and screen readers */
+body.page-driver .drv-care input,
+body.page-driver .drv-seen input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
+
+/* Chosen: purple, with a ✓ */
+body.page-driver .drv-care label:has(input:checked),
+body.page-driver .drv-seen label:has(input:checked) {
+    border-color: var(--drv-purple);
+    background: var(--drv-purple-soft);
+}
+
+body.page-driver .drv-care label:has(input:checked)::after {
+    content: "✓";
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--drv-purple);
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+body.page-driver .drv-seen label:has(input:checked) .drv-box {
+    border-color: #fff;
+    background: #fff;
+    position: relative;
+}
+
+body.page-driver .drv-seen label:has(input:checked) .drv-box::after {
+    content: "✓";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--drv-purple);
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+/* Keyboard users can see where they are */
+body.page-driver .drv-care label:has(input:focus-visible),
+body.page-driver .drv-seen label:has(input:focus-visible) {
+    outline: 3px solid #a78bfa;
+    outline-offset: 2px;
+}
+
+/* ---------- Find a hospital ---------- */
+body.page-driver .drv-find {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 100%;
+    min-height: 60px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--drv-green);
+    color: #fff;
+    font-family: var(--display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+body.page-driver .drv-find svg {
+    width: 24px;
+    height: 24px;
+    stroke-width: 2.4;
+}
+
+body.page-driver .drv-find:hover {
+    filter: brightness(1.08);
+}
+
+/* ---------- Light mode ---------- */
+body.page-driver:not(.dark) .drv-112__icon,
+body.page-driver:not(.dark) .drv-112__text strong {
     color: #b91c1c;
+}
+
+body.page-driver:not(.dark) .drv-care label:has(input:checked)::after {
+    background: var(--drv-purple);
+    color: #fff;
+}
+
+body.page-driver:not(.dark) .drv-seen label:has(input:checked) .drv-box {
+    border-color: var(--drv-purple);
+    background: var(--drv-purple);
+}
+
+body.page-driver:not(.dark) .drv-seen label:has(input:checked) .drv-box::after {
+    color: #fff;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+    body.page-driver .drv-112 {
+        flex-wrap: wrap;
+    }
+
+    body.page-driver .drv-112__text {
+        flex-basis: calc(100% - 45px);
+    }
+
+    body.page-driver .drv-112__call {
+        width: 100%;
+        justify-content: center;
+    }
+
+    body.page-driver .drv-care label {
+        min-height: 92px;
+        font-size: 0.9rem;
+    }
+
+    body.page-driver .drv-seen {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* The button stays at the bottom of the screen, no scrolling to find it */
+    body.page-driver .drv-submit {
+        position: sticky;
+        bottom: 0;
+        z-index: 5;
+        padding: 0.75rem 0 calc(0.75rem + env(safe-area-inset-bottom));
+        background: linear-gradient(to top, var(--bg) 70%, transparent);
+    }
 }

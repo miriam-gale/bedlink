@@ -36,7 +36,7 @@ require __DIR__ . '/../includes/header.php';
 ?>
 <link rel="stylesheet" href="/bedlink/assets/css/driver.css">
 
-<main class="container amb drv-page">
+<main class="container drv-page">
 
     <header class="drv-head">
         <h1><?= e(t('drv.title')) ?></h1>
@@ -48,67 +48,88 @@ require __DIR__ . '/../includes/header.php';
     <?php endif; ?>
 
     <?php if ($activeTrip): ?>
-        <p class="banner banner--warn drv-active" role="status">
+        <div class="drv-active" role="status">
             <span><?= e(t('drv.active_trip')) ?></span>
             <a class="btn btn--primary" href="/bedlink/ambulance/trip.php?transfer_id=<?= $activeTrip ?>"><?= e(t('drv.back_to_trip')) ?></a>
-        </p>
+        </div>
     <?php endif; ?>
 
     <!-- Safety first: some patients need an ambulance, not a car -->
     <section class="drv-112" role="note" aria-labelledby="drv-112-title">
-        <h2 id="drv-112-title"><?= e(t('drv.112_title')) ?></h2>
-        <p><?= e(t('drv.112_text')) ?></p>
-        <a class="btn drv-112__call" href="tel:112"><?= e(t('help.call112')) ?></a>
+        <svg class="drv-112__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 10v5M12 18h.01"/></svg>
+        <p class="drv-112__text"><strong id="drv-112-title"><?= e(t('drv.112_title')) ?></strong> <?= e(t('drv.112_text')) ?></p>
+        <a class="drv-112__call" href="tel:112">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+            <?= e(t('help.call112')) ?>
+        </a>
     </section>
 
-    <!-- Where you are (filled by ambulance.js) -->
-    <p id="gps-line" class="gps" aria-live="polite"><?= e(t('amb.gps_wait')) ?></p>
-    <div id="town-box" hidden>
-        <label for="town"><?= e(t('amb.choose_town')) ?></label>
-        <input id="town" type="text" list="towns" autocomplete="off" placeholder="<?= e(t('amb.town')) ?>">
-        <datalist id="towns"></datalist>
-    </div>
-
-    <form id="amb-form">
+    <form id="amb-form" class="drv-form">
         <input type="hidden" id="lat">
         <input type="hidden" id="lng">
 
-        <!-- 1. What kind of care -->
-        <fieldset class="chips amb-ward-chips">
-            <legend><?= e(t('drv.ward')) ?></legend>
-            <label>
-                <input type="radio" name="ward" value="emergency" checked>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V8h3v8h15v4H3Z"/><path d="M7 12h14M7 8h14M12 4h4M14 2v4"/></svg>
-                <span><?= e(t('ward.emergency')) ?></span>
-            </label>
-            <label>
-                <input type="radio" name="ward" value="maternity">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><path d="M8 22v-5a4 4 0 0 1 8 0v5"/><path d="M8 13l4 3 4-3"/><path d="M17 8c2 0 3 1 3 3"/></svg>
-                <span><?= e(t('ward.maternity')) ?></span>
-            </label>
-            <label>
-                <input type="radio" name="ward" value="children">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><path d="M2 21v-2a6 6 0 0 1 12 0v2"/><path d="M14 14a6 6 0 0 1 8 5v2"/></svg>
-                <span><?= e(t('ward.children')) ?></span>
-            </label>
-        </fieldset>
+        <!-- 1. Where are you (ambulance.js fills #gps-line, driver.js shows the tick) -->
+        <section class="drv-step" aria-labelledby="drv-step1">
+            <h2 class="drv-step__title" id="drv-step1"><span class="drv-num" aria-hidden="true">1</span><?= e(t('drv.where')) ?></h2>
+            <div class="drv-loc" id="drv-loc">
+                <svg class="drv-loc__pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.5 7-13a7 7 0 0 0-14 0c0 5.5 7 13 7 13Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                <p id="gps-line" class="drv-loc__text" aria-live="polite"><?= e(t('amb.gps_wait')) ?></p>
+                <svg class="drv-loc__ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/></svg>
+            </div>
+            <div id="town-box" class="drv-town" hidden>
+                <label for="town"><?= e(t('amb.choose_town')) ?></label>
+                <input id="town" type="text" list="towns" autocomplete="off" placeholder="<?= e(t('amb.town')) ?>">
+                <datalist id="towns"></datalist>
+            </div>
+        </section>
 
-        <!-- 2. What you can see (optional, plain words, goes to the hospital) -->
-        <fieldset class="chips drv-seen-chips">
-            <legend><?= e(t('drv.seen')) ?></legend>
-            <p class="drv-hint"><?= e(t('drv.seen_hint')) ?></p>
-            <?php foreach (SEEN_CODES as $code): ?>
+        <!-- 2. What kind of care -->
+        <fieldset class="drv-step">
+            <legend class="drv-step__title"><span class="drv-num" aria-hidden="true">2</span><?= e(t('drv.ward')) ?></legend>
+            <div class="drv-care">
                 <label>
-                    <input type="checkbox" name="seen" value="<?= e($code) ?>">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><?= $seenIcons[$code] ?? '' ?></svg>
-                    <span><?= e(t('seen.' . $code)) ?></span>
+                    <input type="radio" name="ward" value="emergency" checked>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M5 21h14v-3H5Z"/><path d="M12 2v2M4.2 5.2l1.4 1.4M19.8 5.2l-1.4 1.4"/></svg>
+                    <span><?= e(t('ward.emergency')) ?></span>
                 </label>
-            <?php endforeach; ?>
+                <label>
+                    <input type="radio" name="ward" value="maternity">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><path d="M8 22v-5a4 4 0 0 1 8 0v5"/><path d="M8 13l4 3 4-3"/></svg>
+                    <span><?= e(t('ward.maternity')) ?></span>
+                </label>
+                <label>
+                    <input type="radio" name="ward" value="children">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M9 15s1 1.5 3 1.5 3-1.5 3-1.5"/></svg>
+                    <span><?= e(t('ward.children')) ?></span>
+                </label>
+            </div>
         </fieldset>
 
-        <button class="btn btn-big btn--primary" type="submit"><?= e(t('drv.find')) ?></button>
+        <!-- 3. What you can see (optional, plain words, goes to the hospital) -->
+        <fieldset class="drv-step">
+            <legend class="drv-step__title"><span class="drv-num" aria-hidden="true">3</span><?= e(t('drv.seen')) ?></legend>
+            <p class="drv-hint"><?= e(t('drv.seen_hint')) ?></p>
+            <div class="drv-seen">
+                <?php foreach (SEEN_CODES as $code): ?>
+                    <label>
+                        <input type="checkbox" name="seen" value="<?= e($code) ?>">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><?= $seenIcons[$code] ?? '' ?></svg>
+                        <span><?= e(t('seen.' . $code)) ?></span>
+                        <i class="drv-box" aria-hidden="true"></i>
+                    </label>
+                <?php endforeach; ?>
+            </div>
+        </fieldset>
+
+        <div class="drv-submit">
+            <button class="btn drv-find" type="submit">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                <?= e(t('drv.find')) ?>
+            </button>
+        </div>
     </form>
 </main>
 
 <script src="/bedlink/assets/js/ambulance.js" defer></script>
+<script src="/bedlink/assets/js/driver.js" defer></script>
 <?php require __DIR__ . '/../includes/footer.php'; ?>
