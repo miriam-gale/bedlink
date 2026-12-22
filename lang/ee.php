@@ -665,5 +665,33 @@ $words = [
   'blood.update'           => 'Trɔ xexlẽmea',   // EN: Update Count  (DRAFT: speaker to check)
   'blood.update_failed'    => 'Mete ŋu trɔ ʋu ƒe xexlẽme o.',   // EN: Failed to update blood stock  (DRAFT: speaker to check)
   'blood.units_invalid'    => 'Ele be akpawo nanye xexlẽdzesi blibo si le 0 kple 999 dome.',   // EN: Units must be a whole number between 0 and 999  (DRAFT: speaker to check)
+
+
+    // --- Community driver page (driver/index.php), added Dec 2026 ---
+  // DRAFT: every line below must be checked by a native Ewe speaker. The 112 lines are safety text: check them first.
+  'nav.driver'         => 'Kplɔ dɔnɔ vɛ',   // EN: Bring a patient
+  'drv.title'          => 'Kplɔ dɔnɔ yi kɔdzi',   // EN: Bring a patient to hospital
+  'drv.subtitle'       => 'Di kɔdzi si te ɖe ŋuwò si aba le, lé eɖe asi, eye kɔdzi la adzra ɖo ɖe ŋuwò.',   // EN: Find the nearest hospital with a free bed, hold it, and the hospital gets ready for you.
+  'drv.112_title'      => 'Yɔ 112 gbã ne ame la:',   // EN: Call 112 first if the person:
+  'drv.112_text'       => 'mele gbɔ ɖem o, mele nyɔnyɔm o, ʋu le dodom ŋutɔ eye metɔ o, alo ɖewohĩ wòxɔ abi le ta, kɔ alo megbe. Kɔdzivu ƒe ha ate ŋu akpe ɖe eŋu le mɔ dzi.',   // EN: is not breathing, will not wake up, is bleeding a lot that will not stop, or may have hurt their head, neck or back. An ambulance team can help on the way.
+  'drv.where'          => 'Afi ka nèle?',   // EN: Where are you?
+  'drv.ward'           => 'Dɔyɔyɔ ka hiã?',   // EN: What kind of care?
+  'drv.seen'           => 'Nu ka nèkpɔ? (ne èlɔ̃)',   // EN: What can you see? (optional)
+  'drv.seen_hint'      => 'Tia nu si nèkpɔ. Kɔdzi la axɔe hafi nàɖo. Mehiã be nànya atikewɔwɔ ƒe nyawo o.',   // EN: Tick what you can see. The hospital gets this before you arrive. You do not need to know medical words.
+  'drv.find'           => 'Di kɔdzi',   // EN: Find a hospital
+  'drv.active_trip'    => 'Èle dɔnɔ kplɔm yi kɔdzi xoxo.',   // EN: You are already taking a patient to hospital.
+  'drv.back_to_trip'   => 'Trɔ yi wò mɔzɔzɔ dzi',   // EN: Back to your trip
+  'drv.arrived_ok'     => 'Akpe. Kɔdzi la nya be èɖo.',   // EN: Thank you. The hospital knows you have arrived.
+  'drv.unit'           => 'Du me ʋukulá: {name} ({phone})',   // EN: Community driver: {name} ({phone})
+  'drv.nothing_ticked' => 'Ʋukulá la metia naneke o',   // EN: Driver did not tick anything
+  'drv.no_handover'    => 'Dɔyɔyɔ ŋuti nyatakaka meli o (menye kɔdzivu o)',   // EN: No medical handover (not an ambulance)
+  'seen.bleeding'      => 'Ʋu le dodom',   // EN: Bleeding
+  'seen.labour'        => 'Le vi dzim',   // EN: In labour
+  'seen.breathing'     => 'Gbɔ ɖeɖe sesẽ',   // EN: Hard to breathe
+  'seen.accident'      => 'Mɔ dzi ʋugbagba',   // EN: Road accident
+  'seen.child'         => 'Ðevi',   // EN: A child
+  'seen.fever'         => 'Eƒe lãme xɔ dzo ŋutɔ (asrã)',   // EN: Very hot (fever)
+  'seen.pain'          => 'Le vevesese ŋutɔ',   // EN: In a lot of pain
+  'seen.very_weak'     => 'Ŋusẽ mele eŋu kura o',   // EN: Very weak
 ];
 return array_filter($words, fn($w) => $w !== '');   // skip the ones not translated yet

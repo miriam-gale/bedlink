@@ -662,4 +662,31 @@ return [
   'blood.update_failed'    => 'Yɛantumi ansesa mogya dodow no.',   // EN: Failed to update blood stock
   'blood.units_invalid'    => 'Ɛsɛ sɛ units no yɛ nɔma a ɛwɔ 0 ne 999 ntam.',   // EN: Units must be a whole number between 0 and 999
 
+  // --- Community driver page (driver/index.php), added Dec 2026 ---
+// DRAFT: every line below must be checked by a native Twi speaker. The 112 lines are safety text: check them first.
+'nav.driver'         => 'Fa ɔyarefo bra',   // EN: Bring a patient
+'drv.title'          => 'Fa ɔyarefo kɔ ayaresabea',   // EN: Bring a patient to hospital
+'drv.subtitle'       => 'Hwehwɛ ayaresabea a ɛbɛn wo a mpa da hɔ, kura mu, na ayaresabea no bɛsiesie ne ho ama wo.',   // EN: Find the nearest hospital with a free bed, hold it, and the hospital gets ready for you.
+'drv.112_title'      => 'Frɛ 112 kane sɛ onipa no:',   // EN: Call 112 first if the person:
+'drv.112_text'       => 'ɔnhome, ɔnnyane, mogya retu no bebree na ɛrennyae, anaasɛ ebia wapira ne ti, ne kɔn anaa n\'akyi. Ambulance kuw no betumi aboa wo wɔ kwan so.',   // EN: is not breathing, will not wake up, is bleeding a lot that will not stop, or may have hurt their head, neck or back. An ambulance team can help on the way.
+'drv.where'          => 'Wowɔ he?',   // EN: Where are you?
+'drv.ward'           => 'Ayaresa bɛn na ɛhia?',   // EN: What kind of care?
+'drv.seen'           => 'Dɛn na wuhu? (sɛ wopɛ a)',   // EN: What can you see? (optional)
+'drv.seen_hint'      => 'Paw deɛ wuhu no. Ayaresabea no benya eyi ansa na woadu hɔ. Ɛnhia sɛ wunim ayaresa nsɛmfua.',   // EN: Tick what you can see. The hospital gets this before you arrive. You do not need to know medical words.
+'drv.find'           => 'Hwehwɛ ayaresabea',   // EN: Find a hospital
+'drv.active_trip'    => 'Wode ɔyarefo rekɔ ayaresabea dedaw.',   // EN: You are already taking a patient to hospital.
+'drv.back_to_trip'   => 'San kɔ w\'akwantuo so',   // EN: Back to your trip
+'drv.arrived_ok'     => 'Meda wo ase. Ayaresabea no nim sɛ woadu hɔ.',   // EN: Thank you. The hospital knows you have arrived.
+'drv.unit'           => 'Kurom kaa kafo: {name} ({phone})',   // EN: Community driver: {name} ({phone})
+'drv.nothing_ticked' => 'Kaa kafo no mpaw hwee',   // EN: Driver did not tick anything
+'drv.no_handover'    => 'Ayaresa nsɛm biara nni hɔ (ɛnyɛ ambulance)',   // EN: No medical handover (not an ambulance)
+'seen.bleeding'      => 'Mogya retu',   // EN: Bleeding
+'seen.labour'        => 'Ɔrewo',   // EN: In labour
+'seen.breathing'     => 'Ɔhome yɛ den',   // EN: Hard to breathe
+'seen.accident'      => 'Kwan so akwanhyia',   // EN: Road accident
+'seen.child'         => 'Abofra',   // EN: A child
+'seen.fever'         => 'Ne ho hye no yiye (atiridii)',   // EN: Very hot (fever)
+'seen.pain'          => 'Ɔrete yaw yiye',   // EN: In a lot of pain
+'seen.very_weak'     => 'Ne ho abrɛ yiye',   // EN: Very weak
+
 ];
