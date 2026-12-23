@@ -757,6 +757,44 @@ $words = [
   'dsp.err.reason'          => 'Hala yiŋtoo ko klɛŋklɛŋ.',   // EN: Choose a reason first.
   'dsp.err.gone'            => 'Aŋmɛ tswaa nɛɛ naa momo.',   // EN: This call was already closed.
 
+    // --- Dispatcher: sending a crew, calls on the crew and driver pages (parts 4B and 4C), added Dec 2026 ---
+  // DRAFT: every line below must be checked by a native Ga speaker.
+  'dsp.status.accepted'       => 'Kuu lɛ miiba',   // EN: Crew on the way
+  'dsp.late_noanswer'         => '{crew} hereee nɔ miniti {n}. Tsu kuu kroko.',   // EN: {crew} has not answered for {n} minutes. Send another crew.
+  'dsp.crew'                  => 'Kuu',   // EN: Crew
+  'dsp.crew_accepted'         => 'Amɛkpɛlɛ nɔ, amɛmiiba',   // EN: Accepted, on the way
+  'dsp.crew_waiting'          => 'Miimɛ hetoo (atsu: {time})',   // EN: Waiting for an answer (sent: {time})
+  'dsp.send_label'            => 'Kuui ni amɛbɛ nitsumɔ',   // EN: Free crews
+  'dsp.send_other'            => 'Loo tsu',   // EN: Or send
+  'dsp.no_crews'              => 'Kuu ko bɛ bianɛ. Kuu loo kar kudɔlɔ baajie ehe kpo biɛ kɛ amɛ BedLink krataa lɛ gbele ni amɛyɔɔɔ gbɛ nɔ.',   // EN: No free crews right now. A crew or driver shows here while their BedLink page is open and they are not on a trip.
+  'dsp.crew_km'               => '{km} km jɛmɛ',   // EN: {km} km away
+  'dsp.crew_seen'             => 'ana: {time}',   // EN: last seen: {time}
+  'dsp.send'                  => 'Tsu',   // EN: Send
+  'dsp.send_confirm'          => 'Tsu {crew} kɛya tswaa {ref} lɛ?',   // EN: Send {crew} to call {ref}?
+  'dsp.sent_ok'               => 'Atsu tswaa {ref} aha {crew}.',   // EN: Call {ref} sent to {crew}.
+  'dsp.declined_by'           => '{crew} kɛɛ dabi',   // EN: {crew} said no
+  'dsp.err.taken'             => 'Kuu ko ekpɛlɛ tswaa nɛɛ nɔ momo.',   // EN: A crew has already accepted this call.
+  'dsp.err.crew_busy'         => 'Kuu lɛ bɛ shi dɔŋŋ. Hala kroko.',   // EN: That crew is not free any more. Choose another one.
+  'call.new'                  => 'Tswaa hee kɛjɛ dispatchalɔ lɛ ŋɔɔ',   // EN: New call from the dispatcher
+  'call.yours'                => 'Otswaa',   // EN: Your call
+  'call.accept'               => 'Kpɛlɛ tswaa lɛ nɔ',   // EN: Accept call
+  'call.decline'              => 'Kpoo',   // EN: Decline
+  'call.decline_confirm'      => 'Kpoo tswaa {ref}? Dispatchalɔ lɛ baatsu kuu kroko.',   // EN: Decline call {ref}? The dispatcher will send another crew.
+  'call.next'                 => 'Yaa mɔ lɛ ŋɔɔ. Kɛ ekɛ bo yɔɔ lɛ, taomɔ helatsamɔhe yɛ shishi.',   // EN: Go to the person. When they are with you, find a hospital below.
+  'call.cant_go'              => 'Minyɛŋ maya dɔŋŋ',   // EN: I can't go after all
+  'call.cant_go_confirm'      => 'Kɛ tswaa {ref} aku asɛɛ aha dispatchalɔ lɛ? Ebaatsu kuu kroko.',   // EN: Give call {ref} back to the dispatcher? They will send another crew.
+  'call.accepted_ok'          => 'Okpɛlɛ tswaa {ref} nɔ. Dispatchalɔ lɛ naa akɛ omiiba.',   // EN: You accepted call {ref}. The dispatcher can see you are on the way.
+  'call.declined_ok'          => 'Tswaa {ref} eku esɛɛ eya dispatchalɔ lɛ ŋɔɔ.',   // EN: Call {ref} went back to the dispatcher.
+  'call.err.gone'             => 'Tswaa nɛɛ jeee obo dɔŋŋ. Ekolɛ dispatchalɔ lɛ eŋmɛ naa loo etsu kuu kroko.',   // EN: This call is no longer yours. The dispatcher may have closed it or sent another crew.
+  'dsp.status.trip'           => 'Amɛkɛ helatsɛ lɛ miiya helatsamɔhe',   // EN: Taking patient to hospital
+  'dsp.trip_to'               => 'Amɛkɛ helatsɛ lɛ miiya {hospital}',   // EN: Taking the patient to {hospital}
+  'dsp.driver_kind'           => 'Maŋ lɛ kar kudɔlɔ, helatsamɔ nibii bɛ',   // EN: Community driver, no medical kit
+  'dsp.reason.arrived'        => 'Helatsɛ lɛ eshɛ helatsamɔhe',   // EN: Patient reached hospital
+  'dsp.reason.crew_not_there' => 'Kuu lɛ naaa mɔ ko yɛ jɛmɛ',   // EN: Crew found nobody there
+  'call.not_there'            => 'Mɔ ko bɛ jɛmɛ',   // EN: Nobody there
+  'call.not_there_confirm'    => 'Ŋmɛ tswaa {ref} naa? Fee enɛ pɛ kɛ oshɛ jɛmɛ, otswa mɔ ni tswa lɛ, ni onaaa mɔ ko.',   // EN: Close call {ref}? Only do this if you are at the place, you called the caller, and you found nobody.
+  'call.not_there_ok'         => 'Aŋmɛ tswaa {ref} naa: mɔ ko bɛ jɛmɛ.',   // EN: Call {ref} closed: nobody there.
+
   ];
 
 return array_filter($words, fn($w) => $w !== '');   // skip the ones not translated yet
