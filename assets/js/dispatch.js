@@ -77,7 +77,7 @@
             el('span', 'dsp-badge dsp-badge--' + call.type, t('dsp.type.' + call.type)),
             el('span', 'dsp-ref', call.ref),
             el('span', 'dsp-status dsp-status--' + (call.accepted ? 'accepted' : call.status),
-               t(call.accepted ? 'dsp.status.accepted' : 'dsp.status.' + call.status)),
+               t(call.trip_active ? 'dsp.status.trip' : call.accepted ? 'dsp.status.accepted' : 'dsp.status.' + call.status)),
             el('span', 'dsp-age', agoText(ageNow(call)))
         );
         li.append(top);
@@ -152,7 +152,10 @@
         const v = el('div', 'dsp-value');
         v.append(el('strong', null, call.crew_name));
         if (call.crew_phone) v.append(phoneLink(call.crew_phone));
-        if (call.accepted) {
+        if (call.crew_kind === 'driver') v.append(el('span', 'dsp-chip', t('dsp.driver_kind')));
+        if (call.trip_active) {
+            v.append(el('span', 'dsp-chip is-good', t('dsp.trip_to', { hospital: call.trip_hospital })));
+        } else if (call.accepted) {
             v.append(el('span', 'dsp-chip is-good', t('dsp.crew_accepted')));
         } else {
             v.append(el('span', 'dsp-chip', t('dsp.crew_waiting', { time: agoText(call.sent_sec + sinceFetch()) })));
@@ -176,8 +179,9 @@
         call.crews.forEach((c) => {
             const item = el('li', 'dsp-crew');
             const info = el('div', 'dsp-crew__info');
-            info.append(el('strong', null, c.name),
-                        el('span', 'dsp-muted', t('dsp.crew_km', { km: c.km }) + ' · ' + t('dsp.crew_seen', { time: agoText(c.seen_sec + sinceFetch()) })));
+            info.append(el('strong', null, c.name));
+            if (c.kind === 'driver') info.append(el('span', 'dsp-chip', t('dsp.driver_kind')));
+            info.append(el('span', 'dsp-muted', t('dsp.crew_km', { km: c.km }) + ' · ' + t('dsp.crew_seen', { time: agoText(c.seen_sec + sinceFetch()) })));
             const btn = el('button', 'btn btn--primary dsp-send-btn', t('dsp.send'));
             btn.type = 'button';
             btn.addEventListener('click', () => send(call, c, btn));

@@ -85,7 +85,10 @@
         const actions = el('div', 'crew-call__actions');
         if (call.accepted) {
             box.append(el('p', 'crew-call__next', t('call.next')));
-            actions.append(button(t('call.cant_go'), 'btn', 'decline', t('call.cant_go_confirm', { ref: call.ref })));
+            actions.append(
+                button(t('call.cant_go'), 'btn', 'decline', t('call.cant_go_confirm', { ref: call.ref })),
+                button(t('call.not_there'), 'btn', 'not_there', t('call.not_there_confirm', { ref: call.ref }))
+            );
         } else {
             actions.append(
                 button(t('call.decline'), 'btn', 'decline', t('call.decline_confirm', { ref: call.ref })),
