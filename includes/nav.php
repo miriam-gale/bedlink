@@ -49,6 +49,10 @@ $menus = [
         'nav.driver' => '/bedlink/driver/',
     ],
 
+        'dispatcher' => [
+        'nav.dispatch' => '/bedlink/dispatch/',
+    ],
+
     'blood_bank' => [
         'nav.bloodbank' => '/bedlink/bloodbank/',
     ],
