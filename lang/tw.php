@@ -739,4 +739,42 @@ return [
 'dsp.err.reason'          => 'Paw deɛ ɛma ɛte saa kane.',   // EN: Choose a reason first.
 'dsp.err.gone'            => 'Wɔato frɛ yi mu dedaw.',   // EN: This call was already closed.
 
+// --- Dispatcher: sending a crew, calls on the crew and driver pages (parts 4B and 4C), added Dec 2026 ---
+// DRAFT: every line below must be checked by a native Twi speaker.
+'dsp.status.accepted'       => 'Kuw no reba',   // EN: Crew on the way
+'dsp.late_noanswer'         => '{crew} nnyee so simma {n} ni. Soma kuw foforo.',   // EN: {crew} has not answered for {n} minutes. Send another crew.
+'dsp.crew'                  => 'Kuw',   // EN: Crew
+'dsp.crew_accepted'         => 'Wɔagye atom, wɔreba',   // EN: Accepted, on the way
+'dsp.crew_waiting'          => 'Ɛretwɛn mmuae (wɔsomaa: {time})',   // EN: Waiting for an answer (sent: {time})
+'dsp.send_label'            => 'Kuw a wɔnni adwuma',   // EN: Free crews
+'dsp.send_other'            => 'Anaa soma',   // EN: Or send
+'dsp.no_crews'              => 'Kuw biara nni hɔ seesei. Kuw anaa kaa kafo bɛda adi ha bere a wɔn BedLink krataafa no bue na wɔnni akwantuo so.',   // EN: No free crews right now. A crew or driver shows here while their BedLink page is open and they are not on a trip.
+'dsp.crew_km'               => '{km} km akyiri',   // EN: {km} km away
+'dsp.crew_seen'             => 'wɔhuu no: {time}',   // EN: last seen: {time}
+'dsp.send'                  => 'Soma',   // EN: Send
+'dsp.send_confirm'          => 'Soma {crew} kɔ frɛ {ref} no ho?',   // EN: Send {crew} to call {ref}?
+'dsp.sent_ok'               => 'Wɔasoma frɛ {ref} akɔma {crew}.',   // EN: Call {ref} sent to {crew}.
+'dsp.declined_by'           => '{crew} kaa sɛ daabi',   // EN: {crew} said no
+'dsp.err.taken'             => 'Kuw bi agye frɛ yi atom dedaw.',   // EN: A crew has already accepted this call.
+'dsp.err.crew_busy'         => 'Kuw no nni hɔ bio. Paw foforo.',   // EN: That crew is not free any more. Choose another one.
+'call.new'                  => 'Frɛ foforo afi ɔdemafo hɔ',   // EN: New call from the dispatcher
+'call.yours'                => 'Wo frɛ',   // EN: Your call
+'call.accept'               => 'Gye frɛ no',   // EN: Accept call
+'call.decline'              => 'Po',   // EN: Decline
+'call.decline_confirm'      => 'Po frɛ {ref}? Ɔdemafo no bɛsoma kuw foforo.',   // EN: Decline call {ref}? The dispatcher will send another crew.
+'call.next'                 => 'Kɔ onipa no nkyɛn. Sɛ ɔka wo ho a, hwehwɛ ayaresabea wɔ ase ha.',   // EN: Go to the person. When they are with you, find a hospital below.
+'call.cant_go'              => 'Merentumi nkɔ bio',   // EN: I can't go after all
+'call.cant_go_confirm'      => 'Fa frɛ {ref} san ma ɔdemafo no? Ɔbɛsoma kuw foforo.',   // EN: Give call {ref} back to the dispatcher? They will send another crew.
+'call.accepted_ok'          => 'Woagye frɛ {ref}. Ɔdemafo no hu sɛ woreba.',   // EN: You accepted call {ref}. The dispatcher can see you are on the way.
+'call.declined_ok'          => 'Frɛ {ref} asan akɔ ɔdemafo no hɔ.',   // EN: Call {ref} went back to the dispatcher.
+'call.err.gone'             => 'Frɛ yi nyɛ wo dea bio. Ebia ɔdemafo no ato mu anaa ɔsomaa kuw foforo.',   // EN: This call is no longer yours. The dispatcher may have closed it or sent another crew.
+'dsp.status.trip'           => 'Wɔde ɔyarefo rekɔ ayaresabea',   // EN: Taking patient to hospital
+'dsp.trip_to'               => 'Wɔde ɔyarefo no rekɔ {hospital}',   // EN: Taking the patient to {hospital}
+'dsp.driver_kind'           => 'Kurom kaa kafo, ayaresa nneɛma nni ne nkyɛn',   // EN: Community driver, no medical kit
+'dsp.reason.arrived'        => 'Ɔyarefo no aduru ayaresabea',   // EN: Patient reached hospital
+'dsp.reason.crew_not_there' => 'Kuw no anhu obiara wɔ hɔ',   // EN: Crew found nobody there
+'call.not_there'            => 'Obiara nni hɔ',   // EN: Nobody there
+'call.not_there_confirm'    => 'To frɛ {ref} mu? Yɛ eyi nkutoo sɛ woadu hɔ, wofrɛɛ ɔfrɛfo no, na woanhu obiara.',   // EN: Close call {ref}? Only do this if you are at the place, you called the caller, and you found nobody.
+'call.not_there_ok'         => 'Wɔato frɛ {ref} mu: obiara nni hɔ.',   // EN: Call {ref} closed: nobody there.
+
 ];
