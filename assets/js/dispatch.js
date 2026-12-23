@@ -51,12 +51,18 @@
         return t('dsp.days_ago', { n: Math.floor(h / 24) });
     }
 
+    function sinceFetch() {
+        return Math.floor((Date.now() - state.fetchedAt) / 1000);
+    }
+
+    // Red when nobody has taken the call, or the crew it was sent to has not answered, for 2 minutes
     function isLate(call) {
-        return call.status === 'open' && ageNow(call) >= state.lateAfter;
+        if (call.status === 'open') return ageNow(call) >= state.lateAfter;
+        return !call.accepted && call.sent_sec !== null && call.sent_sec + sinceFetch() >= state.lateAfter;
     }
 
     function yesNo(v) {
-                return v === 'yes' ? t('dsp.yes') : t('dsp.no');
+        return v === 'yes' ? t('dsp.yes') : t('dsp.no');
     }
 
     // ---------- One call card ----------
@@ -70,12 +76,16 @@
         top.append(
             el('span', 'dsp-badge dsp-badge--' + call.type, t('dsp.type.' + call.type)),
             el('span', 'dsp-ref', call.ref),
-            el('span', 'dsp-status dsp-status--' + call.status, t('dsp.status.' + call.status)),
+            el('span', 'dsp-status dsp-status--' + (call.accepted ? 'accepted' : call.status),
+               t(call.accepted ? 'dsp.status.accepted' : 'dsp.status.' + call.status)),
             el('span', 'dsp-age', agoText(ageNow(call)))
         );
         li.append(top);
 
-        if (late) li.append(el('p', 'dsp-late', t('dsp.late', { n: Math.round(state.lateAfter / 60) })));
+        if (late) {
+            const n = Math.round(state.lateAfter / 60);
+            li.append(el('p', 'dsp-late', call.status === 'open' ? t('dsp.late', { n }) : t('dsp.late_noanswer', { crew: call.crew_name, n })));
+        }
 
         // Where
         const where = el('div', 'dsp-row');
@@ -121,8 +131,74 @@
             li.append(facts);
         }
 
+        // The crew: who it was sent to, and who is free nearby
+        if (call.status === 'assigned') li.append(crewRow(call));
+        if (!call.accepted) li.append(sendRow(call));
+
         li.append(state.closingId === call.id ? closeBox(call) : actions(call));
         return li;
+    }
+
+    function phoneLink(phone) {
+        const tel = el('a', 'dsp-tel', phone);
+        tel.href = 'tel:' + phone.replace(/[^\d+]/g, '');
+        return tel;
+    }
+
+    // "Crew5 accepted, on the way" or "Sent to Crew5, waiting for an answer (1 min ago)"
+    function crewRow(call) {
+        const r = el('div', 'dsp-row');
+        r.append(el('span', 'dsp-label', t('dsp.crew')));
+        const v = el('div', 'dsp-value');
+        v.append(el('strong', null, call.crew_name));
+        if (call.crew_phone) v.append(phoneLink(call.crew_phone));
+        if (call.accepted) {
+            v.append(el('span', 'dsp-chip is-good', t('dsp.crew_accepted')));
+        } else {
+            v.append(el('span', 'dsp-chip', t('dsp.crew_waiting', { time: agoText(call.sent_sec + sinceFetch()) })));
+        }
+        r.append(v);
+        return r;
+    }
+
+    // The nearest free crews, each with a Send button
+    function sendRow(call) {
+        const r = el('div', 'dsp-row');
+        r.append(el('span', 'dsp-label', call.status === 'assigned' ? t('dsp.send_other') : t('dsp.send_label')));
+        const v = el('div', 'dsp-value dsp-crews');
+        if (call.status === 'open' && call.declined_name) {
+            v.append(el('span', 'dsp-chip is-bad', t('dsp.declined_by', { crew: call.declined_name })));
+        }
+        if (!call.crews.length) {
+            v.append(el('span', 'dsp-muted', t('dsp.no_crews')));
+        }
+        const ul = el('ul', 'dsp-crew-list');
+        call.crews.forEach((c) => {
+            const item = el('li', 'dsp-crew');
+            const info = el('div', 'dsp-crew__info');
+            info.append(el('strong', null, c.name),
+                        el('span', 'dsp-muted', t('dsp.crew_km', { km: c.km }) + ' · ' + t('dsp.crew_seen', { time: agoText(c.seen_sec + sinceFetch()) })));
+            const btn = el('button', 'btn btn--primary dsp-send-btn', t('dsp.send'));
+            btn.type = 'button';
+            btn.addEventListener('click', () => send(call, c, btn));
+            item.append(info, btn);
+            ul.append(item);
+        });
+        if (call.crews.length) v.append(ul);
+        r.append(v);
+        return r;
+    }
+
+    async function send(call, crew, btn) {
+        if (state.busy) return;
+        if (!(await confirmDialog(t('dsp.send_confirm', { crew: crew.name, ref: call.ref })))) return;
+        state.busy = true;
+        btn.disabled = true;
+        const res = await api(API, { method: 'POST', body: { action: 'send', id: call.id, crew_id: crew.id } });
+        state.busy = false;
+        if (res.ok) toast(res.data.message);
+        else { toast(res.error || t('dsp.load_err'), 'error'); btn.disabled = false; }
+        load();
     }
 
     function actions(call) {

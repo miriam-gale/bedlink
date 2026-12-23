@@ -1,0 +1,136 @@
+/* =========================================================
+   assets/css/crew-call.css: the "New call" card on a crew's page (includes/crew-call.php).
+   Every rule starts with .crew-call, so nothing else on the page changes.
+   ========================================================= */
+
+.crew-call {
+    --cc-red: #c62828;
+    --cc-red-bg: #fdecec;
+    --cc-green: #15803d;
+    --cc-soft: color-mix(in srgb, var(--blue) 8%, var(--card));
+    margin: 1rem 0 1.5rem;
+    padding: 1.1rem 1.2rem;
+    border: 3px solid var(--cc-red);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--cc-red-bg) 55%, var(--card));
+    color: var(--text);
+    scroll-margin-top: 90px;
+}
+
+.dark .crew-call {
+    --cc-red: #f87171;
+    --cc-red-bg: rgba(248, 113, 113, 0.16);
+    --cc-green: #4ade80;
+}
+
+.crew-call[hidden] {
+    display: none;
+}
+
+/* Once accepted, it calms down from red to green */
+.crew-call.is-accepted {
+    border-color: var(--cc-green);
+    background: color-mix(in srgb, var(--cc-green) 9%, var(--card));
+}
+
+.crew-call__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.9rem;
+    margin-bottom: 0.6rem;
+}
+
+.crew-call__kicker {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--cc-red);
+}
+
+.crew-call.is-accepted .crew-call__kicker {
+    color: var(--cc-green);
+}
+
+.crew-call__ref {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.crew-call__row {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--border);
+}
+
+.crew-call__label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    padding-top: 0.15rem;
+}
+
+.crew-call__value {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.8rem;
+    min-width: 0;
+}
+
+.crew-call__map,
+.crew-call__tel {
+    font-weight: 700;
+    color: var(--blue);
+}
+
+.dark .crew-call__map,
+.dark .crew-call__tel {
+    color: #c4b5fd;
+}
+
+.crew-call__muted {
+    color: var(--muted);
+}
+
+.crew-call__chip {
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background: var(--cc-soft);
+    font-size: 0.9rem;
+}
+
+.crew-call__chip.is-bad {
+    background: var(--cc-red-bg);
+    color: var(--cc-red);
+    font-weight: 600;
+}
+
+.crew-call__next {
+    margin: 0.6rem 0 0;
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--radius);
+    background: var(--cc-soft);
+    font-weight: 600;
+}
+
+/* Buttons stacked full width: the big "Accept call" first, "Decline" under it (easy to hit in a moving car) */
+.crew-call__actions {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+}
+
+.crew-call__actions .btn {
+    width: 100%;
+    min-height: var(--tap);
+}
+
+@media (max-width: 640px) {
+    .crew-call__row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.15rem;
+    }
+}

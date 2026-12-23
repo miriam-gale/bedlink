@@ -339,6 +339,38 @@ return [
   'dsp.err.reason'      => 'Choose a reason first.',
   'dsp.err.gone'        => 'This call was already closed.',
 
+  
+  // --- Dispatcher: sending a crew (part 4B), added Dec 2026 ---
+  'dsp.status.accepted' => 'Crew on the way',
+  'dsp.late_noanswer'   => '{crew} has not answered for {n} minutes. Send another crew.',
+  'dsp.crew'            => 'Crew',
+  'dsp.crew_accepted'   => 'Accepted, on the way',
+  'dsp.crew_waiting'    => 'Waiting for an answer (sent: {time})',
+  'dsp.send_label'      => 'Free crews',
+  'dsp.send_other'      => 'Or send',
+  'dsp.no_crews'        => 'No free crews right now. A crew shows here while their BedLink ambulance page is open and they are not on a trip.',
+  'dsp.crew_km'         => '{km} km away',
+  'dsp.crew_seen'       => 'last seen: {time}',
+  'dsp.send'            => 'Send',
+  'dsp.send_confirm'    => 'Send {crew} to call {ref}?',
+  'dsp.sent_ok'         => 'Call {ref} sent to {crew}.',
+  'dsp.declined_by'     => '{crew} said no',
+  'dsp.err.taken'       => 'A crew has already accepted this call.',
+  'dsp.err.crew_busy'   => 'That crew is not free any more. Choose another one.',
+
+  // --- Crew: a call from the dispatcher (includes/crew-call.php), added Dec 2026 ---
+  'call.new'            => 'New call from the dispatcher',
+  'call.yours'          => 'Your call',
+  'call.accept'         => 'Accept call',
+  'call.decline'        => 'Decline',
+  'call.decline_confirm'=> 'Decline call {ref}? The dispatcher will send another crew.',
+  'call.next'           => 'Go to the person. When they are with you, find a hospital below.',
+  'call.cant_go'        => 'I can\'t go after all',
+  'call.cant_go_confirm'=> 'Give call {ref} back to the dispatcher? They will send another crew.',
+  'call.accepted_ok'    => 'You accepted call {ref}. The dispatcher can see you are on the way.',
+  'call.declined_ok'    => 'Call {ref} went back to the dispatcher.',
+  'call.err.gone'       => 'This call is no longer yours. The dispatcher may have closed it or sent another crew.',
+
   // === P2: Jeff — ambulance and staff ===
   // --- Ambulance home (AMB-01) ---
   'amb.ward'            => 'Ward needed',
