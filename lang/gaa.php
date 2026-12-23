@@ -707,6 +707,56 @@ $words = [
   'seen.pain'          => 'Ehe miipiŋ lɛ waa',   // EN: In a lot of pain
   'seen.very_weak'     => 'Ehe ejeee hewalɛ kwraa',   // EN: Very weak
 
+    // --- Dispatcher: Calls page (dispatch/index.php), added Dec 2026 ---
+  // DRAFT: every line below must be checked by a native Ga speaker. Check the dsp.note_112 line first.
+  'nav.dispatch'            => 'Tswaai',   // EN: Calls
+  'dsp.title'               => 'Tswaai',   // EN: Calls
+  'dsp.subtitle'            => 'Yelikɛbuamɔ tswaai kɛ oshara he amaniɛbɔi fɛɛ ni yɔɔ Ghana. Tswaa ni klɛŋklɛŋ lɛ yɔɔ yiteŋ, koni mɔ ko akaamɛ be kplaŋŋ.',   // EN: Every Get help call and accident report in Ghana. The oldest call is at the top, so nobody waits too long.
+  'dsp.loading'             => 'Ekɛ tswaai lɛ miiba…',   // EN: Loading calls…
+  'dsp.updated'             => 'Atsake {time}',   // EN: Updated {time}
+  'dsp.load_err'            => 'Wɔnyɛɛɛ wɔkɛ tswaai lɛ aba. Wɔmiika ekoŋŋ…',   // EN: Could not load the calls. Trying again…
+  'dsp.logged_out'          => 'Ojeɔ mli. Tee krataa lɛ ekoŋŋ ni oyaa mli ekoŋŋ.',   // EN: You were logged out. Reload the page to log in again.
+  'dsp.waiting'             => 'Tswaai ni miimɛ ({n})',   // EN: Open calls ({n})
+  'dsp.none'                => 'Tswaa ko bɛ bianɛ. Tswaai hee baaba biɛ diɛŋtsɛ.',   // EN: No open calls right now. New calls appear here by themselves.
+  'dsp.type.get_help'       => 'Na yelikɛbuamɔ',   // EN: Get help
+  'dsp.type.bystander'      => 'Oshara he amaniɛbɔ',   // EN: Accident report
+  'dsp.type.major'          => 'Oshara wulu',   // EN: Major incident
+  'dsp.status.open'         => 'Miimɛ',   // EN: Waiting
+  'dsp.status.assigned'     => 'Atsu kuu',   // EN: Crew sent
+  'dsp.just_now'            => 'Bianɛ nɔŋŋ',   // EN: Just now
+  'dsp.min_ago'             => 'miniti {n} ni eho',   // EN: {n} min ago
+  'dsp.hours_ago'           => 'ŋmɛlɛtswai {n} kɛ miniti {m} ni eho',   // EN: {n} h {m} min ago
+  'dsp.days_ago'            => 'gbii {n} ni eho',   // EN: {n} days ago
+  'dsp.late'                => 'Emɛ fe miniti {n}. Ofainɛ, fee nɔ ko yɛ tswaa nɛɛ he bianɛ.',   // EN: Waiting more than {n} minutes. Please act on this call now.
+  'dsp.where'               => 'Nɛgbɛ',   // EN: Where
+  'dsp.near'                => 'Ebɛŋkɛ {place} ({km} km)',   // EN: Near {place} ({km} km)
+  'dsp.map'                 => 'Gbele yɛ map nɔ',   // EN: Open in map
+  'dsp.caller'              => 'Mɔ ni tswa',   // EN: Caller
+  'dsp.unknown_caller'      => 'Eyaaa mli, no hewɔ lɛ gbɛi loo fon nɔmba ko bɛ',   // EN: Not logged in, so no name or phone number
+  'dsp.reports'             => 'Mɛi {n} bɔ amaniɛ yɛ he',   // EN: {n} people reported this
+  'dsp.reported'            => 'Nɔ ni amɛkɛɛ',   // EN: They said
+  'dsp.hurt'                => 'Mɛi ni pila: {n}',   // EN: People hurt: {n}
+  'dsp.awake'               => 'Ehiɛ kã',   // EN: Awake
+  'dsp.bleeding'            => 'La miije',   // EN: Bleeding
+  'dsp.yes'                 => 'Hɛɛ',   // EN: Yes
+  'dsp.no'                  => 'Dabi',   // EN: No
+  'dsp.close'               => 'Ŋmɛ tswaa lɛ naa',   // EN: Close call
+  'dsp.reason_label'        => 'Mɛni hewɔ omiiŋmɛ tswaa nɛɛ naa?',   // EN: Why are you closing this call?
+  'dsp.reason_pick'         => 'Hala yiŋtoo ko',   // EN: Choose a reason
+  'dsp.reason.false_alarm'  => 'Jeee anɔkwale (amiaa yɛ tɔmɔ mli)',   // EN: False alarm (pressed by mistake)
+  'dsp.reason.duplicate'    => 'Oshara kome too ni yɔɔ tswaa kroko mli',   // EN: Same emergency as another call
+  'dsp.reason.nobody_there' => 'Mɔ ko bɛ jɛmɛ, ni mɔ ni tswa lɛ hereee nɔ',   // EN: Nobody there, and the caller does not answer
+  'dsp.reason.other_way'    => 'Amɛtsɔ gbɛ kroko nɔ amɛya helatsamɔhe',   // EN: They got to hospital another way
+  'dsp.reason.passed_112'   => 'Akɛha 112 (National Ambulance)',   // EN: Passed to 112 (National Ambulance)
+  'dsp.reason.done'         => 'Agbe naa',   // EN: Done
+  'dsp.close_confirm'       => 'Ŋmɛ tswaa {ref} naa? Ebaajɛ tswaai ni miimɛ lɛ ateŋ.',   // EN: Close call {ref}? It leaves the open list.
+  'dsp.closed_ok'           => 'Aŋmɛ tswaa {ref} naa.',   // EN: Call {ref} closed.
+  'dsp.closed_title'        => 'Tswaai ni aŋmɛ naa ŋmɛnɛ ({n})',   // EN: Closed today ({n})
+  'dsp.closed_none'         => 'Aŋmɛɛɛ tswaa ko naa ŋmɛnɛ.',   // EN: No calls closed today.
+  'dsp.note_112'            => 'BedLink damɔɔɔ 112 najiaŋ. Kɛji tswaa ko tamɔ wala oshara lɛ, hiɛ nɔ akɛ 112 le he.',   // EN: BedLink does not replace 112. If a call sounds life-threatening, make sure 112 knows about it.
+  'dsp.err.reason'          => 'Hala yiŋtoo ko klɛŋklɛŋ.',   // EN: Choose a reason first.
+  'dsp.err.gone'            => 'Aŋmɛ tswaa nɛɛ naa momo.',   // EN: This call was already closed.
+
   ];
 
 return array_filter($words, fn($w) => $w !== '');   // skip the ones not translated yet

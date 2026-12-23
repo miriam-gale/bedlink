@@ -689,4 +689,54 @@ return [
 'seen.pain'          => 'Ɔrete yaw yiye',   // EN: In a lot of pain
 'seen.very_weak'     => 'Ne ho abrɛ yiye',   // EN: Very weak
 
+// --- Dispatcher: Calls page (dispatch/index.php), added Dec 2026 ---
+// DRAFT: every line below must be checked by a native Twi speaker. Check the dsp.note_112 line first.
+'nav.dispatch'            => 'Mfrɛ',   // EN: Calls
+'dsp.title'               => 'Mfrɛ',   // EN: Calls
+'dsp.subtitle'            => 'Nya mmoa mfrɛ ne akwanhyia ho amanneɛbɔ biara a ɛwɔ Ghana. Nea edi kan no wɔ soro, sɛnea obiara rentwɛn nkyɛ.',   // EN: Every Get help call and accident report in Ghana. The oldest call is at the top, so nobody waits too long.
+'dsp.loading'             => 'Ɛreyi mfrɛ no aba…',   // EN: Loading calls…
+'dsp.updated'             => 'Wɔayɛ no foforo {time}',   // EN: Updated {time}
+'dsp.load_err'            => 'Yɛantumi anyi mfrɛ no amma. Yɛresan asɔ ahwɛ…',   // EN: Could not load the calls. Trying again…
+'dsp.logged_out'          => 'Wofii mu. San bue krataafa no na kɔ mu bio.',   // EN: You were logged out. Reload the page to log in again.
+'dsp.waiting'             => 'Mfrɛ a ɛretwɛn ({n})',   // EN: Open calls ({n})
+'dsp.none'                => 'Mfrɛ biara nni hɔ seesei. Mfrɛ foforo bɛba ha ankasa.',   // EN: No open calls right now. New calls appear here by themselves.
+'dsp.type.get_help'       => 'Nya mmoa',   // EN: Get help
+'dsp.type.bystander'      => 'Akwanhyia ho amanneɛbɔ',   // EN: Accident report
+'dsp.type.major'          => 'Asiane kɛse',   // EN: Major incident
+'dsp.status.open'         => 'Ɛretwɛn',   // EN: Waiting
+'dsp.status.assigned'     => 'Wɔasoma kuw',   // EN: Crew sent
+'dsp.just_now'            => 'Seesei ara',   // EN: Just now
+'dsp.min_ago'             => 'simma {n} a atwam',   // EN: {n} min ago
+'dsp.hours_ago'           => 'dɔnhwerew {n} ne simma {m} a atwam',   // EN: {n} h {m} min ago
+'dsp.days_ago'            => 'nna {n} a atwam',   // EN: {n} days ago
+'dsp.late'                => 'Ɛatwɛn boro simma {n}. Yɛsrɛ wo, yɛ biribi wɔ ho seesei.',   // EN: Waiting more than {n} minutes. Please act on this call now.
+'dsp.where'               => 'Ɛhe',   // EN: Where
+'dsp.near'                => 'Ɛbɛn {place} ({km} km)',   // EN: Near {place} ({km} km)
+'dsp.map'                 => 'Bue wɔ map so',   // EN: Open in map
+'dsp.caller'              => 'Ɔfrɛfo',   // EN: Caller
+'dsp.unknown_caller'      => 'Wɔnkɔɔ mu, enti din anaa fon nɔma biara nni hɔ',   // EN: Not logged in, so no name or phone number
+'dsp.reports'             => 'Nnipa {n} na wɔbɔɔ ho amanneɛ',   // EN: {n} people reported this
+'dsp.reported'            => 'Deɛ wɔkaeɛ',   // EN: They said
+'dsp.hurt'                => 'Nnipa a wɔapira: {n}',   // EN: People hurt: {n}
+'dsp.awake'               => 'Ne ani da hɔ',   // EN: Awake
+'dsp.bleeding'            => 'Mogya retu',   // EN: Bleeding
+'dsp.yes'                 => 'Yiw',   // EN: Yes
+'dsp.no'                  => 'Daabi',   // EN: No
+'dsp.close'               => 'To frɛ no mu',   // EN: Close call
+'dsp.reason_label'        => 'Adɛn nti na woreto frɛ yi mu?',   // EN: Why are you closing this call?
+'dsp.reason_pick'         => 'Paw deɛ ɛma ɛte saa',   // EN: Choose a reason
+'dsp.reason.false_alarm'  => 'Ɛnyɛ nokware (wɔmiaa no mfomso so)',   // EN: False alarm (pressed by mistake)
+'dsp.reason.duplicate'    => 'Asiane koro no ara a ɛwɔ frɛ foforo mu',   // EN: Same emergency as another call
+'dsp.reason.nobody_there' => 'Obiara nni hɔ, na ɔfrɛfo no nnye so',   // EN: Nobody there, and the caller does not answer
+'dsp.reason.other_way'    => 'Wɔnam ɔkwan foforo so kɔɔ ayaresabea',   // EN: They got to hospital another way
+'dsp.reason.passed_112'   => 'Wɔde ama 112 (National Ambulance)',   // EN: Passed to 112 (National Ambulance)
+'dsp.reason.done'         => 'Wɔawie',   // EN: Done
+'dsp.close_confirm'       => 'To frɛ {ref} mu? Ɛbɛfi mfrɛ a ɛretwɛn no mu.',   // EN: Close call {ref}? It leaves the open list.
+'dsp.closed_ok'           => 'Wɔato frɛ {ref} mu.',   // EN: Call {ref} closed.
+'dsp.closed_title'        => 'Mfrɛ a wɔato mu ɛnnɛ ({n})',   // EN: Closed today ({n})
+'dsp.closed_none'         => 'Wɔnnto frɛ biara mu ɛnnɛ.',   // EN: No calls closed today.
+'dsp.note_112'            => 'BedLink nsi 112 ananmu. Sɛ frɛ bi te sɛ nkwa asiane a, hwɛ sɛ 112 nim ho.',   // EN: BedLink does not replace 112. If a call sounds life-threatening, make sure 112 knows about it.
+'dsp.err.reason'          => 'Paw deɛ ɛma ɛte saa kane.',   // EN: Choose a reason first.
+'dsp.err.gone'            => 'Wɔato frɛ yi mu dedaw.',   // EN: This call was already closed.
+
 ];
