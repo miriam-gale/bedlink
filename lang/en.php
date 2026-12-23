@@ -381,6 +381,32 @@ return [
   'call.not_there'      => 'Nobody there',
   'call.not_there_confirm' => 'Close call {ref}? Only do this if you are at the place, you called the caller, and you found nobody.',
   'call.not_there_ok'   => 'Call {ref} closed: nobody there.',
+  
+  // --- Regional coordinator: board (coordinator/index.php, part 5A), added Dec 2026 ---
+  'nav.coord_board'     => 'Region',
+  'ward.nicu'           => 'Newborn ICU',
+  'crd.title'           => 'Hospitals in your region',
+  'crd.subtitle'        => 'Free beds, Divert and ambulances on the way, for every hospital in your region. Hospitals that need attention are at the top.',
+  'crd.loading'         => 'Loading…',
+  'crd.load_err'        => 'Could not load the region. Trying again…',
+  'crd.region'          => '{region} Region',
+  'crd.totals_title'    => 'Free beds in the region',
+  'crd.free_of'         => 'free of {total}',
+    'crd.count_hospitals' => 'Hospitals: {n}',
+  'crd.count_divert'    => 'On Divert: {n}',
+  'crd.count_stale'     => 'Not updated for 2 hours: {n}',
+  'crd.count_on_way'    => 'On the way: {n}',
+  'crd.hospitals_title' => 'Hospitals',
+  'crd.none'            => 'No approved hospitals in this region yet.',
+  'crd.problem.divert'       => 'On Divert',
+  'crd.problem.no_emergency' => 'No free Emergency bed',
+  'crd.problem.stale'        => 'Bed information may be old',
+  'crd.divert_until'    => '(until {time})',
+  'crd.surge'           => '+{n} surge',
+  'crd.no_wards'        => 'No wards set up yet',
+  'crd.updated'         => 'Beds updated: {time}',
+  'crd.never'           => 'never',
+  'crd.on_way'          => '{n} on the way',
 
   // === P2: Jeff — ambulance and staff ===
   // --- Ambulance home (AMB-01) ---

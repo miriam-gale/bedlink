@@ -96,6 +96,7 @@ function homeFor(string $role): string {
         'ambulance_crew'                         => '/bedlink/ambulance/',
         'community_driver'                       => '/bedlink/driver/',
         'dispatcher'                             => '/bedlink/dispatch/',
+        'coordinator'                            => '/bedlink/coordinator/',
         'system_admin'                           => '/bedlink/admin/',
         'blood_bank'                             => '/bedlink/bloodbank/',
         // Public users, and roles whose own pages are not built yet, start on Find a bed

@@ -1,0 +1,299 @@
+/* =========================================================
+   assets/css/coord.css: the regional coordinator's board (coordinator/index.php) only.
+   Every rule starts with body.page-coord, so no other page changes.
+   ========================================================= */
+
+body.page-coord {
+    --crd-red: #c62828;    --crd-red-bg: #fdecec;
+    --crd-amber: #b45309;  --crd-amber-bg: #fef4e2;
+    --crd-green: #15803d;
+    --crd-soft: color-mix(in srgb, var(--blue) 7%, var(--card));
+}
+
+body.page-coord.dark {
+    --crd-red: #f87171;    --crd-red-bg: rgba(248, 113, 113, 0.14);
+    --crd-amber: #fbbf24;  --crd-amber-bg: rgba(251, 191, 36, 0.12);
+    --crd-green: #4ade80;
+}
+
+body.page-coord .crd-page {
+    width: 100%;
+    max-width: 1100px;
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+}
+
+/* ---------- Heading ---------- */
+body.page-coord .crd-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
+body.page-coord .crd-region {
+    margin: 0;
+    font-weight: 700;
+    color: var(--blue);
+}
+
+body.page-coord.dark .crd-region {
+    color: #c4b5fd;
+}
+
+body.page-coord .crd-head h1 {
+    margin: 0.1rem 0 0;
+    font-family: var(--display);
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+}
+
+body.page-coord .crd-head p:not(.crd-region):not(.crd-live) {
+    margin: 0.3rem 0 0;
+    color: var(--muted);
+    max-width: 60ch;
+}
+
+body.page-coord .crd-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.4rem 0 0;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+body.page-coord .crd-live__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--crd-green);
+}
+
+body.page-coord .crd-live.is-off .crd-live__dot {
+    background: var(--crd-red);
+}
+
+body.page-coord .crd-section-title {
+    margin: 1.25rem 0 0.75rem;
+    font-size: 1.15rem;
+}
+
+/* ---------- Region totals ---------- */
+body.page-coord .crd-totals {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+}
+
+body.page-coord .crd-total {
+    display: grid;
+    gap: 0.1rem;
+    padding: 0.9rem 1rem;
+}
+
+body.page-coord .crd-total__ward {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+body.page-coord .crd-total__free {
+    font-size: 2rem;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    color: var(--crd-green);
+}
+
+body.page-coord .crd-total.is-zero .crd-total__free {
+    color: var(--crd-red);
+}
+
+body.page-coord .crd-total__of {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+body.page-coord .crd-counts {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+body.page-coord .crd-count {
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    background: var(--crd-soft);
+    font-size: 0.9rem;
+}
+
+body.page-coord .crd-count.is-bad {
+    background: var(--crd-red-bg);
+    color: var(--crd-red);
+    font-weight: 600;
+}
+
+body.page-coord .crd-count.is-warn {
+    background: var(--crd-amber-bg);
+    color: var(--crd-amber);
+    font-weight: 600;
+}
+
+/* ---------- Hospital cards ---------- */
+body.page-coord .crd-empty[hidden] {
+    display: none;
+}
+
+body.page-coord .crd-empty {
+    padding: 1.25rem;
+    color: var(--muted);
+}
+
+body.page-coord .crd-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 0.9rem;
+}
+
+body.page-coord .crd-hosp {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1rem 1.1rem;
+    border-left: 5px solid var(--crd-green);
+}
+
+body.page-coord .crd-hosp.is-problem {
+    border-left-color: var(--crd-amber);
+}
+
+body.page-coord .crd-hosp.is-divert {
+    border-left-color: var(--crd-red);
+}
+
+body.page-coord .crd-hosp__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+body.page-coord .crd-hosp__name {
+    display: grid;
+    gap: 0.1rem;
+    min-width: 0;
+}
+
+body.page-coord .crd-tel {
+    flex: none;
+    font-weight: 600;
+    color: var(--blue);
+}
+
+body.page-coord.dark .crd-tel {
+    color: #c4b5fd;
+}
+
+body.page-coord .crd-muted {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+body.page-coord .crd-problems {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+body.page-coord .crd-flag {
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: var(--crd-amber-bg);
+    color: var(--crd-amber);
+}
+
+body.page-coord .crd-flag--divert,
+body.page-coord .crd-flag--no_emergency {
+    background: var(--crd-red-bg);
+    color: var(--crd-red);
+}
+
+body.page-coord .crd-wards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 0.4rem;
+}
+
+body.page-coord .crd-ward {
+    display: grid;
+    gap: 0.05rem;
+    padding: 0.45rem 0.65rem;
+    border-radius: var(--radius);
+    background: var(--crd-soft);
+}
+
+body.page-coord .crd-ward__name {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+body.page-coord .crd-ward__free {
+    font-variant-numeric: tabular-nums;
+}
+
+body.page-coord .crd-ward.is-zero {
+    background: var(--crd-red-bg);
+}
+
+body.page-coord .crd-ward.is-zero .crd-ward__free {
+    color: var(--crd-red);
+}
+
+body.page-coord .crd-ward__surge {
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+body.page-coord .crd-hosp__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 0.8rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border);
+}
+
+body.page-coord .crd-stale {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--crd-amber);
+}
+
+body.page-coord .crd-chip {
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background: var(--crd-soft);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
