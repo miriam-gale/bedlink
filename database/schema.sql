@@ -177,6 +177,9 @@ CREATE TABLE incidents (
   answers          JSON NULL,                   -- {"awake":"no","bleeding":"yes"}
   status           ENUM('open','assigned','closed') NOT NULL DEFAULT 'open',
   assigned_crew_id INT UNSIGNED NULL,
+    assigned_at      DATETIME NULL,               -- when the dispatcher pressed Send (4B)
+  accepted_at      DATETIME NULL,               -- when the crew pressed Accept; NULL = no answer yet
+  declined_by      INT UNSIGNED NULL,           -- the last crew who said no
   merged_into      INT UNSIGNED NULL,
   report_count     SMALLINT UNSIGNED NOT NULL DEFAULT 1,
   escalated_at     DATETIME NULL,
@@ -185,6 +188,7 @@ CREATE TABLE incidents (
   updated_at       TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   CONSTRAINT fk_inc_reporter FOREIGN KEY (reporter_user_id) REFERENCES users(user_id)         ON DELETE SET NULL,
   CONSTRAINT fk_inc_crew     FOREIGN KEY (assigned_crew_id) REFERENCES users(user_id)         ON DELETE SET NULL,
+    CONSTRAINT fk_inc_declined FOREIGN KEY (declined_by)    REFERENCES users(user_id)         ON DELETE SET NULL,
   CONSTRAINT fk_inc_merge    FOREIGN KEY (merged_into)      REFERENCES incidents(incident_id) ON DELETE SET NULL,
   INDEX idx_inc_open (status, created_at),
   INDEX idx_inc_location (latitude, longitude)

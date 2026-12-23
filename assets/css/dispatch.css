@@ -235,6 +235,54 @@ body.page-dispatch .dsp-chip.is-bad {
     font-weight: 600;
 }
 
+body.page-dispatch .dsp-chip.is-good {
+    background: color-mix(in srgb, var(--dsp-green) 14%, var(--card));
+    color: var(--dsp-green);
+    font-weight: 600;
+}
+
+body.page-dispatch .dsp-status--accepted {
+    color: var(--dsp-green);
+    font-weight: 600;
+}
+
+/* ---------- Nearest free crews, each with Send ---------- */
+body.page-dispatch .dsp-crews {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+body.page-dispatch .dsp-crew-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+}
+
+body.page-dispatch .dsp-crew {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.45rem 0.6rem 0.45rem 0.8rem;
+    border-radius: var(--radius);
+    background: var(--dsp-soft);
+}
+
+body.page-dispatch .dsp-crew__info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.15rem 0.7rem;
+    min-width: 0;
+}
+
+body.page-dispatch .dsp-send-btn {
+    flex: none;
+    min-width: 6rem;
+}
+
 /* ---------- Buttons and the "Why are you closing it?" box ---------- */
 body.page-dispatch .dsp-actions {
     display: flex;
