@@ -38,6 +38,8 @@ require __DIR__ . '/../includes/header.php';
 
 <main class="container drv-page">
 
+    <?php require __DIR__ . '/../includes/crew-call.php'; // New call from the dispatcher ?>
+
     <header class="drv-head">
         <h1><?= e(t('drv.title')) ?></h1>
         <p><?= e(t('drv.subtitle')) ?></p>

@@ -348,7 +348,7 @@ return [
   'dsp.crew_waiting'    => 'Waiting for an answer (sent: {time})',
   'dsp.send_label'      => 'Free crews',
   'dsp.send_other'      => 'Or send',
-  'dsp.no_crews'        => 'No free crews right now. A crew shows here while their BedLink ambulance page is open and they are not on a trip.',
+  'dsp.no_crews'        => 'No free crews right now. A crew or driver shows here while their BedLink page is open and they are not on a trip.',
   'dsp.crew_km'         => '{km} km away',
   'dsp.crew_seen'       => 'last seen: {time}',
   'dsp.send'            => 'Send',
@@ -370,6 +370,17 @@ return [
   'call.accepted_ok'    => 'You accepted call {ref}. The dispatcher can see you are on the way.',
   'call.declined_ok'    => 'Call {ref} went back to the dispatcher.',
   'call.err.gone'       => 'This call is no longer yours. The dispatcher may have closed it or sent another crew.',
+
+  
+  // --- Calls linked to trips, and community drivers (part 4C), added Dec 2026 ---
+  'dsp.status.trip'     => 'Taking patient to hospital',
+  'dsp.trip_to'         => 'Taking the patient to {hospital}',
+  'dsp.driver_kind'     => 'Community driver, no medical kit',
+  'dsp.reason.arrived'        => 'Patient reached hospital',
+  'dsp.reason.crew_not_there' => 'Crew found nobody there',
+  'call.not_there'      => 'Nobody there',
+  'call.not_there_confirm' => 'Close call {ref}? Only do this if you are at the place, you called the caller, and you found nobody.',
+  'call.not_there_ok'   => 'Call {ref} closed: nobody there.',
 
   // === P2: Jeff — ambulance and staff ===
   // --- Ambulance home (AMB-01) ---

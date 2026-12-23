@@ -4,6 +4,7 @@ require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../includes/state.php';
 require_once __DIR__ . '/../classes/Transfer.php';
+require_once __DIR__ . '/../classes/Dispatch.php';
 
 checkCsrf();
 $in     = jsonInput();
@@ -59,9 +60,10 @@ $result = withRetry($pdo, function () use ($pdo, $id, $action, $to, $reason, $is
             $pdo->prepare("INSERT INTO bed_updates (bed_id, old_status, new_status, source, updated_by)
                            VALUES (?, 'held', 'occupied', 'hold', ?)")->execute([$t['bed_id'], $_SESSION['user_id']]);
             $bedStatus = 'occupied';
+                        Dispatch::closeForArrivedTrip($pdo, $t);   // Mimi: the dispatcher's call for this patient is done
         }
         notify($pdo, $isHospital ? 'user' : 'hospital',
-               (int)($isHospital ? $t['from_user_id'] : $t['to_hospital_id']), 'transfer_' . $to, $id);
+            (int)($isHospital ? $t['from_user_id'] : $t['to_hospital_id']), 'transfer_' . $to, $id);
         logAction($pdo, 'transfer_' . $to, 'transfers', $id, $t['stage'], $to);
     }
     $pdo->commit();

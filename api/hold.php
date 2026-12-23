@@ -6,6 +6,7 @@ require_once __DIR__ . '/../includes/expiry.php';
 require_once __DIR__ . '/../includes/geo.php';
 require_once __DIR__ . '/../classes/Matcher.php';
 require_once __DIR__ . '/../classes/Transfer.php';
+require_once __DIR__ . '/../classes/Dispatch.php';
 
 requireRole(['ambulance_crew', 'doctor', 'midwife', 'coordinator', 'community_driver']);
 checkCsrf();
@@ -99,6 +100,7 @@ $result = withRetry($pdo, function () use ($pdo, $hospitalId, $wardType, $bloodT
         ->execute([$isDriver ? 'community_ride' : 'ambulance', $userId, $isDriver ? $userId : null, $hospitalId,
                    $row['bed_id'], $bloodType, $bloodUnits, $seen ? json_encode($seen) : null]);
     $transferId = (int)$pdo->lastInsertId();
+        Dispatch::linkTrip($pdo, $userId, $transferId);   // Mimi: a hold made after accepting a call belongs to that call
 
     // 3d. Reroute (Should): give back the old hold in the SAME transaction.
     if ($replaces) {
