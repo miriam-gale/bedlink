@@ -289,6 +289,56 @@ return [
   'seen.pain'           => 'In a lot of pain',
   'seen.very_weak'      => 'Very weak',
 
+  
+  // --- Dispatcher: Calls page (dispatch/index.php), added Dec 2026 ---
+  'nav.dispatch'        => 'Calls',
+  'dsp.title'           => 'Calls',
+  'dsp.subtitle'        => 'Every Get help call and accident report in Ghana. The oldest call is at the top, so nobody waits too long.',
+  'dsp.loading'         => 'Loading calls…',
+  'dsp.updated'         => 'Updated {time}',
+  'dsp.load_err'        => 'Could not load the calls. Trying again…',
+  'dsp.logged_out'      => 'You were logged out. Reload the page to log in again.',
+  'dsp.waiting'         => 'Open calls ({n})',
+  'dsp.none'            => 'No open calls right now. New calls appear here by themselves.',
+  'dsp.type.get_help'   => 'Get help',
+  'dsp.type.bystander'  => 'Accident report',
+  'dsp.type.major'      => 'Major incident',
+  'dsp.status.open'     => 'Waiting',
+  'dsp.status.assigned' => 'Crew sent',
+  'dsp.just_now'        => 'Just now',
+  'dsp.min_ago'         => '{n} min ago',
+  'dsp.hours_ago'       => '{n} h {m} min ago',
+  'dsp.days_ago'        => '{n} days ago',
+  'dsp.late'            => 'Waiting more than {n} minutes. Please act on this call now.',
+  'dsp.where'           => 'Where',
+  'dsp.near'            => 'Near {place} ({km} km)',
+  'dsp.map'             => 'Open in map',
+  'dsp.caller'          => 'Caller',
+  'dsp.unknown_caller'  => 'Not logged in, so no name or phone number',
+  'dsp.reports'         => '{n} people reported this',
+  'dsp.reported'        => 'They said',
+  'dsp.hurt'            => 'People hurt: {n}',
+  'dsp.awake'           => 'Awake',
+  'dsp.bleeding'        => 'Bleeding',
+  'dsp.yes'             => 'Yes',
+  'dsp.no'              => 'No',
+  'dsp.close'           => 'Close call',
+  'dsp.reason_label'    => 'Why are you closing this call?',
+  'dsp.reason_pick'     => 'Choose a reason',
+  'dsp.reason.false_alarm'  => 'False alarm (pressed by mistake)',
+  'dsp.reason.duplicate'    => 'Same emergency as another call',
+  'dsp.reason.nobody_there' => 'Nobody there, and the caller does not answer',
+  'dsp.reason.other_way'    => 'They got to hospital another way',
+  'dsp.reason.passed_112'   => 'Passed to 112 (National Ambulance)',
+  'dsp.reason.done'         => 'Done',
+  'dsp.close_confirm'   => 'Close call {ref}? It leaves the open list.',
+  'dsp.closed_ok'       => 'Call {ref} closed.',
+  'dsp.closed_title'    => 'Closed today ({n})',
+  'dsp.closed_none'     => 'No calls closed today.',
+  'dsp.note_112'        => 'BedLink does not replace 112. If a call sounds life-threatening, make sure 112 knows about it.',
+  'dsp.err.reason'      => 'Choose a reason first.',
+  'dsp.err.gone'        => 'This call was already closed.',
+
   // === P2: Jeff — ambulance and staff ===
   // --- Ambulance home (AMB-01) ---
   'amb.ward'            => 'Ward needed',
@@ -827,6 +877,9 @@ return [
 'inc.btn_reject'             => 'Reject',
 'inc.reject_reason_label'    => 'Reason for rejecting',
 'inc.reject_reason_required' => 'Please give a reason before rejecting.',
+
+
+
 
 
 

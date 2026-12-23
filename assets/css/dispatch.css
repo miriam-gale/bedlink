@@ -1,0 +1,323 @@
+/* =========================================================
+   assets/css/dispatch.css: the dispatcher's Calls page (dispatch/index.php) only.
+   Every rule starts with body.page-dispatch, so no other page changes.
+   .card, .btn and inputs already come from style.css.
+   ========================================================= */
+
+body.page-dispatch {
+    --dsp-red: #c62828;    --dsp-red-bg: #fdecec;
+    --dsp-orange: #b45309; --dsp-orange-bg: #fef4e2;
+    --dsp-blue: #1d4ed8;   --dsp-blue-bg: #e8effd;
+    --dsp-green: #15803d;
+    --dsp-soft: color-mix(in srgb, var(--blue) 7%, var(--card));
+}
+
+body.page-dispatch.dark {
+    --dsp-red: #f87171;    --dsp-red-bg: rgba(248, 113, 113, 0.14);
+    --dsp-orange: #fbbf24; --dsp-orange-bg: rgba(251, 191, 36, 0.12);
+    --dsp-blue: #60a5fa;   --dsp-blue-bg: rgba(96, 165, 250, 0.14);
+    --dsp-green: #4ade80;
+}
+
+body.page-dispatch .dsp-page {
+    width: 100%;
+    max-width: 900px;
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+}
+
+body.page-dispatch .dsp-page svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ---------- Heading + "Updated 14:05" ---------- */
+body.page-dispatch .dsp-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
+body.page-dispatch .dsp-head h1 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+}
+
+body.page-dispatch .dsp-head p {
+    margin: 0.3rem 0 0;
+    color: var(--muted);
+    max-width: 60ch;
+}
+
+body.page-dispatch .dsp-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.4rem 0 0;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+body.page-dispatch .dsp-live__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--dsp-green);
+}
+
+body.page-dispatch .dsp-live.is-off .dsp-live__dot {
+    background: var(--dsp-red);
+}
+
+body.page-dispatch .dsp-section-title {
+    margin: 0 0 0.75rem;
+    font-size: 1.15rem;
+}
+
+/* ---------- Empty state ---------- */
+body.page-dispatch .dsp-empty {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    color: var(--muted);
+}
+
+body.page-dispatch .dsp-empty[hidden] {
+    display: none;                       /* "display: flex" above would beat the hidden attribute */
+}
+
+body.page-dispatch .dsp-empty svg {
+    color: var(--dsp-green);
+    flex: none;
+}
+
+body.page-dispatch .dsp-empty p {
+    margin: 0;
+}
+
+/* ---------- Call cards ---------- */
+body.page-dispatch .dsp-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.9rem;
+}
+
+body.page-dispatch .dsp-call {
+    padding: 1rem 1.15rem;
+    border-left: 5px solid var(--dsp-orange);
+}
+
+body.page-dispatch .dsp-call.is-get_help {
+    border-left-color: var(--dsp-red);
+}
+
+body.page-dispatch .dsp-call.is-late {
+    border: 2px solid var(--dsp-red);
+    border-left-width: 5px;
+    background: color-mix(in srgb, var(--dsp-red-bg) 60%, var(--card));
+}
+
+body.page-dispatch .dsp-call__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-bottom: 0.6rem;
+}
+
+body.page-dispatch .dsp-badge {
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    background: var(--dsp-orange-bg);
+    color: var(--dsp-orange);
+}
+
+body.page-dispatch .dsp-badge--get_help {
+    background: var(--dsp-red-bg);
+    color: var(--dsp-red);
+}
+
+body.page-dispatch .dsp-ref {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+body.page-dispatch .dsp-status {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+body.page-dispatch .dsp-status--assigned {
+    color: var(--dsp-blue);
+    font-weight: 600;
+}
+
+body.page-dispatch .dsp-age {
+    margin-left: auto;
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+
+body.page-dispatch .dsp-late {
+    margin: 0 0 0.6rem;
+    font-weight: 700;
+    color: var(--dsp-red);
+}
+
+body.page-dispatch .dsp-row {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.45rem 0;
+    border-top: 1px solid var(--border);
+}
+
+body.page-dispatch .dsp-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    padding-top: 0.1rem;
+}
+
+body.page-dispatch .dsp-value {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.8rem;
+    min-width: 0;
+}
+
+body.page-dispatch .dsp-map,
+body.page-dispatch .dsp-tel {
+    color: var(--blue);
+    font-weight: 600;
+}
+
+body.page-dispatch.dark .dsp-map,
+body.page-dispatch.dark .dsp-tel {
+    color: #c4b5fd;
+}
+
+body.page-dispatch .dsp-coords,
+body.page-dispatch .dsp-muted {
+    color: var(--muted);
+}
+
+body.page-dispatch .dsp-chip {
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background: var(--dsp-soft);
+    font-size: 0.9rem;
+}
+
+body.page-dispatch .dsp-chip.is-bad {
+    background: var(--dsp-red-bg);
+    color: var(--dsp-red);
+    font-weight: 600;
+}
+
+/* ---------- Buttons and the "Why are you closing it?" box ---------- */
+body.page-dispatch .dsp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+body.page-dispatch .dsp-closebox {
+    margin-top: 0.75rem;
+    padding: 0.9rem;
+    border-radius: var(--radius);
+    background: var(--dsp-soft);
+}
+
+body.page-dispatch .dsp-closebox label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+}
+
+body.page-dispatch .dsp-closebox select {
+    width: 100%;
+}
+
+/* ---------- Closed today ---------- */
+body.page-dispatch .dsp-closed {
+    margin-top: 1.5rem;
+    padding: 0.9rem 1.15rem;
+}
+
+body.page-dispatch .dsp-closed summary {
+    cursor: pointer;
+    font-weight: 700;
+    min-height: var(--tap);
+    display: flex;
+    align-items: center;
+}
+
+body.page-dispatch .dsp-closed__empty {
+    margin: 0.25rem 0 0.5rem;
+    color: var(--muted);
+}
+
+body.page-dispatch .dsp-closed__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+body.page-dispatch .dsp-closed__row {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr) minmax(0, 1.4fr) 3.5rem;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--border);
+    font-size: 0.95rem;
+}
+
+body.page-dispatch .dsp-note {
+    margin-top: 1.25rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+    body.page-dispatch .dsp-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.15rem;
+    }
+
+    body.page-dispatch .dsp-age {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    body.page-dispatch .dsp-actions .btn {
+        flex: 1 1 auto;
+    }
+
+    body.page-dispatch .dsp-closed__row {
+        grid-template-columns: 5.5rem minmax(0, 1fr);
+    }
+}
