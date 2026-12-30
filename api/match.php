@@ -8,12 +8,13 @@ require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../includes/expiry.php';
 require_once __DIR__ . '/../includes/geo.php';
 require_once __DIR__ . '/../classes/Matcher.php';
+require_once __DIR__ . '/../classes/Coordinator.php';
 
 // True if a coordinator alert for "no hospital found" was already sent in the last 10 minutes
-function recentlyNotified(PDO $pdo): bool {
-    $q = $pdo->prepare("SELECT COUNT(*) FROM notifications
-                        WHERE type = 'unmatched' AND created_at > NOW() - INTERVAL 10 MINUTE");
-    $q->execute();
+function recentlyNotified(PDO $pdo, int $regionId): bool {   // Mimi: counted per region, not for all of Ghana
+    $q = $pdo->prepare("SELECT COUNT(*) FROM notifications n JOIN users u ON u.user_id = n.recipient_user_id
+                        WHERE n.type = 'unmatched' AND u.region_id = ? AND n.created_at > NOW() - INTERVAL 10 MINUTE");
+    $q->execute([$regionId]);
     return $q->fetchColumn() > 0;
 }
 
@@ -38,9 +39,10 @@ $rows = Matcher::best($pdo, ['lat' => $lat, 'lng' => $lng, 'ward' => $ward, 'ser
                              'blood' => $blood, 'units' => $units, 'radius' => $radius]);
 
 $coordinatorTold = false;
-if (!$rows && $radius === 50 && !recentlyNotified($pdo)) {   // nothing even at 50 km: tell the coordinator (COO-01), at most once per 10 min
-    $c = $pdo->prepare("SELECT user_id FROM users WHERE role = 'coordinator' AND region_id = 1 AND is_active = 1");
-    $c->execute();                              // demo: Greater Accra; later use the region of the crew's position
+$regionId = Coordinator::regionNear($pdo, $lat, $lng) ?? 1;   // Mimi: the region the crew is in (its nearest hospital's region)
+if (!$rows && $radius === 50 && !recentlyNotified($pdo, $regionId)) {   // nothing even at 50 km: tell the coordinator (COO-01), at most once per 10 min
+    $c = $pdo->prepare("SELECT user_id FROM users WHERE role = 'coordinator' AND region_id = ? AND is_active = 1");
+    $c->execute([$regionId]);
     foreach ($c->fetchAll(PDO::FETCH_COLUMN) as $uid) {
         notify($pdo, 'user', (int)$uid, 'unmatched', null, ['lat' => $lat, 'lng' => $lng, 'ward' => $ward, 'services' => $services]);
         $coordinatorTold = true;
