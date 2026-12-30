@@ -804,5 +804,22 @@ return [
 'crd.never'                => 'da',   // EN: never
 'crd.on_way'               => 'Ɛreba: {n}',   // EN: {n} on the way
 
+// --- Regional coordinator: alerts and other regions (part 5B), added Dec 2026 ---
+// DRAFT: every line below must be checked by a native Twi speaker. "handover" stays in English on purpose (staff word).
+'crd.title_other'              => 'Ayaresabea a ɛwɔ mantam yi mu',   // EN: Hospitals in this region
+'crd.view_region'              => 'Hwɛ mantam',   // EN: View region
+'crd.your_region'              => '{region} (wo mantam)',   // EN: {region} (your region)
+'crd.view_only'                => 'Worehwɛ {region}, nanso ɛnyɛ wo mantam. Wobɛtumi ahwɛ, nanso ne kɔkɔbɔ kɔ ne sohwɛfo ankasa hɔ.',   // EN: You are viewing {region}, which is not your region. You can look, but its alerts go to its own coordinator.
+'crd.err.no_region'            => 'Mantam biara nni akawnt yi ho. Ka kyerɛ system admin na ɔmfa bi nhyɛ mu.',   // EN: This coordinator account has no region yet. Ask a system admin to set one.
+'crd.alerts_title'             => 'Kɔkɔbɔ ({n} foforo)',   // EN: Alerts ({n} new)
+'crd.alerts_none'              => 'Kɔkɔbɔ biara nni hɔ. Ɛba ha bere a kuw anhu ayaresabea biara, anaasɛ ayaresabea annye handover so.',   // EN: No alerts. They appear here when a crew finds no hospital, or a hospital does not answer a handover.
+'crd.seen'                     => 'Mahu',   // EN: Seen
+'crd.seen_all'                 => 'Hyɛ ne nyinaa nsow sɛ mahu',   // EN: Mark all as seen
+'crd.alert.unmatched'          => 'Kuw bi anhu ayaresabea biara wɔ 50 km mu',   // EN: A crew found no hospital within 50 km
+'crd.alert.handover_unclaimed' => 'Wɔnnyee handover so simma 5',   // EN: Handover not answered for 5 minutes
+'crd.alert.ward'               => 'Deɛ ɛhia: {ward}',   // EN: Needed: {ward}
+'crd.alert.call_hospital'      => 'Frɛ ayaresabea no: {phone}',   // EN: Call the hospital: {phone}
+'crd.alert.crew'               => 'Kuw: {crew}',   // EN: Crew: {crew}
+
 
 ];
