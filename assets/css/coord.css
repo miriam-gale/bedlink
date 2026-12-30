@@ -84,6 +84,107 @@ body.page-coord .crd-section-title {
     font-size: 1.15rem;
 }
 
+/* ---------- Region dropdown (5B) ---------- */
+body.page-coord .crd-picker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+body.page-coord .crd-picker label {
+    font-weight: 600;
+}
+
+body.page-coord .crd-picker select {
+    width: auto;
+    min-width: 14rem;
+    max-width: 100%;
+}
+
+body.page-coord .crd-viewonly[hidden] {
+    display: none;
+}
+
+body.page-coord .crd-viewonly {
+    margin: 0 0 1rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--radius);
+    background: var(--crd-amber-bg);
+    color: var(--crd-amber);
+    font-weight: 600;
+}
+
+/* ---------- Alerts (5B) ---------- */
+body.page-coord .crd-alerts[hidden] {
+    display: none;
+}
+
+body.page-coord .crd-alerts {
+    margin-bottom: 0.5rem;
+    padding: 1rem 1.15rem;
+}
+
+body.page-coord .crd-alerts.has-new {
+    border: 2px solid var(--crd-red);
+}
+
+body.page-coord .crd-alerts__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+body.page-coord .crd-alerts__head .btn[hidden] {
+    display: none;                       /* .btn's own display would beat the hidden attribute */
+}
+
+body.page-coord .crd-alerts__head .crd-section-title {
+    margin: 0;
+}
+
+body.page-coord .crd-alerts.has-new .crd-section-title {
+    color: var(--crd-red);
+}
+
+body.page-coord .crd-alert-list {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0;
+}
+
+body.page-coord .crd-alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--border);
+}
+
+body.page-coord .crd-alert__body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.8rem;
+    min-width: 0;
+}
+
+body.page-coord .crd-alert:not(.is-seen) .crd-alert__body strong {
+    color: var(--crd-red);
+}
+
+body.page-coord .crd-alert.is-seen {
+    opacity: 0.65;
+}
+
+body.page-coord .crd-alert .btn {
+    flex: none;
+}
+
 /* ---------- Region totals ---------- */
 body.page-coord .crd-totals {
     list-style: none;

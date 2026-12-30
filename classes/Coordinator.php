@@ -12,6 +12,83 @@ final class Coordinator
     // Bed information older than this is "stale" (the same 2 hours as the "uncertain" label in geo.php)
     public const STALE_AFTER_MIN = 120;
 
+    // The alert types a coordinator gets (made by api/match.php and includes/expiry.php)
+    public const ALERT_TYPES = ['unmatched', 'handover_unclaimed'];
+
+    // All 16 regions, for the "View region" dropdown
+    public static function regions(PDO $pdo): array
+    {
+        return array_map(fn($r) => ['id' => (int)$r['region_id'], 'name' => $r['name']],
+                         $pdo->query("SELECT region_id, name FROM regions ORDER BY name")->fetchAll());
+    }
+
+    // The region a place is in, taken from the nearest hospital (used by api/match.php
+    // to tell the RIGHT coordinator when no hospital is found). Null if there are no hospitals.
+    public static function regionNear(PDO $pdo, float $lat, float $lng): ?int
+    {
+        $best = null; $bestKm = INF;
+        foreach ($pdo->query("SELECT region_id, latitude, longitude FROM hospitals
+                              WHERE latitude IS NOT NULL AND longitude IS NOT NULL AND is_active = 1") as $h) {
+            $km = distanceKm($lat, $lng, (float)$h['latitude'], (float)$h['longitude']);
+            if ($km < $bestKm) { $bestKm = $km; $best = (int)$h['region_id']; }
+        }
+        return $best;
+    }
+
+    // This coordinator's alerts: new ones first, then the latest seen ones
+    public static function alerts(PDO $pdo, int $userId, int $limit = 30): array
+    {
+        $types = "'" . implode("','", self::ALERT_TYPES) . "'";       // our own constant: safe in SQL
+        $st = $pdo->prepare(
+            "SELECT n.notification_id, n.type, n.payload, n.transfer_id, n.seen_at,
+                    TIMESTAMPDIFF(MINUTE, n.created_at, NOW()) AS age_min,
+                    h.name AS hospital_name, h.phone AS hospital_phone,
+                    c.full_name AS crew_name, c.phone AS crew_phone
+             FROM notifications n
+             LEFT JOIN transfers t ON t.transfer_id = n.transfer_id
+             LEFT JOIN hospitals h ON h.hospital_id = t.to_hospital_id
+             LEFT JOIN users c     ON c.user_id = t.from_user_id
+             WHERE n.recipient_user_id = ? AND n.type IN ($types)
+             ORDER BY n.seen_at IS NULL DESC, n.created_at DESC
+             LIMIT ?");
+        $st->bindValue(1, $userId, PDO::PARAM_INT);
+        $st->bindValue(2, $limit, PDO::PARAM_INT);
+        $st->execute();
+
+        $out = [];
+        foreach ($st->fetchAll() as $r) {
+            $p = json_decode($r['payload'] ?? '', true) ?: [];
+            $out[] = [
+                'id'             => (int)$r['notification_id'],
+                'type'           => $r['type'],
+                'seen'           => $r['seen_at'] !== null,
+                'age_min'        => max(0, (int)$r['age_min']),
+                'transfer_id'    => $r['transfer_id'] !== null ? (int)$r['transfer_id'] : null,
+                'hospital_name'  => $r['hospital_name'],
+                'hospital_phone' => $r['hospital_phone'],
+                'crew_name'      => $r['crew_name'],
+                'crew_phone'     => $r['crew_phone'],
+                'lat'            => isset($p['lat']) ? (float)$p['lat'] : null,
+                'lng'            => isset($p['lng']) ? (float)$p['lng'] : null,
+                'ward'           => $p['ward'] ?? null,
+            ];
+        }
+        return $out;
+    }
+
+    // Mark one alert (or, with $id = null, all of them) as seen. Only this coordinator's own alerts.
+    public static function markSeen(PDO $pdo, int $userId, ?int $id): int
+    {
+        $types = "'" . implode("','", self::ALERT_TYPES) . "'";
+        $sql = "UPDATE notifications SET seen_at = NOW()
+                WHERE recipient_user_id = ? AND seen_at IS NULL AND type IN ($types)";
+        $args = [$userId];
+        if ($id !== null) { $sql .= " AND notification_id = ?"; $args[] = $id; }
+        $st = $pdo->prepare($sql);
+        $st->execute($args);
+        return $st->rowCount();
+    }
+
     public static function regionName(PDO $pdo, int $regionId): ?string
     {
         $st = $pdo->prepare("SELECT name FROM regions WHERE region_id = ?");

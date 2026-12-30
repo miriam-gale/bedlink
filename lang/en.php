@@ -948,6 +948,23 @@ return [
 'inc.reject_reason_required' => 'Please give a reason before rejecting.',
 
 
+  // --- Regional coordinator: alerts and other regions (part 5B), added Dec 2026 ---
+  'crd.title_other'     => 'Hospitals in this region',
+  'crd.view_region'     => 'View region',
+  'crd.your_region'     => '{region} (your region)',
+  'crd.view_only'       => 'You are viewing {region}, which is not your region. You can look, but its alerts go to its own coordinator.',
+  'crd.err.no_region'   => 'This coordinator account has no region yet. Ask a system admin to set one.',
+  'crd.alerts_title'    => 'Alerts ({n} new)',
+  'crd.alerts_none'     => 'No alerts. They appear here when a crew finds no hospital, or a hospital does not answer a handover.',
+  'crd.seen'            => 'Seen',
+  'crd.seen_all'        => 'Mark all as seen',
+  'crd.alert.unmatched'          => 'A crew found no hospital within 50 km',
+  'crd.alert.handover_unclaimed' => 'Handover not answered for 5 minutes',
+  'crd.alert.ward'      => 'Needed: {ward}',
+  'crd.alert.call_hospital' => 'Call the hospital: {phone}',
+  'crd.alert.crew'      => 'Crew: {crew}',
+
+
 
 
 

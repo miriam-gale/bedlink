@@ -1,6 +1,7 @@
 // assets/js/coord.js (Mimi): draws the regional coordinator's board (coordinator/index.php).
 // Asks api/coordinator.php every 30 seconds. Every value from the server goes in with
-// textContent, never innerHTML.
+// textContent, never innerHTML. 5B: a region dropdown (other regions are view-only)
+// and the coordinator's alerts, each with a "Seen" button.
 (function () {
     'use strict';
 
@@ -18,6 +19,17 @@
     const emptyEl  = document.getElementById('crd-empty');
     const live     = document.getElementById('crd-live');
     const liveText = document.getElementById('crd-live-text');
+    const select   = document.getElementById('crd-region-select');
+    const viewOnly = document.getElementById('crd-viewonly');
+    const alertsEl = document.getElementById('crd-alerts');
+    const alertsT  = document.getElementById('crd-alerts-title');
+    const alertsNo = document.getElementById('crd-alerts-none');
+    const alertUl  = document.getElementById('crd-alert-list');
+    const seenAll  = document.getElementById('crd-seen-all');
+
+    // Which region to show: ?region=2 in the address (so a reload keeps it), else their own
+    let regionId = parseInt(new URLSearchParams(location.search).get('region') || '0', 10) || 0;
+    let busy = false;
 
     function el(tag, className, text) {
         const node = document.createElement(tag);
@@ -111,15 +123,100 @@
         return li;
     }
 
+    // ---------- Region dropdown ----------
+    function drawPicker(regions, current, own) {
+        if (select.options.length !== regions.length) {
+            select.replaceChildren(...regions.map((r) => {
+                const o = el('option', null, r.id === own ? t('crd.your_region', { region: r.name }) : r.name);
+                o.value = r.id;
+                return o;
+            }));
+        }
+        select.value = String(current);
+    }
+
+    select.addEventListener('change', () => {
+        regionId = parseInt(select.value, 10);
+        const url = new URL(location.href);
+        url.searchParams.set('region', regionId);
+        history.replaceState(null, '', url);
+        load();
+    });
+
+    // ---------- Alerts ----------
+    function alertItem(a) {
+        const li = el('li', 'crd-alert' + (a.seen ? ' is-seen' : ''));
+        const body = el('div', 'crd-alert__body');
+        body.append(el('strong', null, t('crd.alert.' + a.type)),
+                    el('span', 'crd-muted', ago(a.age_min)));
+
+        if (a.type === 'unmatched') {
+            if (a.ward) body.append(el('span', null, t('crd.alert.ward', { ward: t('ward.' + a.ward) })));
+            if (a.lat !== null && a.lng !== null) {
+                const map = el('a', 'crd-tel', t('dsp.map'));
+                map.href = 'https://www.google.com/maps?q=' + a.lat + ',' + a.lng;
+                map.target = '_blank';
+                map.rel = 'noopener';
+                body.append(map);
+            }
+        } else {
+            if (a.hospital_name) body.append(el('span', null, a.hospital_name));
+            if (a.hospital_phone) {
+                const tel = el('a', 'crd-tel', t('crd.alert.call_hospital', { phone: a.hospital_phone }));
+                tel.href = 'tel:' + a.hospital_phone.replace(/[^\d+]/g, '');
+                body.append(tel);
+            }
+            if (a.crew_name) body.append(el('span', 'crd-muted', t('crd.alert.crew', { crew: a.crew_name })));
+        }
+        li.append(body);
+
+        if (!a.seen) {
+            const b = el('button', 'btn', t('crd.seen'));
+            b.type = 'button';
+            b.addEventListener('click', () => markSeen({ action: 'seen', id: a.id }));
+            li.append(b);
+        }
+        return li;
+    }
+
+    function drawAlerts(alerts, isOwn) {
+        alertsEl.hidden = !isOwn;                  // alerts belong to the coordinator's own region
+        if (!isOwn) return;
+        const fresh = alerts.filter((a) => !a.seen).length;
+        alertsT.textContent = t('crd.alerts_title', { n: fresh });
+        alertsEl.classList.toggle('has-new', fresh > 0);
+        alertsNo.hidden = alerts.length > 0;
+        seenAll.hidden = fresh < 2;
+        alertUl.replaceChildren(...alerts.map(alertItem));
+        document.title = (fresh ? '(' + fresh + ') ' : '') + t('crd.title') + ' - BedLink';
+    }
+
+    async function markSeen(body) {
+        if (busy) return;
+        busy = true;
+        const res = await api(API, { method: 'POST', body });
+        busy = false;
+        if (!res.ok) toast(res.error || t('crd.load_err'), 'error');
+        load();
+    }
+
+    seenAll.addEventListener('click', () => markSeen({ action: 'seen_all' }));
+
     async function load() {
-        const res = await api(API);
+        const res = await api(API + (regionId ? '?region=' + regionId : ''));
         if (!res.ok) {
             live.classList.add('is-off');
             liveText.textContent = res.status === 401 ? t('dsp.logged_out') : (res.error || t('crd.load_err'));
             return;
         }
         const d = res.data;
+        const isOwn = d.region_id === d.own_region_id;
         regionEl.textContent = t('crd.region', { region: d.region || '' });
+        drawPicker(d.regions, d.region_id, d.own_region_id);
+        document.getElementById('crd-h1').textContent = t(isOwn ? 'crd.title' : 'crd.title_other');
+        viewOnly.hidden = isOwn;
+        viewOnly.textContent = isOwn ? '' : t('crd.view_only', { region: d.region });
+        drawAlerts(d.alerts, isOwn);
         drawTotals(d.totals, d.counts);
         emptyEl.hidden = d.hospitals.length > 0;
         listEl.replaceChildren(...d.hospitals.map(hospitalCard));
