@@ -777,4 +777,32 @@ return [
 'call.not_there_confirm'    => 'To frɛ {ref} mu? Yɛ eyi nkutoo sɛ woadu hɔ, wofrɛɛ ɔfrɛfo no, na woanhu obiara.',   // EN: Close call {ref}? Only do this if you are at the place, you called the caller, and you found nobody.
 'call.not_there_ok'         => 'Wɔato frɛ {ref} mu: obiara nni hɔ.',   // EN: Call {ref} closed: nobody there.
 
+// --- Regional coordinator: board (coordinator/index.php, part 5A), added Dec 2026 ---
+// DRAFT: every line below must be checked by a native Twi speaker. "Divert", "surge" and "Newborn ICU" stay in English on purpose (staff words).
+'nav.coord_board'          => 'Mantam',   // EN: Region
+'ward.nicu'                => 'Newborn ICU',   // EN: Newborn ICU
+'crd.title'                => 'Ayaresabea a ɛwɔ wo mantam mu',   // EN: Hospitals in your region
+'crd.subtitle'             => 'Mpa a ɛda hɔ, Divert ne ambulance a ɛreba, ma ayaresabea biara a ɛwɔ wo mantam mu. Ayaresabea a ɛhia sɛ wohwɛ wɔn no wɔ soro.',   // EN: Free beds, Divert and ambulances on the way, for every hospital in your region. Hospitals that need attention are at the top.
+'crd.loading'              => 'Ɛreyi aba…',   // EN: Loading…
+'crd.load_err'             => 'Yɛantumi anyi mantam no amma. Yɛresan asɔ ahwɛ…',   // EN: Could not load the region. Trying again…
+'crd.region'               => '{region} Mantam',   // EN: {region} Region
+'crd.totals_title'         => 'Mpa a ɛda hɔ wɔ mantam no mu',   // EN: Free beds in the region
+'crd.free_of'              => 'ɛda hɔ wɔ {total} mu',   // EN: free of {total}
+'crd.count_hospitals'      => 'Ayaresabea: {n}',   // EN: Hospitals: {n}
+'crd.count_divert'         => 'Wɔwɔ Divert so: {n}',   // EN: On Divert: {n}
+'crd.count_stale'          => 'Wɔnyɛɛ no foforo dɔnhwerew 2: {n}',   // EN: Not updated for 2 hours: {n}
+'crd.count_on_way'         => 'Ɛreba: {n}',   // EN: On the way: {n}
+'crd.hospitals_title'      => 'Ayaresabea',   // EN: Hospitals
+'crd.none'                 => 'Ayaresabea biara a wɔapene so nni mantam yi mu da.',   // EN: No approved hospitals in this region yet.
+'crd.problem.divert'       => 'Ɛwɔ Divert so',   // EN: On Divert
+'crd.problem.no_emergency' => 'Ntɛmpɛ mpa biara nni hɔ',   // EN: No free Emergency bed
+'crd.problem.stale'        => 'Ebia mpa ho nsɛm no akyɛ',   // EN: Bed information may be old
+'crd.divert_until'         => '(kosi {time})',   // EN: (until {time})
+'crd.surge'                => '+{n} surge',   // EN: +{n} surge
+'crd.no_wards'             => 'Wɔnnya nhyehyɛɛ ward biara',   // EN: No wards set up yet
+'crd.updated'              => 'Mpa ho nsɛm: {time}',   // EN: Beds updated: {time}
+'crd.never'                => 'da',   // EN: never
+'crd.on_way'               => 'Ɛreba: {n}',   // EN: {n} on the way
+
+
 ];

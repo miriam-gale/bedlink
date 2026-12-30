@@ -781,5 +781,33 @@ $words = [
   'call.not_there'            => 'Ame aɖeke mele afi ma o',   // EN: Nobody there
   'call.not_there_confirm'    => 'Tu yɔyɔ {ref}? Wɔe ko ne èɖo afi ma, èyɔ yɔla la, eye mèkpɔ ame aɖeke o.',   // EN: Close call {ref}? Only do this if you are at the place, you called the caller, and you found nobody.
   'call.not_there_ok'         => 'Wotu yɔyɔ {ref}: ame aɖeke mele afi ma o.',   // EN: Call {ref} closed: nobody there.
+
+    // --- Regional coordinator: board (coordinator/index.php, part 5A), added Dec 2026 ---
+  // DRAFT: every line below must be checked by a native Ewe speaker. "Divert", "surge" and "Newborn ICU" stay in English on purpose (staff words).
+  'nav.coord_board'          => 'Nutome',   // EN: Region
+  'ward.nicu'                => 'Newborn ICU',   // EN: Newborn ICU
+  'crd.title'                => 'Kɔdzi siwo le wò nutome',   // EN: Hospitals in your region
+  'crd.subtitle'             => 'Aba siwo li, Divert kple kɔdzivu siwo le vavam, na kɔdzi ɖesiaɖe le wò nutome. Kɔdzi siwo hiã be nàkpɔ wo dzi la le etame.',   // EN: Free beds, Divert and ambulances on the way, for every hospital in your region. Hospitals that need attention are at the top.
+  'crd.loading'              => 'Ele vavam…',   // EN: Loading…
+  'crd.load_err'             => 'Míete ŋu kplɔ nutome la vɛ o. Míegale agbagba dzem…',   // EN: Could not load the region. Trying again…
+  'crd.region'               => '{region} Nutome',   // EN: {region} Region
+  'crd.totals_title'         => 'Aba siwo li le nutome la me',   // EN: Free beds in the region
+  'crd.free_of'              => 'li le {total} me',   // EN: free of {total}
+  'crd.count_hospitals'      => 'Kɔdziwo: {n}',   // EN: Hospitals: {n}
+  'crd.count_divert'         => 'Le Divert dzi: {n}',   // EN: On Divert: {n}
+  'crd.count_stale'          => 'Womewɔe yeye le gaƒoƒo 2 me o: {n}',   // EN: Not updated for 2 hours: {n}
+  'crd.count_on_way'         => 'Le vavam: {n}',   // EN: On the way: {n}
+  'crd.hospitals_title'      => 'Kɔdziwo',   // EN: Hospitals
+  'crd.none'                 => 'Kɔdzi aɖeke si woda asi ɖe edzi meli le nutome sia me haɖe o.',   // EN: No approved hospitals in this region yet.
+  'crd.problem.divert'       => 'Le Divert dzi',   // EN: On Divert
+  'crd.problem.no_emergency' => 'Nudzɔdzɔ kpata ƒe aba aɖeke meli o',   // EN: No free Emergency bed
+  'crd.problem.stale'        => 'Ɖewohĩ aba ŋuti nyatakakawo xo',   // EN: Bed information may be old
+  'crd.divert_until'         => '(va se ɖe {time})',   // EN: (until {time})
+  'crd.surge'                => '+{n} surge',   // EN: +{n} surge
+  'crd.no_wards'             => 'Woɖo ward aɖeke haɖe o',   // EN: No wards set up yet
+  'crd.updated'              => 'Aba ŋuti nyatakaka: {time}',   // EN: Beds updated: {time}
+  'crd.never'                => 'gbeɖe',   // EN: never
+  'crd.on_way'               => 'Le vavam: {n}',   // EN: {n} on the way
+
 ];
 return array_filter($words, fn($w) => $w !== '');   // skip the ones not translated yet
