@@ -822,6 +822,23 @@ $words = [
   'crd.never'                => 'kɔkɔɔkɔ',   // EN: never
   'crd.on_way'               => 'Miiba: {n}',   // EN: {n} on the way
 
+    // --- Regional coordinator: alerts and other regions (part 5B), added Dec 2026 ---
+  // DRAFT: every line below must be checked by a native Ga speaker. "handover" stays in English on purpose (staff word).
+  'crd.title_other'              => 'Helatsamɔhei ni yɔɔ kpokpaa nɛɛ nɔ',   // EN: Hospitals in this region
+  'crd.view_region'              => 'Kwɛ kpokpaa',   // EN: View region
+  'crd.your_region'              => '{region} (okpokpaa)',   // EN: {region} (your region)
+  'crd.view_only'                => 'Okwɛɔ {region}, ni jeee okpokpaa. Obaanyɛ okwɛ, shi ekɔkɔbɔi yaa ekoordinatɔ diɛŋtsɛ ŋɔɔ.',   // EN: You are viewing {region}, which is not your region. You can look, but its alerts go to its own coordinator.
+  'crd.err.no_region'            => 'Kpokpaa ko bɛ akawnt nɛɛ he. Bi system admin ni ekɛ ko awo mli.',   // EN: This coordinator account has no region yet. Ask a system admin to set one.
+  'crd.alerts_title'             => 'Kɔkɔbɔi ({n} hee)',   // EN: Alerts ({n} new)
+  'crd.alerts_none'              => 'Kɔkɔbɔ ko bɛ. Amɛbaa biɛ kɛ kuu ko naaa helatsamɔhe ko, loo helatsamɔhe ko hereee handover nɔ.',   // EN: No alerts. They appear here when a crew finds no hospital, or a hospital does not answer a handover.
+  'crd.seen'                     => 'Mina',   // EN: Seen
+  'crd.seen_all'                 => 'Ŋma fɛɛ akɛ mina',   // EN: Mark all as seen
+  'crd.alert.unmatched'          => 'Kuu ko naaa helatsamɔhe ko yɛ 50 km mli',   // EN: A crew found no hospital within 50 km
+  'crd.alert.handover_unclaimed' => 'Ahereee handover nɔ miniti 5',   // EN: Handover not answered for 5 minutes
+  'crd.alert.ward'               => 'Nɔ ni ahiaa: {ward}',   // EN: Needed: {ward}
+  'crd.alert.call_hospital'      => 'Tswaa helatsamɔhe lɛ: {phone}',   // EN: Call the hospital: {phone}
+  'crd.alert.crew'               => 'Kuu: {crew}',   // EN: Crew: {crew}
+
   ];
 
 return array_filter($words, fn($w) => $w !== '');   // skip the ones not translated yet
