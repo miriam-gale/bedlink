@@ -795,6 +795,33 @@ $words = [
   'call.not_there_confirm'    => 'Ŋmɛ tswaa {ref} naa? Fee enɛ pɛ kɛ oshɛ jɛmɛ, otswa mɔ ni tswa lɛ, ni onaaa mɔ ko.',   // EN: Close call {ref}? Only do this if you are at the place, you called the caller, and you found nobody.
   'call.not_there_ok'         => 'Aŋmɛ tswaa {ref} naa: mɔ ko bɛ jɛmɛ.',   // EN: Call {ref} closed: nobody there.
 
+    // --- Regional coordinator: board (coordinator/index.php, part 5A), added Dec 2026 ---
+  // DRAFT: every line below must be checked by a native Ga speaker. "Divert", "surge" and "Newborn ICU" stay in English on purpose (staff words).
+  'nav.coord_board'          => 'Kpokpaa',   // EN: Region
+  'ward.nicu'                => 'Newborn ICU',   // EN: Newborn ICU
+  'crd.title'                => 'Helatsamɔhei ni yɔɔ okpokpaa lɛ nɔ',   // EN: Hospitals in your region
+  'crd.subtitle'             => 'Saatsei ni yɔɔ shi, Divert kɛ ambulans ni miiba, kɛha helatsamɔhe fɛɛ ni yɔɔ okpokpaa lɛ nɔ. Helatsamɔhei ni ahiaa akwɛ amɛ lɛ yɔɔ yiteŋ.',   // EN: Free beds, Divert and ambulances on the way, for every hospital in your region. Hospitals that need attention are at the top.
+  'crd.loading'              => 'Ekɛ miiba…',   // EN: Loading…
+  'crd.load_err'             => 'Wɔnyɛɛɛ wɔkɛ kpokpaa lɛ aba. Wɔmiika ekoŋŋ…',   // EN: Could not load the region. Trying again…
+  'crd.region'               => '{region} Kpokpaa',   // EN: {region} Region
+  'crd.totals_title'         => 'Saatsei ni yɔɔ shi yɛ kpokpaa lɛ nɔ',   // EN: Free beds in the region
+  'crd.free_of'              => 'yɔɔ shi yɛ {total} mli',   // EN: free of {total}
+  'crd.count_hospitals'      => 'Helatsamɔhei: {n}',   // EN: Hospitals: {n}
+  'crd.count_divert'         => 'Yɔɔ Divert nɔ: {n}',   // EN: On Divert: {n}
+  'crd.count_stale'          => 'Atsakeee ŋmɛlɛtswai 2: {n}',   // EN: Not updated for 2 hours: {n}
+  'crd.count_on_way'         => 'Miiba: {n}',   // EN: On the way: {n}
+  'crd.hospitals_title'      => 'Helatsamɔhei',   // EN: Hospitals
+  'crd.none'                 => 'Helatsamɔhe ko ni akpɛlɛ nɔ bɛ kpokpaa nɛɛ nɔ kɛbashi bianɛ.',   // EN: No approved hospitals in this region yet.
+  'crd.problem.divert'       => 'Yɔɔ Divert nɔ',   // EN: On Divert
+  'crd.problem.no_emergency' => 'Oshra saatso ko bɛ',   // EN: No free Emergency bed
+  'crd.problem.stale'        => 'Ekolɛ saatsei ahe saji lɛ eye be',   // EN: Bed information may be old
+  'crd.divert_until'         => '(kɛyashi {time})',   // EN: (until {time})
+  'crd.surge'                => '+{n} surge',   // EN: +{n} surge
+  'crd.no_wards'             => 'Aŋmɛɛɛ ward ko shi kɛbashi bianɛ',   // EN: No wards set up yet
+  'crd.updated'              => 'Saatsei ahe saji: {time}',   // EN: Beds updated: {time}
+  'crd.never'                => 'kɔkɔɔkɔ',   // EN: never
+  'crd.on_way'               => 'Miiba: {n}',   // EN: {n} on the way
+
   ];
 
 return array_filter($words, fn($w) => $w !== '');   // skip the ones not translated yet
