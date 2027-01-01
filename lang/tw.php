@@ -845,4 +845,53 @@ return [
 'nbs.reserve'        => 'reserve {n}',   // EN: reserve {n}
 'nbs.updated'        => 'Mogya nsɛm: {time}',   // EN: Stock updated: {time}
 
+// --- Blood requests: blood bank asks NBS for blood (part 6B), added Jan 2027 ---
+// DRAFT: every line below must be checked by a native Twi speaker. "NBS", "National Blood Service" (names), "units" and "hospital admin" stay in English on purpose.
+'breq.title'              => 'Bisa NBS mogya',   // EN: Ask NBS for blood
+'breq.subtitle'           => 'Wo mogya resa? Bisa National Blood Service ma wɔmfa bi mmrɛ wo. Sɛ mogya no du a, mia Yɛanya na yɛde bɛka wo mogya ho.',   // EN: Running low? Ask the National Blood Service for more. When the blood arrives, press Received and it is added to your stock.
+'breq.type'               => 'Mogya su',   // EN: Blood type
+'breq.units'              => 'Units (1 kosi {max})',   // EN: Units (1 to {max})
+'breq.urgency'            => 'Ɛhia no ntɛm sɛn?',   // EN: How soon?
+'breq.urgent'             => 'Ntɛm',   // EN: Urgent
+'breq.routine'            => 'Ɛnhia ntɛm',   // EN: Routine
+'breq.note'               => 'Nsɛm ma NBS (sɛ wopɛ a)',   // EN: Note for NBS (optional)
+'breq.note_hint'          => 'Sɛ nhwɛsoɔ no: ayarefoɔ baanu retwɛn oprehyɛn',   // EN: For example: two patients waiting for surgery
+'breq.submit'             => 'Soma adesrɛ no kɔ NBS',   // EN: Send request to NBS
+'breq.yours'              => 'Wo adesrɛ',   // EN: Your requests
+'breq.none'               => 'Adesrɛ biara nni hɔ da.',   // EN: No requests yet.
+'breq.n_units'            => '{n} units',   // EN: {n} units
+'breq.status.open'        => 'Ɛretwɛn NBS',   // EN: Waiting for NBS
+'breq.status.sending'     => 'NBS resoma units {n}. Sɛ ɛdu a, mia Yɛanya.',   // EN: NBS is sending {n} units. Press Received when they arrive.
+'breq.status.received'    => 'Yɛanya units {n}',   // EN: Received {n} units
+'breq.status.cancelled'   => 'Wɔatwa mu',   // EN: Cancelled
+'breq.status.declined'    => 'NBS antumi ansoma: {reason}',   // EN: NBS could not send: {reason}
+'breq.received'           => 'Yɛanya',   // EN: Received
+'breq.received_confirm'   => 'Fa {type} units {n} ka wo mogya ho? Mia eyi bere a mogya no wɔ wo fridge mu nkutoo.',   // EN: Add {n} units of {type} to your stock? Only press this when the blood is in your fridge.
+'breq.cancel_confirm'     => 'Twa wo {type} adesrɛ no mu?',   // EN: Cancel your request for {type}?
+'breq.ok.create'          => 'Wɔasoma adesrɛ no akɔ NBS: {type} units {units}.',   // EN: Request sent to NBS: {units} units of {type}.
+'breq.ok.cancel'          => 'Wɔatwa {type} adesrɛ no mu.',   // EN: Request for {type} cancelled.
+'breq.ok.received'        => 'Wɔde {type} units {units} aka ho. Seesei wowɔ {stock}.',   // EN: {units} units of {type} added. You now have {stock}.
+'breq.ok.send'            => 'Wɔakyerɛ sɛ ɛreba: {type} units {units}.',   // EN: Marked as sending: {units} units of {type}.
+'breq.ok.decline'         => 'Wɔapow {type} adesrɛ no.',   // EN: Request for {type} declined.
+'breq.err.type'           => 'Yi mogya su bi.',   // EN: Choose a blood type.
+'breq.err.units'          => 'Units no ɛsɛ sɛ ɛyɛ 1 kosi 50.',   // EN: Units must be between 1 and 50.
+'breq.err.urgency'        => 'Yi Ntɛm anaa Ɛnhia ntɛm.',   // EN: Choose urgent or routine.
+'breq.err.note'           => 'Nsɛm no asen so (nkyerɛwde 200 pɛ).',   // EN: The note is too long (200 letters at most).
+'breq.err.reason'         => 'Ka deɛ enti a worentumi nsoma no.',   // EN: Say why you cannot send it.
+'breq.err.duplicate'      => 'Wowɔ adesrɛ bi dada ma saa mogya su yi. Twɛn, anaa twa no mu kane.',   // EN: You already have a request for this blood type. Wait for it, or cancel it first.
+'breq.err.gone'           => 'Yɛanhu saa adesrɛ yi.',   // EN: This request was not found.
+'breq.err.changed'        => 'Saa adesrɛ yi asesa seesei ara. Yɛayɛ list no foforo.',   // EN: This request just changed. The list has been refreshed.
+'breq.err.no_hospital'    => 'Saa mogya korabea account yi nni ayaresabea. Bisa wo hospital admin.',   // EN: This blood bank account has no hospital. Ask your hospital admin.
+'breq.err.load'           => 'Biribi ankɔ yie. Yɛsrɛ wo, san sɔ hwɛ.',   // EN: Something went wrong. Please try again.
+'nbs.req_title'           => 'Mogya adesrɛ ({n} retwɛn)',   // EN: Blood requests ({n} waiting)
+'nbs.req_none'            => 'Adesrɛ biara nni hɔ. Mogya korabea bisa wɔ ha bere a wɔn mogya resa.',   // EN: No requests. Blood banks ask here when they run low.
+'nbs.req_has'             => 'Ɔwɔ {type} {n} seesei',   // EN: Has {n} of {type} now
+'nbs.req_send_units'      => 'Units a wobɛsoma',   // EN: Units to send
+'nbs.req_send'            => 'Yɛresoma',   // EN: Sending
+'nbs.req_send_confirm'    => 'Kyerɛ sɛ {type} units {n} rekɔ {hospital}?',   // EN: Mark {n} units of {type} as on the way to {hospital}?
+'nbs.req_sent'            => 'Yɛresoma units {n}, yɛretwɛn ayaresabea no ma wɔaka sɛ aba',   // EN: Sending {n} units, waiting for the hospital to confirm
+'nbs.req_decline'         => 'Pow',   // EN: Decline
+'nbs.req_why'             => 'Adɛn?',   // EN: Why?
+'nbs.req_why_hint'        => 'Sɛ nhwɛsoɔ no: O- nni hɔ wɔ nkyɛn',   // EN: For example: no O- in stock nearby
+
 ];
