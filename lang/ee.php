@@ -826,6 +826,29 @@ $words = [
   'crd.alert.call_hospital'      => 'Yɔ kɔdzi la: {phone}',   // EN: Call the hospital: {phone}
   'crd.alert.crew'               => 'Ha: {crew}',   // EN: Crew: {crew}
 
+    // --- NBS officer: national blood board (nbs/index.php, part 6A), added Jan 2027 ---
+  // DRAFT: every line below must be checked by a native Ewe speaker. "National Blood Service" stays in English on purpose (a name).
+  'nav.nbs_board'      => 'Ʋu si li',   // EN: Blood stock
+  'nbs.kicker'         => 'National Blood Service',   // EN: National Blood Service
+  'nbs.title'          => 'Ʋu si li le Ghana katã',   // EN: Blood stock across Ghana
+  'nbs.subtitle'       => 'Ʋu ƒomevi ɖesiaɖe ƒe agbɔsɔsɔ le kɔdzi ʋudzraɖoƒe ɖesiaɖe. Ʋudzraɖoƒe siwo me ʋu aɖe vɔ, siwo ɖo woƒe dzraɖonu gbɔ, alo siwo womewɔ yeye le ŋkeke ɖeka me o la le etame.',   // EN: Units of each blood type at every hospital blood bank. Blood banks that are out, at their safety reserve, or not updated for a day are at the top.
+  'nbs.load_err'       => 'Míete ŋu kplɔ ʋu ŋuti nyatakakawo vɛ o. Míegale agbagba dzem…',   // EN: Could not load the blood stock. Trying again…
+  'nbs.all_ghana'      => 'Ghana katã',   // EN: All of Ghana
+  'nbs.totals_title'   => 'Ʋu si woate ŋu azã, le ƒomevi me',   // EN: Usable units by blood type
+  'nbs.units_total'    => '{n} li',   // EN: {n} in stock
+  'nbs.banks_out'      => 'Vɔ le: {n}',   // EN: Out at: {n}
+  'nbs.note_usable'    => 'Nu si woate ŋu azã fia nu si ƒo dzraɖonu si ʋudzraɖoƒe ɖesiaɖe dzra ɖo la ta. Wodzra dzraɖonu la ɖo na nudzɔdzɔ kpata le kɔdzi ma.',   // EN: Usable means above each blood bank's safety reserve. The reserve is kept back for emergencies at that hospital.
+  'nbs.count_banks'    => 'Ʋudzraɖoƒewo: {n}',   // EN: Blood banks: {n}
+  'nbs.count_problems' => 'Hiã be woakpɔ edzi: {n}',   // EN: Need attention: {n}
+  'nbs.count_stale'    => 'Womewɔe yeye le ŋkeke ɖeka me o: {n}',   // EN: Not updated for a day: {n}
+  'nbs.banks_title'    => 'Ʋudzraɖoƒewo',   // EN: Blood banks
+  'nbs.none'           => 'Ʋudzraɖoƒe aɖeke meli le afi sia haɖe o.',   // EN: No blood banks in this area yet.
+  'nbs.flag.out'       => '{types} vɔ',   // EN: Out of {types}
+  'nbs.flag.critical'  => 'Ɖo dzraɖonu gbɔ: {types}',   // EN: At reserve: {types}
+  'nbs.flag.stale'     => 'Ɖewohĩ xexlẽdzesiawo xo',   // EN: Numbers may be old
+  'nbs.reserve'        => 'dzraɖonu {n}',   // EN: reserve {n}
+  'nbs.updated'        => 'Ʋu ŋuti nyatakaka: {time}',   // EN: Stock updated: {time}
+
 
 ];
 return array_filter($words, fn($w) => $w !== '');   // skip the ones not translated yet
