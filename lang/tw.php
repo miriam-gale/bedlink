@@ -822,4 +822,27 @@ return [
 'crd.alert.crew'               => 'Kuw: {crew}',   // EN: Crew: {crew}
 
 
+// --- NBS officer: national blood board (nbs/index.php, part 6A), added Jan 2027 ---
+// DRAFT: every line below must be checked by a native Twi speaker. "National Blood Service" (a name) and "reserve" stay in English on purpose.
+'nav.nbs_board'      => 'Mogya a ɛwɔ hɔ',   // EN: Blood stock
+'nbs.kicker'         => 'National Blood Service',   // EN: National Blood Service
+'nbs.title'          => 'Mogya a ɛwɔ Ghana nyinaa',   // EN: Blood stock across Ghana
+'nbs.subtitle'       => 'Mogya ahorow biara dodoɔ wɔ ayaresabea mogya korabea biara. Korabea a mogya bi asa, aduru reserve, anaa wɔnyɛɛ no foforo da mu no wɔ soro.',   // EN: Units of each blood type at every hospital blood bank. Blood banks that are out, at their safety reserve, or not updated for a day are at the top.
+'nbs.load_err'       => 'Yɛantumi anyi mogya nsɛm no amma. Yɛresan asɔ ahwɛ…',   // EN: Could not load the blood stock. Trying again…
+'nbs.all_ghana'      => 'Ghana nyinaa',   // EN: All of Ghana
+'nbs.totals_title'   => 'Mogya a wobetumi de adi dwuma, ne su biara',   // EN: Usable units by blood type
+'nbs.units_total'    => '{n} wɔ hɔ',   // EN: {n} in stock
+'nbs.banks_out'      => 'Asa wɔ: {n}',   // EN: Out at: {n}
+'nbs.note_usable'    => 'Deɛ wobetumi de adi dwuma kyerɛ deɛ ɛboro korabea biara reserve so. Wɔde reserve no sie ma ntɛmpɛ wɔ saa ayaresabea no.',   // EN: Usable means above each blood bank's safety reserve. The reserve is kept back for emergencies at that hospital.
+'nbs.count_banks'    => 'Mogya korabea: {n}',   // EN: Blood banks: {n}
+'nbs.count_problems' => 'Ɛhia sɛ wohwɛ: {n}',   // EN: Need attention: {n}
+'nbs.count_stale'    => 'Wɔnyɛɛ no foforo da mu: {n}',   // EN: Not updated for a day: {n}
+'nbs.banks_title'    => 'Mogya korabea',   // EN: Blood banks
+'nbs.none'           => 'Mogya korabea biara nni ha da.',   // EN: No blood banks in this area yet.
+'nbs.flag.out'       => '{types} asa',   // EN: Out of {types}
+'nbs.flag.critical'  => 'Aduru reserve: {types}',   // EN: At reserve: {types}
+'nbs.flag.stale'     => 'Ebia nɔma no akyɛ',   // EN: Numbers may be old
+'nbs.reserve'        => 'reserve {n}',   // EN: reserve {n}
+'nbs.updated'        => 'Mogya nsɛm: {time}',   // EN: Stock updated: {time}
+
 ];
