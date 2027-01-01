@@ -1,0 +1,330 @@
+/* =========================================================
+   assets/css/nbs.css: the NBS officer's blood board (nbs/index.php) only.
+   Every rule starts with body.page-nbs, so no other page changes.
+   ========================================================= */
+
+body.page-nbs {
+    --nbs-red: #c62828;    --nbs-red-bg: #fdecec;
+    --nbs-amber: #b45309;  --nbs-amber-bg: #fef4e2;
+    --nbs-green: #15803d;  --nbs-green-bg: #e8f6ec;
+    --nbs-soft: color-mix(in srgb, var(--blue) 7%, var(--card));
+}
+
+body.page-nbs.dark {
+    --nbs-red: #f87171;    --nbs-red-bg: rgba(248, 113, 113, 0.14);
+    --nbs-amber: #fbbf24;  --nbs-amber-bg: rgba(251, 191, 36, 0.12);
+    --nbs-green: #4ade80;  --nbs-green-bg: rgba(74, 222, 128, 0.12);
+}
+
+body.page-nbs .nbs-page {
+    width: 100%;
+    max-width: 1100px;
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+}
+
+/* ---------- Heading ---------- */
+body.page-nbs .nbs-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 1rem;
+}
+
+body.page-nbs .nbs-kicker {
+    margin: 0;
+    font-weight: 700;
+    color: var(--nbs-red);
+}
+
+body.page-nbs .nbs-head h1 {
+    margin: 0.1rem 0 0;
+    font-family: var(--display);
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+}
+
+body.page-nbs .nbs-head p:not(.nbs-kicker):not(.nbs-live) {
+    margin: 0.3rem 0 0;
+    color: var(--muted);
+    max-width: 62ch;
+}
+
+body.page-nbs .nbs-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.4rem 0 0;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+body.page-nbs .nbs-live__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--nbs-green);
+}
+
+body.page-nbs .nbs-live.is-off .nbs-live__dot {
+    background: var(--nbs-red);
+}
+
+body.page-nbs .nbs-picker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+}
+
+body.page-nbs .nbs-picker label {
+    font-weight: 600;
+}
+
+body.page-nbs .nbs-picker select {
+    width: auto;
+    min-width: 14rem;
+    max-width: 100%;
+}
+
+body.page-nbs .nbs-section-title {
+    margin: 1.25rem 0 0.75rem;
+    font-size: 1.15rem;
+}
+
+/* ---------- Totals: 8 blood types ---------- */
+body.page-nbs .nbs-totals {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+    gap: 0.6rem;
+}
+
+body.page-nbs .nbs-total {
+    display: grid;
+    gap: 0.05rem;
+    padding: 0.8rem 0.9rem;
+}
+
+body.page-nbs .nbs-total__type {
+    font-weight: 800;
+    font-size: 1.05rem;
+}
+
+body.page-nbs .nbs-total__units {
+    font-size: 1.9rem;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    color: var(--nbs-green);
+}
+
+body.page-nbs .nbs-total.is-warn .nbs-total__units {
+    color: var(--nbs-amber);
+}
+
+body.page-nbs .nbs-total.is-zero .nbs-total__units {
+    color: var(--nbs-red);
+}
+
+body.page-nbs .nbs-total__of {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+body.page-nbs .nbs-total__out {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--nbs-red);
+}
+
+body.page-nbs .nbs-counts {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+body.page-nbs .nbs-count {
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    background: var(--nbs-soft);
+    font-size: 0.9rem;
+}
+
+body.page-nbs .nbs-count.is-bad {
+    background: var(--nbs-red-bg);
+    color: var(--nbs-red);
+    font-weight: 600;
+}
+
+body.page-nbs .nbs-count.is-warn {
+    background: var(--nbs-amber-bg);
+    color: var(--nbs-amber);
+    font-weight: 600;
+}
+
+body.page-nbs .nbs-note {
+    margin: 0.6rem 0 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+/* ---------- Blood bank cards ---------- */
+body.page-nbs .nbs-empty[hidden] {
+    display: none;
+}
+
+body.page-nbs .nbs-empty {
+    padding: 1.25rem;
+    color: var(--muted);
+}
+
+body.page-nbs .nbs-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 0.9rem;
+}
+
+body.page-nbs .nbs-bank {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1rem 1.1rem;
+    border-left: 5px solid var(--nbs-green);
+}
+
+body.page-nbs .nbs-bank.is-problem {
+    border-left-color: var(--nbs-amber);
+}
+
+body.page-nbs .nbs-bank.is-out {
+    border-left-color: var(--nbs-red);
+}
+
+body.page-nbs .nbs-bank__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+body.page-nbs .nbs-bank__name {
+    display: grid;
+    gap: 0.1rem;
+    min-width: 0;
+}
+
+body.page-nbs .nbs-tel {
+    flex: none;
+    font-weight: 600;
+    color: var(--blue);
+}
+
+body.page-nbs.dark .nbs-tel {
+    color: #c4b5fd;
+}
+
+body.page-nbs .nbs-muted {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+body.page-nbs .nbs-flags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+body.page-nbs .nbs-flag {
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: var(--nbs-amber-bg);
+    color: var(--nbs-amber);
+}
+
+body.page-nbs .nbs-flag--out {
+    background: var(--nbs-red-bg);
+    color: var(--nbs-red);
+}
+
+body.page-nbs .nbs-types {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.35rem;
+}
+
+body.page-nbs .nbs-type {
+    display: grid;
+    justify-items: center;
+    padding: 0.4rem 0.2rem;
+    border-radius: var(--radius);
+    background: var(--nbs-soft);
+    text-align: center;
+}
+
+body.page-nbs .nbs-type__name {
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+body.page-nbs .nbs-type__units {
+    font-size: 1.15rem;
+    font-variant-numeric: tabular-nums;
+}
+
+body.page-nbs .nbs-type__reserve {
+    font-size: 0.7rem;
+    color: var(--muted);
+}
+
+body.page-nbs .nbs-type--good .nbs-type__units {
+    color: var(--nbs-green);
+}
+
+body.page-nbs .nbs-type--low {
+    background: var(--nbs-amber-bg);
+}
+
+body.page-nbs .nbs-type--low .nbs-type__units {
+    color: var(--nbs-amber);
+}
+
+body.page-nbs .nbs-type--critical,
+body.page-nbs .nbs-type--none {
+    background: var(--nbs-red-bg);
+}
+
+body.page-nbs .nbs-type--critical .nbs-type__units,
+body.page-nbs .nbs-type--none .nbs-type__units {
+    color: var(--nbs-red);
+}
+
+body.page-nbs .nbs-bank > .nbs-muted,
+body.page-nbs .nbs-stale {
+    margin: auto 0 0;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border);
+}
+
+body.page-nbs .nbs-stale {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--nbs-amber);
+}

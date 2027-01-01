@@ -57,6 +57,10 @@ $menus = [
         'nav.coord_board' => '/bedlink/coordinator/',
     ],
 
+        'nbs_officer' => [
+        'nav.nbs_board' => '/bedlink/nbs/',
+    ],
+
     'blood_bank' => [
         'nav.bloodbank' => '/bedlink/bloodbank/',
     ],
