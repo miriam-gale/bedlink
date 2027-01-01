@@ -1,0 +1,176 @@
+/* =========================================================
+   assets/css/blood-requests.css: "Ask NBS for blood" on the blood bank page
+   (includes/blood-requests.php). Every rule starts with .breq, so nothing else changes.
+   ========================================================= */
+
+.breq {
+    --breq-red: #c62828;   --breq-red-bg: #fdecec;
+    --breq-amber: #b45309; --breq-amber-bg: #fef4e2;
+    --breq-green: #15803d; --breq-green-bg: #e8f6ec;
+    --breq-soft: color-mix(in srgb, var(--blue) 7%, var(--card));
+    margin: 1.5rem 0 0;
+    padding: 1.1rem 1.2rem;
+}
+
+.dark .breq {
+    --breq-red: #f87171;   --breq-red-bg: rgba(248, 113, 113, 0.14);
+    --breq-amber: #fbbf24; --breq-amber-bg: rgba(251, 191, 36, 0.12);
+    --breq-green: #4ade80; --breq-green-bg: rgba(74, 222, 128, 0.12);
+}
+
+.breq__title {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.breq__subtitle {
+    margin: 1.25rem 0 0.5rem;
+    font-size: 1.05rem;
+}
+
+.breq__muted {
+    margin: 0.3rem 0 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.breq__muted[hidden] {
+    display: none;
+}
+
+/* ---------- The form ---------- */
+.breq-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 0.75rem 1rem;
+    margin-top: 0.9rem;
+}
+
+.breq-field {
+    display: grid;
+
+    align-content: start;   /* keep each label right above its box */
+    gap: 0.3rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+
+
+
+.breq-field--wide {
+    grid-column: 1 / -1;
+}
+
+.breq-field label,
+.breq-field legend {
+    font-weight: 600;
+    padding: 0;
+}
+
+.breq-field select,
+.breq-field input[type="number"],
+.breq-field input[type="text"] {
+    width: 100%;
+}
+
+.breq-urgency label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: var(--tap);
+    margin-right: 1rem;
+    font-weight: 500;
+}
+
+.breq-form .btn {
+    justify-self: start;
+    min-height: var(--tap);
+}
+
+/* ---------- Requests list ---------- */
+.breq-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.breq-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.7rem 0;
+    border-top: 1px solid var(--border);
+}
+
+.breq-item__body {
+    min-width: 0;
+}
+
+.breq-item__main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.7rem;
+}
+
+.breq-item__type {
+    font-size: 1.1rem;
+}
+
+.breq-item__ref {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.breq-item__status {
+    margin: 0.2rem 0 0;
+    font-weight: 600;
+}
+
+.breq-item.is-open .breq-item__status     { color: var(--breq-amber); }
+.breq-item.is-sending .breq-item__status  { color: var(--blue); }
+.breq-item.is-received .breq-item__status { color: var(--breq-green); }
+.breq-item.is-declined .breq-item__status { color: var(--breq-red); }
+
+.dark .breq-item.is-sending .breq-item__status { color: #c4b5fd; }
+
+.breq-item.is-received,
+.breq-item.is-cancelled,
+.breq-item.is-declined {
+    opacity: 0.75;
+}
+
+.breq-chip {
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+    background: var(--breq-soft);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.breq-chip.is-urgent {
+    background: var(--breq-red-bg);
+    color: var(--breq-red);
+}
+
+.breq-item__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    flex: none;
+}
+
+@media (max-width: 640px) {
+    .breq-item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .breq-item__actions .btn {
+        flex: 1 1 auto;
+    }
+}

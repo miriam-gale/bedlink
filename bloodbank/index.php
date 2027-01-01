@@ -97,6 +97,7 @@ require __DIR__ . '/../includes/header.php';
     <?php else: ?>
         <p class="bb-note" id="bb-status-msg" role="status"></p>
     <?php endif; ?>
+    <?php require __DIR__ . '/../includes/blood-requests.php'; // Ask NBS for blood (Mimi, part 6B) ?>
 </main>
 
 <script src="/bedlink/assets/js/bloodbank.js" defer></script>

@@ -328,3 +328,105 @@ body.page-nbs .nbs-stale {
     font-weight: 600;
     color: var(--nbs-amber);
 }
+
+/* ---------- 6B: blood requests ---------- */
+body.page-nbs .nbs-requests {
+    margin-top: 1rem;
+    padding: 1rem 1.15rem;
+}
+
+body.page-nbs .nbs-requests.has-urgent {
+    border: 2px solid var(--nbs-red);
+}
+
+body.page-nbs .nbs-requests .nbs-section-title {
+    margin-top: 0;
+}
+
+body.page-nbs .nbs-requests.has-urgent .nbs-section-title {
+    color: var(--nbs-red);
+}
+
+body.page-nbs .nbs-muted[hidden] {
+    display: none;
+}
+
+body.page-nbs .nbs-req-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+body.page-nbs .nbs-req {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--border);
+}
+
+body.page-nbs .nbs-req__body {
+    display: grid;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+body.page-nbs .nbs-req__head,
+body.page-nbs .nbs-req__who {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.7rem;
+}
+
+body.page-nbs .nbs-req__type {
+    font-size: 1.15rem;
+}
+
+body.page-nbs .nbs-req__note {
+    margin: 0;
+    font-style: italic;
+    color: var(--muted);
+}
+
+body.page-nbs .nbs-req__sent {
+    margin: 0;
+    font-weight: 600;
+    color: var(--blue);
+}
+
+body.page-nbs.dark .nbs-req__sent {
+    color: #c4b5fd;
+}
+
+body.page-nbs .nbs-req__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+body.page-nbs .nbs-req__actions label {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+body.page-nbs .nbs-req__actions input[type="number"] {
+    width: 5.5rem;
+}
+
+body.page-nbs .nbs-req__actions input[type="text"] {
+    width: min(100%, 16rem);
+}
+
+@media (max-width: 640px) {
+    body.page-nbs .nbs-req__actions {
+        width: 100%;
+    }
+
+    body.page-nbs .nbs-req__actions .btn {
+        flex: 1 1 auto;
+    }
+}
