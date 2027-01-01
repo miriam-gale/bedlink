@@ -1,5 +1,6 @@
 // assets/js/nbs.js (Mimi): draws the NBS officer's blood board (nbs/index.php).
 // Asks api/nbs.php every 60 seconds. Every value from the server goes in with textContent.
+// 6B: the blood requests list at the top, with Sending (how many units) and Decline (why).
 (function () {
     'use strict';
 
@@ -7,6 +8,7 @@
     if (!page) return;
 
     const API     = page.dataset.api;
+    const REQ_API = page.dataset.requestsApi;
     const TYPES   = page.dataset.types.split(',');
     const POLL_MS = 60000;
 
@@ -17,6 +19,12 @@
     const emptyEl  = document.getElementById('nbs-empty');
     const live     = document.getElementById('nbs-live');
     const liveText = document.getElementById('nbs-live-text');
+    const reqBox   = document.getElementById('nbs-requests');
+    const reqTitle = document.getElementById('nbs-req-title');
+    const reqNone  = document.getElementById('nbs-req-none');
+    const reqList  = document.getElementById('nbs-req-list');
+    let declining = null;     // the request whose "Why?" box is open
+    let busy = false;
 
     // ?region=2 in the address keeps the choice after a reload; nothing = all of Ghana
     let regionId = parseInt(new URLSearchParams(location.search).get('region') || '0', 10) || 0;
@@ -117,6 +125,99 @@
         return li;
     }
 
+    // ---------- 6B: blood requests ----------
+    function requestItem(r) {
+        const li = el('li', 'nbs-req' + (r.urgency === 'urgent' ? ' is-urgent' : '') + ' is-' + r.status);
+        const head = el('div', 'nbs-req__head');
+        head.append(el('strong', 'nbs-req__type', r.type),
+                    el('span', null, t('breq.n_units', { n: r.units })),
+                    el('span', 'nbs-flag' + (r.urgency === 'urgent' ? ' nbs-flag--out' : ''), t('breq.' + r.urgency)),
+                    el('span', 'nbs-muted', r.ref + ' · ' + ago(r.age_min)));
+        const who = el('div', 'nbs-req__who');
+        who.append(el('span', null, r.hospital_name), el('span', 'nbs-muted', r.region));
+        if (r.hospital_phone) {
+            const tel = el('a', 'nbs-tel', r.hospital_phone);
+            tel.href = 'tel:' + r.hospital_phone.replace(/[^\d+]/g, '');
+            who.append(tel);
+        }
+        if (r.stock_units !== null) who.append(el('span', 'nbs-muted', t('nbs.req_has', { n: r.stock_units, type: r.type })));
+        const body = el('div', 'nbs-req__body');
+        body.append(head, who);
+        if (r.note) body.append(el('p', 'nbs-req__note', r.note));
+        li.append(body);
+
+        if (r.status === 'sending') {
+            li.append(el('p', 'nbs-req__sent', t('nbs.req_sent', { n: r.units_sent })));
+            return li;
+        }
+
+        const actions = el('form', 'nbs-req__actions');
+        if (declining === r.id) {
+            const id = 'nbs-why-' + r.id;
+            const label = el('label', null, t('nbs.req_why'));
+            label.htmlFor = id;
+            const why = el('input');
+            why.type = 'text'; why.id = id; why.maxLength = 200;
+            why.placeholder = t('nbs.req_why_hint');
+            const ok = el('button', 'btn btn--danger', t('nbs.req_decline'));
+            ok.type = 'submit';
+            const cancel = el('button', 'btn', t('ui.cancel'));
+            cancel.type = 'button';
+            cancel.addEventListener('click', () => { declining = null; drawRequests(lastRequests); });
+            actions.append(label, why, cancel, ok);
+            actions.addEventListener('submit', (ev) => {
+                ev.preventDefault();
+                if (!why.value.trim()) { toast(t('breq.err.reason'), 'error'); why.focus(); return; }
+                post({ action: 'decline', id: r.id, reason: why.value.trim() }, ok);
+            });
+            setTimeout(() => why.focus(), 0);
+        } else {
+            const id = 'nbs-units-' + r.id;
+            const label = el('label', null, t('nbs.req_send_units'));
+            label.htmlFor = id;
+            const units = el('input');
+            units.type = 'number'; units.id = id; units.min = 1; units.max = 50; units.value = r.units;
+            units.inputMode = 'numeric';
+            const send = el('button', 'btn btn--primary', t('nbs.req_send'));
+            send.type = 'submit';
+            const no = el('button', 'btn', t('nbs.req_decline'));
+            no.type = 'button';
+            no.addEventListener('click', () => { declining = r.id; drawRequests(lastRequests); });
+            actions.append(label, units, no, send);
+            actions.addEventListener('submit', async (ev) => {
+                ev.preventDefault();
+                const n = parseInt(units.value, 10);
+                if (!(n >= 1 && n <= 50)) { toast(t('breq.err.units'), 'error'); return; }
+                if (!(await confirmDialog(t('nbs.req_send_confirm', { n, type: r.type, hospital: r.hospital_name })))) return;
+                post({ action: 'send', id: r.id, units: n }, send);
+            });
+        }
+        li.append(actions);
+        return li;
+    }
+
+    let lastRequests = [];
+    function drawRequests(rows) {
+        lastRequests = rows;
+        const waiting = rows.filter((r) => r.status === 'open').length;
+        reqTitle.textContent = t('nbs.req_title', { n: waiting });
+        reqBox.classList.toggle('has-urgent', rows.some((r) => r.status === 'open' && r.urgency === 'urgent'));
+        reqNone.hidden = rows.length > 0;
+        reqList.replaceChildren(...rows.map(requestItem));
+    }
+
+    async function post(body, btn) {
+        if (busy) return;
+        busy = true;
+        if (btn) btn.disabled = true;
+        const res = await api(REQ_API, { method: 'POST', body });
+        busy = false;
+        if (btn) btn.disabled = false;
+        if (res.ok) { toast(res.data.message); declining = null; }
+        else toast(res.error || t('nbs.load_err'), 'error');
+        load();
+    }
+
     async function load() {
         const res = await api(API + (regionId ? '?region=' + regionId : ''));
         if (!res.ok) {
@@ -127,6 +228,9 @@
         const d = res.data;
         regionId = d.region_id || 0;
         drawPicker(d.regions);
+        // Don't redraw the requests under the officer's hands while they type
+        if (!reqList.contains(document.activeElement)) drawRequests(d.requests);
+        else lastRequests = d.requests;
         drawTotals(d.totals, d.counts);
         emptyEl.hidden = d.banks.length > 0;
         listEl.replaceChildren(...d.banks.map(bankCard));
