@@ -964,6 +964,29 @@ return [
   'crd.alert.call_hospital' => 'Call the hospital: {phone}',
   'crd.alert.crew'      => 'Crew: {crew}',
 
+  
+  // --- NBS officer: national blood board (nbs/index.php, part 6A), added Dec 2026 ---
+  'nav.nbs_board'       => 'Blood stock',
+  'nbs.kicker'          => 'National Blood Service',
+  'nbs.title'           => 'Blood stock across Ghana',
+  'nbs.subtitle'        => 'Units of each blood type at every hospital blood bank. Blood banks that are out, at their safety reserve, or not updated for a day are at the top.',
+  'nbs.load_err'        => 'Could not load the blood stock. Trying again…',
+  'nbs.all_ghana'       => 'All of Ghana',
+  'nbs.totals_title'    => 'Usable units by blood type',
+  'nbs.units_total'     => '{n} in stock',
+  'nbs.banks_out'       => 'Out at: {n}',
+  'nbs.note_usable'     => 'Usable means above each blood bank\'s safety reserve. The reserve is kept back for emergencies at that hospital.',
+  'nbs.count_banks'     => 'Blood banks: {n}',
+  'nbs.count_problems'  => 'Need attention: {n}',
+  'nbs.count_stale'     => 'Not updated for a day: {n}',
+  'nbs.banks_title'     => 'Blood banks',
+  'nbs.none'            => 'No blood banks in this area yet.',
+  'nbs.flag.out'        => 'Out of {types}',
+  'nbs.flag.critical'   => 'At reserve: {types}',
+  'nbs.flag.stale'      => 'Numbers may be old',
+  'nbs.reserve'         => 'reserve {n}',
+  'nbs.updated'         => 'Stock updated: {time}',
+
 
 
 
